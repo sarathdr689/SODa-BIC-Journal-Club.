@@ -40,16 +40,26 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 @keyframes timeStreak{from{transform:translateX(-10cqw)}to{transform:translateX(145cqw)}}
 .rocket-wrap{position:absolute;width:23%;height:15%;top:41%;left:101%;filter:drop-shadow(3px 8px 10px #07121f75);z-index:3;will-change:transform;pointer-events:none}
 .travel.active .rocket-wrap{animation:rocketFlight 4.25s cubic-bezier(.3,.04,.5,1) both}
-#forward-track,#dka-track,#henderson-track,#hasselbalch-track{display:none}
-.travel[data-direction="forward"] #time-track,.travel[data-direction="dka"] #time-track,.travel[data-direction="henderson"] #time-track,.travel[data-direction="hasselbalch"] #time-track{display:none}
+#forward-track,#dka-track,#henderson-track,#hasselbalch-track,#research-track{display:none}
+.travel[data-direction="forward"] #time-track,.travel[data-direction="dka"] #time-track,.travel[data-direction="henderson"] #time-track,.travel[data-direction="hasselbalch"] #time-track,.travel[data-direction="research"] #time-track{display:none}
 .travel[data-direction="forward"] #forward-track{display:block}
 .travel[data-direction="dka"] #dka-track{display:block}
 .travel[data-direction="henderson"] #henderson-track{display:block}
 .travel[data-direction="hasselbalch"] #hasselbalch-track{display:block}
-.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap{left:-24%;animation-name:rocketFlightForward}
+.travel[data-direction="research"] #research-track{display:block}
+.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap{left:-24%;animation-name:rocketFlightForward}
 .travel[data-direction="dka"].active .rocket-wrap{animation-duration:2.6s}
 .travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap{animation-duration:1.9s}
-.travel[data-direction="forward"] .time-speed i,.travel[data-direction="dka"] .time-speed i,.travel[data-direction="henderson"] .time-speed i,.travel[data-direction="hasselbalch"] .time-speed i{animation-direction:reverse}
+.travel[data-direction="forward"] .time-speed i,.travel[data-direction="dka"] .time-speed i,.travel[data-direction="henderson"] .time-speed i,.travel[data-direction="hasselbalch"] .time-speed i,.travel[data-direction="research"] .time-speed i{animation-direction:reverse}
+.travel[data-direction="research"].active .rocket-wrap{animation-duration:3.2s;top:34%}
+.rocket-banner{display:none;position:absolute;z-index:4;top:87%;left:-36%;width:169%;min-height:53%;background:linear-gradient(180deg,#e8daba,#c9b18b);color:#31261d;padding:.65cqw .45cqw;text-align:center;font-size:clamp(9px,1.38cqw,22px);font-weight:900;line-height:1.16;box-shadow:0 3px 10px #0009;border:.14cqw solid #b99458;border-radius:.18cqw;transform:scaleX(-1);transform-origin:50% 0}
+.rocket-banner::before,.rocket-banner::after{content:"";position:absolute;width:.13cqw;height:1.65cqw;background:#e6d1a3;top:-1.65cqw}
+.rocket-banner::before{left:13%;transform:rotate(15deg);transform-origin:bottom}
+.rocket-banner::after{right:13%;transform:rotate(-15deg);transform-origin:bottom}
+.travel[data-direction="research"] .rocket-banner{display:block;animation:bannerFloat .56s ease-in-out infinite alternate}
+@keyframes bannerFloat{from{transform:scaleX(-1) rotate(-2deg)}to{transform:scaleX(-1) rotate(2deg)}}
+#research-track .era-panel{background-size:contain;background-color:#111c29}
+#research-track .era-panel::after{background:linear-gradient(90deg,#0a1119c9,transparent 32%,transparent 68%,#0a1119c9)}
 @keyframes rocketFlightForward{0%{transform:translateX(-4cqw) scale(-.88,.88);opacity:0}8%{opacity:1}22%{transform:translateX(31cqw) scale(-1,1)}72%{transform:translateX(83cqw) scale(-1,1);opacity:1}93%{opacity:1}100%{transform:translateX(132cqw) scale(-.94,.94);opacity:0}}
 .rocket-body{position:absolute;left:5%;top:26%;width:65%;height:48%;background:linear-gradient(0deg,#637d91 0%,#d2e6ef 26%,#f4fbff 59%,#a4bccb 100%);border-radius:60% 12% 12% 60%/50% 40% 40% 50%;box-shadow:inset 0 0 .7cqw #6387ab}
 .rocket-body:before{content:"";position:absolute;left:29%;top:20%;width:24%;aspect-ratio:1;max-height:60%;border:0.22cqw solid #45647d;background:radial-gradient(circle at 30% 30%,#b3fbff,#2d6e9d 58%,#061832);border-radius:50%}
@@ -269,11 +279,56 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 .hasselbalch .henderson-takeaway{font-size:clamp(8px,1.28cqw,19px)}
 .hasselbalch-source-note{margin:0;font-size:clamp(7px,1.0cqw,15px);line-height:1.25;color:#b7c9d7}
 .hasselbalch-source-note a{color:#b3e4f0}
+#continue-research{display:none;position:static;transform:none;flex-shrink:0;width:clamp(26px,3.3cqw,50px);font-size:clamp(14px,2.3cqw,30px)}
+.hasselbalch[data-revealed="true"] #continue-research{display:grid}
+/* Four independently explorable historical chambers. */
+.research-gallery,.research-chamber{background:radial-gradient(ellipse at 48% 0%,#203347 0%,#101926 50%,#080d15 100%)}
+.gallery-heading{position:absolute;top:4.3%;left:11%;right:11%;margin:0;text-align:center;font-weight:850;font-size:clamp(13px,3.05cqw,46px);letter-spacing:.015em;color:#f3e2bf;line-height:1.16}
+.gallery-grid{position:absolute;inset:13.5% 3.7% 5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.05cqw}
+.gallery-card{display:grid;grid-template-columns:39% 1fr;align-items:stretch;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(135deg,#172536,#0d1724);border:1px solid #a6b6c45c;border-radius:.85cqw;padding:0;text-align:left;box-shadow:0 .5cqw 1.4cqw #0005;transition:background .2s,border-color .2s,transform .2s}
+.gallery-card:hover,.gallery-card:focus-visible{border-color:#e9c78f;transform:translateY(-.22cqw);background:#1f3545}
+.gallery-picture{display:flex;align-items:center;justify-content:center;background:#0a101a;min-height:0;min-width:0;overflow:hidden}
+.gallery-picture img{max-width:100%;width:100%;height:100%;object-fit:contain;display:block}
+.gallery-picture.paper{background:#f5f2e9;padding:.4cqw}
+.gallery-card-copy{min-width:0;padding:1.15cqw 1.3cqw;display:flex;flex-direction:column;justify-content:center;gap:.55cqw}
+.gallery-date{font-weight:850;font-size:clamp(13px,2.85cqw,44px);letter-spacing:-.03em;line-height:1.04;color:#f4d69e}
+.gallery-role{font-weight:750;color:#f4f8fc;font-size:clamp(10px,1.95cqw,30px);line-height:1.09}
+.gallery-example{font-size:clamp(8px,1.38cqw,21px);line-height:1.2;color:#c3d4e2;font-weight:550}
+.gallery-credit{font-size:clamp(7px,.92cqw,13px);line-height:1.2;color:#b0bac5}
+.gallery-open{align-self:flex-end;font-size:clamp(10px,2.1cqw,30px);line-height:1;color:#f4d69e}
+.research-chamber.active{animation:chamberZoom .48s cubic-bezier(.16,.84,.22,1) both;transform-origin:var(--zoom-origin,50% 50%)}
+.research-chamber[data-quadrant="1"]{--zoom-origin:25% 31%}
+.research-chamber[data-quadrant="2"]{--zoom-origin:75% 31%}
+.research-chamber[data-quadrant="3"]{--zoom-origin:25% 75%}
+.research-chamber[data-quadrant="4"]{--zoom-origin:75% 75%}
+@keyframes chamberZoom{from{transform:scale(.5);opacity:.25}to{transform:scale(1);opacity:1}}
+.chamber-back{position:absolute;left:6.8%;top:3.7%;z-index:10;padding:.42cqw .75cqw;font-size:clamp(9px,1.3cqw,19px);font-weight:650;border:1px solid #afc3d1aa;border-radius:99px;background:#101c28;color:#eff3fa}
+.research-visual{position:absolute;margin:0;left:4%;top:13%;bottom:5.2%;width:32%;display:flex;flex-direction:column;align-items:center;gap:.45cqw;min-height:0}
+.research-visual img{width:100%;flex:1;min-height:0;object-fit:contain;display:block;border-radius:.5cqw}
+.research-visual figcaption{font-size:clamp(7px,1.1cqw,16px);line-height:1.27;text-align:center;color:#c3d0db}
+.research-visual a{color:#a9e2fa}
+.research-body{position:absolute;left:39%;right:4%;top:10.4%;bottom:4.5%;display:flex;flex-direction:column;gap:.68cqw;min-height:0}
+.research-year{margin:0;color:#f4d69e;font-weight:850;font-size:clamp(18px,3.75cqw,55px);line-height:1}
+.research-body h2{margin:0;font-size:clamp(13px,2.6cqw,38px);line-height:1.08;color:#f4f8fc;font-weight:800}
+.research-body .research-subtitle{margin:0;font-size:clamp(9px,1.5cqw,22px);font-weight:600;color:#a7bbcc;line-height:1.15}
+.research-info{background:#142332da;border:1px solid #87afcd38;border-radius:.58cqw;padding:.75cqw 1cqw}
+.research-info h3{font-size:clamp(9px,1.42cqw,21px);color:#8ee1fa;margin:0 0 .3cqw;font-weight:750;line-height:1.1}
+.research-info p{font-size:clamp(9px,1.43cqw,21px);line-height:1.26;color:#e2eaf1;margin:0}
+.research-takeaway{border-left:.32cqw solid #f2cd94;background:#3c30224f;padding:.65cqw .9cqw;font-weight:750;font-size:clamp(9px,1.42cqw,21px);line-height:1.25;color:#f6e8d1;margin:0}
+.research-sources{font-size:clamp(7px,1.05cqw,15px);line-height:1.3;margin:0;color:#c0ced8}
+.research-sources a{color:#b6e8fa;text-decoration:underline;text-underline-offset:2px}
+.research-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5cqw}
+.research-metrics>div{padding:.5cqw .6cqw;background:#1a2d3c;border:1px solid #759eb93b;border-radius:.5cqw;display:flex;flex-direction:column;gap:.13cqw;justify-content:center}
+.research-metrics strong{font-size:clamp(10px,1.75cqw,26px);color:#dbeeff;line-height:1.15;white-space:nowrap}
+.research-metrics span{font-size:clamp(7px,1.05cqw,15px);color:#c4d2df}
+.research-metrics .warn{color:#f3d3a7}
+@media(prefers-reduced-motion:reduce){.research-chamber.active,.travel[data-direction="research"] .rocket-banner{animation:none}.gallery-card{transition:none}}
+
 @media(prefers-reduced-motion:reduce){.hasselbalch[data-revealed="true"] .henderson-significance{animation:none}}
 @media(prefers-reduced-motion:reduce){.henderson[data-revealed="true"] .henderson-significance{animation:none}}
 @media(prefers-reduced-motion:reduce){.dka-photo,.dka-conclusion{transition:none}.dka[data-revealed="true"] .dka-evidence{animation:none}}
 @media(prefers-reduced-motion:reduce){.end.entering .bg,.bakery.active .bg,.bakery.mixing .bg{animation:none}.single-bake-frame img,.reaction-step{transition:none}.bake-demo.active .shot-final{opacity:1}.bake-demo.active .co2-bubbles,.bake-demo.active .cake-rise{animation:none;opacity:0}}
-@media (prefers-reduced-motion:reduce){.scene,.hotspot .pulse,.natron-dust i{animation:none;transition:none}.travel.active .rocket-wrap{animation:none;left:39%}.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap{animation:none;left:39%;transform:scaleX(-1)}.time-speed{display:none}.compare.active .comp-row,.compare.active .fact{animation:reveal .01s both}.compare.active .right-fig .before-person{animation:none;opacity:0}.compare.active .right-fig .after-person{animation:none;opacity:1}.compare.active .water-dots{animation:none}}
+@media (prefers-reduced-motion:reduce){.scene,.hotspot .pulse,.natron-dust i{animation:none;transition:none}.travel.active .rocket-wrap{animation:none;left:39%}.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap{animation:none;left:39%;transform:scaleX(-1)}.time-speed{display:none}.compare.active .comp-row,.compare.active .fact{animation:reveal .01s both}.compare.active .right-fig .before-person{animation:none;opacity:0}.compare.active .right-fig .after-person{animation:none;opacity:1}.compare.active .water-dots{animation:none}}
 </style>
 </head>
 <body>
@@ -288,11 +343,12 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   <div class="time-track" id="dka-track" aria-hidden="true"></div>
   <div class="time-track" id="henderson-track" aria-hidden="true"></div>
   <div class="time-track" id="hasselbalch-track" aria-hidden="true"></div>
+  <div class="time-track" id="research-track" aria-hidden="true"></div>
   <div class="travel-vignette" aria-hidden="true"></div>
   <div class="time-speed" id="time-speed" aria-hidden="true"></div>
   <div class="time-readout" aria-live="off"><div class="year" id="year">2026 CE</div><div class="era-name" id="era-name">Modern era</div></div>
   <div class="rewind-meter"><div class="rewind-label" id="journey-label">4,000 YEARS BACK IN TIME</div><div class="rewind-track"><div class="rewind-progress" id="rewind-progress"></div></div></div>
-  <div class="rocket-wrap" aria-hidden="true"><div class="fin"></div><div class="fin bottom"></div><div class="rocket-body"></div><div class="nozzle"></div><div class="flame"></div></div>
+  <div class="rocket-wrap" aria-hidden="true"><div class="fin"></div><div class="fin bottom"></div><div class="rocket-body"></div><div class="nozzle"></div><div class="flame"></div><div class="rocket-banner">SODIUM BICARBONATE<br>BEYOND DKA</div></div>
 </section>
 <section class="scene giza" id="giza" aria-hidden="true">
   <div class="bg"></div>
@@ -443,7 +499,79 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
       </div>
       <p class="henderson-takeaway">The ratio of bicarbonate to dissolved CO₂ determines pH. These are illustrative values, with the other component held constant.</p>
     </div>
-    <p class="hasselbalch-source-note"><a href="https://books.google.com/books?id=YSCvYgEACAAJ" target="_blank" rel="noopener noreferrer">Hasselbalch's 1916 work</a> · <a href="https://www.ahajournals.org/doi/pdf/10.1161/01.RES.27.6.1012" target="_blank" rel="noopener noreferrer">Biochemische Zeitschrift 78:112–144 (1916–17)</a></p>
+    <div class="henderson-footer"><p class="hasselbalch-source-note"><a href="https://books.google.com/books?id=YSCvYgEACAAJ" target="_blank" rel="noopener noreferrer">Hasselbalch's 1916 work</a> · <a href="https://www.ahajournals.org/doi/pdf/10.1161/01.RES.27.6.1012" target="_blank" rel="noopener noreferrer">Biochemische Zeitschrift 78:112–144 (1916–17)</a></p>
+      <button class="arrow" id="continue-research" aria-label="Explore sodium bicarbonate beyond DKA" disabled>→</button>
+    </div>
+  </div>
+</section>
+<section class="scene research-gallery" id="research-gallery" aria-hidden="true">
+  <h2 class="gallery-heading">Sodium Bicarbonate Beyond DKA</h2>
+  <div class="gallery-grid">
+    <button class="gallery-card" id="open-rta" aria-label="1940–1950, Replacement agent: renal tubular acidosis and bicarbonate loss">
+      <span class="gallery-picture"><img data-art="albright" alt="Archival portrait of Fuller Albright"></span>
+      <span class="gallery-card-copy"><span class="gallery-date">1940–1950</span><span class="gallery-role">Replacement agent</span><span class="gallery-example">Renal tubular acidosis and bicarbonate loss</span><span class="gallery-credit">Fuller Albright · archival portrait</span><span class="gallery-open" aria-hidden="true">→</span></span>
+    </button>
+    <button class="gallery-card" id="open-salicylate" aria-label="1955–1960, Alkalinising agent: salicylate poisoning">
+      <span class="gallery-picture paper"><img data-art="salicylate" alt="Original 1955 plot of salicylate to inulin clearance ratio against urine pH"></span>
+      <span class="gallery-card-copy"><span class="gallery-date">1955–1960</span><span class="gallery-role">Alkalinising agent</span><span class="gallery-example">Salicylate poisoning</span><span class="gallery-credit">Gutman, Yü &amp; Sirota · 1955 original figure</span><span class="gallery-open" aria-hidden="true">→</span></span>
+    </button>
+    <button class="gallery-card" id="open-tca" aria-label="1976, Pharmacological antidote: tricyclic antidepressant poisoning">
+      <span class="gallery-picture"><img data-art="brown" alt="Genuine later portrait of Dr Kester Brown, published in his 2019 obituary"></span>
+      <span class="gallery-card-copy"><span class="gallery-date">1976</span><span class="gallery-role">Pharmacological antidote</span><span class="gallery-example">Tricyclic antidepressant poisoning</span><span class="gallery-credit">T. C. K. Brown · later portrait, published 2019</span><span class="gallery-open" aria-hidden="true">→</span></span>
+    </button>
+    <button class="gallery-card" id="open-lactate" aria-label="1990–1991, Buffering agent: lactic acidosis and circulatory shock">
+      <span class="gallery-picture"><img data-art="cooper" alt="Professor David Jamie Cooper, photographed in 2021"></span>
+      <span class="gallery-card-copy"><span class="gallery-date">1990–1991</span><span class="gallery-role">Buffering agent</span><span class="gallery-example">Lactic acidosis and circulatory shock</span><span class="gallery-credit">D. J. Cooper · later photograph, 2021</span><span class="gallery-open" aria-hidden="true">→</span></span>
+    </button>
+  </div>
+</section>
+<section class="scene research-chamber" id="rta-detail" data-quadrant="1" aria-hidden="true">
+  <button class="chamber-back" id="back-rta">Back to chambers</button>
+  <figure class="research-visual"><img data-art="albright" alt="Archival portrait of Dr Fuller Albright"><figcaption>Fuller Albright, archival photograph, date unknown.<br>Fig. 15 in <a href="https://d1xe7tfg0uwul9.cloudfront.net/cbc-portal/wp-content/uploads/2013/07/072011jacs2.pdf#page=10" target="_blank" rel="noopener noreferrer">History of Parathyroid Surgery, 2000</a>.</figcaption></figure>
+  <div class="research-body">
+    <h1 class="research-year">1940–1950</h1><h2>Replacement agent</h2><p class="research-subtitle">Renal tubular acidosis and bicarbonate loss</p>
+    <div class="research-info"><h3>Why alkali?</h3><p>Renal tubular disorders can impair acid excretion or bicarbonate reclamation. Gastrointestinal bicarbonate loss can also deplete the buffer. Replacing alkali addresses the underlying deficit.</p></div>
+    <div class="research-info"><h3>Historical research</h3><p>Albright and colleagues described renal acidosis with rickets and nephrocalcinosis in 1940, and treated it with citrate alkali. Salvesen discussed alkali therapy for renal acidosis in 1950.</p></div>
+    <p class="research-takeaway">Alkali is being replaced when base is depleted or renal acid excretion is impaired — not simply given to normalise a number.</p>
+    <p class="research-sources"><a href="https://adc.bmj.com/content/27/135/409" target="_blank" rel="noopener noreferrer">Doxiadis, 1952 (review of Albright's 1940 work)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/14902344/" target="_blank" rel="noopener noreferrer">Salvesen, 1950</a></p>
+  </div>
+</section>
+<section class="scene research-chamber" id="salicylate-detail" data-quadrant="2" aria-hidden="true">
+  <button class="chamber-back" id="back-salicylate">Back to chambers</button>
+  <figure class="research-visual"><img data-art="salicylate" alt="Gutman and colleagues' original 1955 scatter plot: salicylate clearance relative to inulin increases with urine pH"><figcaption>Original Fig. 2 from Gutman, Yü and Sirota, <a href="https://www.jci.org/articles/view/103124" target="_blank" rel="noopener noreferrer">Journal of Clinical Investigation, 1955;34:711–721</a>.</figcaption></figure>
+  <div class="research-body">
+    <h1 class="research-year">1955–1960</h1><h2>Alkalinising agent</h2><p class="research-subtitle">Salicylate poisoning</p>
+    <div class="research-info"><h3>Why alkalinise?</h3><p>Salicylate is a weak acid. Raising urine pH increases its ionised fraction, reduces passive tubular reabsorption and promotes renal elimination.</p></div>
+    <div class="research-info"><h3>Historical research</h3><p>Gutman, Yü and Sirota studied renal salicylate clearance with bicarbonate in 1955. Higher urine pH was associated with increased clearance. Oliver and Dyer reported clinical bicarbonate treatment of salicylism in 1960.</p></div>
+    <p class="research-takeaway">The goal is enhanced toxin elimination, not merely correction of metabolic acidaemia.</p>
+    <p class="research-sources"><a href="https://doi.org/10.1172/JCI103124" target="_blank" rel="noopener noreferrer">Gutman et al., 1955</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/14428719/" target="_blank" rel="noopener noreferrer">Oliver &amp; Dyer, 1960</a></p>
+  </div>
+</section>
+<section class="scene research-chamber" id="tca-detail" data-quadrant="3" aria-hidden="true">
+  <button class="chamber-back" id="back-tca">Back to chambers</button>
+  <figure class="research-visual"><img data-art="brown" alt="Later portrait of Dr Thomas Christopher Kenneth (Kester) Brown"><figcaption>T. C. K. (Kester) Brown, genuine later photograph, date unknown. Published in <a href="https://asa.org.au/wp-content/uploads/2024/04/Australian-Anaesthetist-March-19.pdf#page=63" target="_blank" rel="noopener noreferrer">The Australian Anaesthetist, March 2019</a>.</figcaption></figure>
+  <div class="research-body">
+    <h1 class="research-year">1976</h1><h2>Pharmacological antidote</h2><p class="research-subtitle">Tricyclic antidepressant poisoning</p>
+    <div class="research-info"><h3>Why bicarbonate?</h3><p>Tricyclic antidepressants block cardiac fast sodium channels, which can widen the QRS and cause arrhythmias. Sodium loading and alkalinisation help counter the toxic effect.</p></div>
+    <div class="research-info"><h3>Historical research</h3><p>Brown reported modification or reversal of arrhythmias in 11 children in 1976; earlier experimental work and a 1976 clinical toxicology report supported the antiarrhythmic action.</p></div>
+    <p class="research-takeaway">Here bicarbonate is used for its pharmacological effect on cardiotoxicity. Early reports did not establish a survival benefit in a controlled trial.</p>
+    <p class="research-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/994903/" target="_blank" rel="noopener noreferrer">Brown, Med J Aust, 1976</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/7377/" target="_blank" rel="noopener noreferrer">Brown, Clinical Toxicology, 1976</a></p>
+  </div>
+</section>
+<section class="scene research-chamber" id="lactate-detail" data-quadrant="4" aria-hidden="true">
+  <button class="chamber-back" id="back-lactate">Back to chambers</button>
+  <figure class="research-visual"><img data-art="cooper" alt="Professor David Jamie Cooper, later photograph published by Monash University in 2021"><figcaption>Professor D. J. (Jamie) Cooper, later photograph, <a href="https://www.monash.edu/medicine/news/latest/2021-articles/jamie-cooper-ao-appointed-sir-john-monash-distinguished-professor" target="_blank" rel="noopener noreferrer">Monash University, 2021</a>. Not a photograph from the 1990 trial.</figcaption></figure>
+  <div class="research-body">
+    <h1 class="research-year">1990–1991</h1><h2>Buffering agent</h2><p class="research-subtitle">Lactic acidosis and circulatory shock</p>
+    <div class="research-info"><h3>Cooper et al. (1990) · 14 patients</h3><p>Randomised, blinded crossover comparison with sodium chloride. Bicarbonate raised pH but did not confer a haemodynamic advantage.</p></div>
+    <div class="research-metrics" aria-label="Values before and after bicarbonate infusion in Cooper's study">
+      <div><strong>7.22 → 7.36</strong><span>Arterial pH</span></div>
+      <div><strong class="warn">35 → 40</strong><span>PaCO₂ (mmHg)</span></div>
+      <div><strong class="warn">0.95 → 0.87</strong><span>Ionised Ca²⁺ (mmol/L)</span></div>
+    </div>
+    <div class="research-info"><h3>Mathieu et al. (1991) · 10 patients</h3><p>Randomised, blinded crossover study: pH rose, without improvement in haemodynamics or tissue oxygenation.</p></div>
+    <p class="research-takeaway">Improving pH did not necessarily improve circulation. Could bicarbonate improve patient-centred outcomes? These small trials did not establish survival benefit.</p>
+    <p class="research-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/2156475/" target="_blank" rel="noopener noreferrer">Cooper et al., 1990</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1935152/" target="_blank" rel="noopener noreferrer">Mathieu et al., 1991</a></p>
   </div>
 </section>
 <div class="icon-nav left hidden" id="back-nav"><button id="back" aria-label="Previous scene" title="Previous scene">←</button></div>
@@ -451,9 +579,10 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 </main>
 <script>
 (()=> {
-  const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
+  const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp",albright:"assets/67312783a6ec3184.webp",salicylate:"assets/c03e0191fcbedecb.webp",brown:"assets/f6db83d736de2ba1.webp",cooper:"assets/3bd88a16d4d111f3.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
   const stage=document.getElementById('stage'), all=[...document.querySelectorAll('.scene')];
   let current='title', timer=0, frame=0, busy=false;
+  const detailMap={'rta-detail':{open:'open-rta',back:'back-rta'},'salicylate-detail':{open:'open-salicylate',back:'back-salicylate'},'tca-detail':{open:'open-tca',back:'back-tca'},'lactate-detail':{open:'open-lactate',back:'back-lactate'}};
   const get=id=>document.getElementById(id);
   function clear(){clearTimeout(timer);cancelAnimationFrame(frame);busy=false}
   function show(id){
@@ -472,6 +601,8 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     else if(id==='dka'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true});}
     else if(id==='henderson'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true});}
     else if(id==='hasselbalch'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true});}
+    else if(id==='research-gallery') get('open-rta').focus({preventScroll:true});
+    else if(detailMap[id]) get(detailMap[id].back).focus({preventScroll:true});
   }
   // Astronomical year numbering lets us cross the BCE/CE boundary without displaying a year zero.
   // These are representative landscapes, not claims that each image depicts an exact event.
@@ -496,7 +627,13 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   const hendersonEras=[{...era1890,year:1896},era1908];
   const era1916={year:1916,name:'Finsen Institute · Copenhagen',art:'assets/eab207e9f6de84e5.webp'};
   const hasselbalchEras=[era1908,era1916];
-  const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const researchEras=[era1916,
+    {year:1940,name:'Renal acidosis',art:'assets/67312783a6ec3184.webp'},
+    {year:1955,name:'Salicylate clearance',art:'assets/c03e0191fcbedecb.webp'},
+    {year:1976,name:'Toxicology research',art:'assets/f6db83d736de2ba1.webp'},
+    {year:1991,name:'Lactic acidosis research',art:'assets/3bd88a16d4d111f3.webp'}
+  ];
+  const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'),researchTrack=get('research-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function installTrack(items,el,direction){
     items.forEach((era,i)=>{
       const sign=direction==='forward'?1:-1;
@@ -508,19 +645,20 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   installTrack(dkaEras,dkaTrack,'forward');
   installTrack(hendersonEras,hendersonTrack,'forward');
   installTrack(hasselbalchEras,hasselbalchTrack,'forward');
+  installTrack(researchEras,researchTrack,'forward');
   get('arrival-bg').style.backgroundImage='url("'+era1830.art+'")';
   // Predecode every frame so neither rapid journey pauses on first viewing.
-  [...eras,era1830,era1860,era1890,era1908,era1916].forEach(era=>{const img=new Image();img.src=era.art;img.decode?.().catch(()=>{})});
+  [...eras,era1830,era1860,era1890,era1908,era1916,...researchEras.slice(1)].forEach(era=>{const img=new Image();img.src=era.art;img.decode?.().catch(()=>{})});
   for(let i=0;i<25;i++){
     const line=document.createElement('i');line.style.cssText='--y:'+((i*37+8)%100)+'%;--w:'+(6+(i*7)%24)+'%;--speed:'+(0.23+(i%5)*.06)+'s;--delay:'+(-i*.093)+'s';get('time-speed').append(line);
   }
   function travel(direction='backward'){
     if(busy)return;
-    const hasselbalch=direction==='hasselbalch',henderson=direction==='henderson',dka=direction==='dka',forward=direction!=='backward',sequence=hasselbalch?hasselbalchEras:henderson?hendersonEras:dka?dkaEras:forward?forwardEras:eras,activeTrack=hasselbalch?hasselbalchTrack:henderson?hendersonTrack:dka?dkaTrack:forward?forwardTrack:track;
+    const research=direction==='research',hasselbalch=direction==='hasselbalch',henderson=direction==='henderson',dka=direction==='dka',forward=direction!=='backward',sequence=research?researchEras:hasselbalch?hasselbalchEras:henderson?hendersonEras:dka?dkaEras:forward?forwardEras:eras,activeTrack=research?researchTrack:hasselbalch?hasselbalchTrack:henderson?hendersonTrack:dka?dkaTrack:forward?forwardTrack:track;
     const first=sequence[0].year,last=sequence[sequence.length-1].year;
     get('travel').dataset.direction=direction;
-    get('journey-label').textContent=hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
-    show('travel');busy=true;const start=performance.now(),dur=(henderson||hasselbalch)?1900:dka?2600:4250;
+    get('journey-label').textContent=research?'75 YEARS FORWARD IN TIME':hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
+    show('travel');busy=true;const start=performance.now(),dur=research?3200:(henderson||hasselbalch)?1900:dka?2600:4250;
     function draw(f){
       // Full-width historical landscapes sweep opposite the direction of the rocket.
       const t=Math.min(1,Math.max(0,(f-.03)/.9));
@@ -538,7 +676,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     }
     draw(0);
     const tick=(now)=>{const f=Math.min(1,(now-start)/dur);draw(f);if(f<1)frame=requestAnimationFrame(tick)};
-    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
+    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
   }
   function enter(){
     if(busy)return;busy=true;get('door').disabled=true;get('giza').classList.add('entering');
@@ -594,15 +732,18 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   get('continue-hasselbalch').onclick=()=>{if(get('henderson').dataset.revealed==='true')travel('hasselbalch')};
   function setHasselbalchSignificance(revealed){
     get('hasselbalch').dataset.revealed=String(revealed);
-    get('reveal-hasselbalch').disabled=revealed;
+    get('reveal-hasselbalch').disabled=revealed;get('continue-research').disabled=!revealed;
     get('hasselbalch-significance').setAttribute('aria-hidden',String(!revealed));
   }
-  get('reveal-hasselbalch').onclick=()=>{setHasselbalchSignificance(true);get('back').focus({preventScroll:true})};
+  get('reveal-hasselbalch').onclick=()=>{setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true})};
+  get('continue-research').onclick=()=>{if(get('hasselbalch').dataset.revealed==='true')travel('research')};
+  function returnToGallery(id){show('research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
+  Object.entries(detailMap).forEach(([id,controls])=>{get(controls.open).onclick=()=>show(id);get(controls.back).onclick=()=>returnToGallery(id)});
   get('reset').onclick=()=>show('title');
-  get('back').onclick=()=>{if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
+  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:'reveal-hasselbalch'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
   show('title')
 })();
 </script>
