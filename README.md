@@ -16,6 +16,7 @@ Open `index.html` directly in a modern browser, or host it from the root of a Gi
 - After the Henderson significance reveal, travel eight years forward to 1916, meet Karl Albert Hasselbalch, then reveal the modern clinical pH equation and three illustrative blood gas values.
 - After the 1916 significance reveal, click the arrow. The rocket carries the SODIUM BICARBONATE BEYOND DKA banner and reaches a four-chamber gallery covering 1940–1950, 1955–1960, 1976 and 1990–1991. Select any chamber to zoom into its evidence and use Back to return to the gallery.
 - Click Next in the four-chamber gallery to travel from 1991 to 2026 and compare three landmark randomised trials (BICAR-ICU, BICARICU-2 and BIHCA). All bars share a 0–100% scale; select a trial for a concise full-screen study summary, outcome confidence intervals and primary-source link.
+- After the three trial chambers, click the next arrow in the top-right controls (or press the right arrow key) for a twelve-milestone, full-screen historical photo collage with dates and short captions. Back returns to the trial gallery.
 - Use the back and replay buttons to revisit scenes; fullscreen is available where the browser supports it.
 - Landscape orientation is recommended on a phone.
 
@@ -45,3 +46,6 @@ Hasselbalch source: K. A. Hasselbalch, Biochemische Zeitschrift 78:112–144, wo
 The chambers display the actual first-author portraits, clinical question, eligible population, randomised intervention and comparator, then the key outcomes (bicarbonate first, comparator second). Full-screen outcome bars use the published percentages. These regimens are historical trial protocols, not bedside prescriptions. Secondary and subgroup findings are identified separately from the prespecified primary outcome. The SODa-BIC trial is reserved for a later, separate detailed chapter.
 
 Portrait sources (genuine investigator photos; not necessarily taken in the trial year): Samir Jaber, https://healthmanagement.org/icu/viewProfile/28413/Samir_Jaber; Boris Jung, https://facmedecine.umontpellier.fr/en/2026/communication/interview-de-boris-jung-vice-doyen-president-du-conseil-scientifique/ (July 2026 faculty interview, portrait cropped from banner); Asger Granfeldt, https://www.bihca.com/team (official study team).
+
+## Historical recap
+The final 12-tile collage reuses the existing period reconstructions and attributed archival/investigator photography and original salicylate clearance figure; the dates describe the research milestones, not the dates on which each photograph was taken.

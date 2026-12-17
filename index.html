@@ -433,6 +433,39 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.dka-photo,.dka-conclusion{transition:none}.dka[data-revealed="true"] .dka-evidence{animation:none}}
 @media(prefers-reduced-motion:reduce){.end.entering .bg,.bakery.active .bg,.bakery.mixing .bg{animation:none}.single-bake-frame img,.reaction-step{transition:none}.bake-demo.active .shot-final{opacity:1}.bake-demo.active .co2-bubbles,.bake-demo.active .cake-rise{animation:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){.scene,.hotspot .pulse,.natron-dust i{animation:none;transition:none}.travel.active .rocket-wrap{animation:none;left:39%}.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap,.travel[data-direction="trials"].active .rocket-wrap{animation:none;left:39%;transform:scaleX(-1)}.time-speed{display:none}.compare.active .comp-row,.compare.active .fact{animation:reveal .01s both}.compare.active .right-fig .before-person{animation:none;opacity:0}.compare.active .right-fig .after-person{animation:none;opacity:1}.compare.active .water-dots{animation:none}}
+
+/* Photographic recap: the four-thousand-year journey at a glance. */
+.stage[data-scene="trial-gallery"] #continue-collage{display:grid}
+#continue-collage{display:none;background:#224252;border-color:#d7e8eea3}
+#continue-collage:hover{background:#37586a}
+@media(max-width:700px){.stage[data-scene="trial-gallery"] .trial-heading{left:12%;right:25%;font-size:clamp(10px,2.7cqw,29px)}}
+.history-collage{
+  background:radial-gradient(ellipse at 38% -12%,#303235 0%,#151c23 45%,#090f17 92%);
+  color:#fff;display:block
+}
+.collage-title{position:absolute;top:3.2%;left:12%;right:12%;margin:0;text-align:center;
+  font-family:Georgia,'Times New Roman',serif;font-size:clamp(13px,3.05cqw,46px);
+  color:#f4ddad;font-weight:700;line-height:1.13;letter-spacing:.015em}
+.collage-mosaic{position:absolute;inset:12.4% 3.1% 3.8%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:.57cqw;
+  padding:.32cqw;background:#3b3a36;border:1px solid #c5a87560;border-radius:.85cqw;box-shadow:0 1.15cqw 2.8cqw #0009;overflow:hidden}
+.collage-tile{position:relative;isolation:isolate;min-width:0;min-height:0;overflow:hidden;background:#111b28;border:1px solid #cfbd9840;margin:0;border-radius:.3cqw}
+.collage-image,.collage-split{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%}
+.collage-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d1c5a36b}
+.collage-split img{display:block;width:100%;height:100%;min-width:0;object-fit:cover;object-position:center}
+.collage-tile.ancient .collage-image{background:var(--chamber) center 45%/cover no-repeat}
+.collage-tile.bakery .collage-image{background:var(--bakery) center 44%/cover no-repeat}
+.collage-tile.study .collage-image{object-position:center 28%}
+.collage-tile.paper .collage-image{object-fit:contain;object-position:center top;background:#e7e2d4}
+.collage-tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 28%,#0a111a18 37%,#090f1866 58%,#090f18dc 79%,#070d17f4 100%)}
+.collage-caption{position:absolute;z-index:1;left:.8cqw;right:.6cqw;bottom:.58cqw;display:flex;flex-direction:column;gap:.16cqw;text-shadow:0 1px 5px #000c;text-align:left}
+.collage-year{color:#ffe0a4;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(10px,2.0cqw,30px);line-height:1;white-space:nowrap}
+.collage-word{font-weight:680;font-size:clamp(8px,1.29cqw,19px);line-height:1.14;color:#fff;min-height:1.38cqw}
+.collage-tile.modern{border-color:#8bd6df5e}
+.collage-tile.modern .collage-year{color:#a9eafb}
+.history-collage.active .collage-tile{animation:collageReveal .62s cubic-bezier(.22,.72,.25,1) both;animation-delay:calc(var(--i) * 42ms)}
+@keyframes collageReveal{from{opacity:0;transform:scale(.965) translateY(.65cqw)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(prefers-reduced-motion:reduce){.history-collage.active .collage-tile{animation:none}}
+
 </style>
 </head>
 <body>
@@ -766,8 +799,25 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     <p class="trial-source">Study protocol, not a bedside prescription. · Original research: <a href="https://jamanetwork.com/journals/jama/article-abstract/2850405" target="_blank" rel="noopener noreferrer">Granfeldt et al. · JAMA · 11 June 2026 ↗</a></p>
   </div>
 </section>
+<section class="scene history-collage" id="history-collage" aria-hidden="true">
+  <h2 class="collage-title" id="collage-heading" tabindex="-1">4,000 Years of Sodium Bicarbonate</h2>
+  <div class="collage-mosaic" aria-label="Chronological collage of all twelve historical milestones">
+    <figure class="collage-tile ancient" style="--i:0"><span class="collage-image" role="img" aria-label="Reconstructed ancient Egyptian embalming chamber"></span><figcaption class="collage-caption"><span class="collage-year">1975 BCE</span><span class="collage-word">Natron mummification</span></figcaption></figure>
+    <figure class="collage-tile bakery" style="--i:1"><span class="collage-image" role="img" aria-label="Reconstructed 1830s bakery with sour milk and cake batter"></span><figcaption class="collage-caption"><span class="collage-year">1830</span><span class="collage-word">Baking with sour milk</span></figcaption></figure>
+    <figure class="collage-tile dka" style="--i:2"><span class="collage-split"><img data-art="case1892" alt="Reconstructed 1892 diabetic coma case"><img data-art="case1896" alt="Reconstructed 1896 diabetic coma case"></span><figcaption class="collage-caption"><span class="collage-year">1892–1896</span><span class="collage-word">Diabetic coma</span></figcaption></figure>
+    <figure class="collage-tile study" style="--i:3"><img class="collage-image" data-art="henderson" alt="Authentic portrait of Lawrence Joseph Henderson"><figcaption class="collage-caption"><span class="collage-year">1908</span><span class="collage-word">Buffer physiology</span></figcaption></figure>
+    <figure class="collage-tile study" style="--i:4"><img class="collage-image" data-art="hasselbalch" alt="Authentic portrait of Karl Albert Hasselbalch"><figcaption class="collage-caption"><span class="collage-year">1916</span><span class="collage-word">Blood pH equation</span></figcaption></figure>
+    <figure class="collage-tile study" style="--i:5"><img class="collage-image" data-art="albright" alt="Archival portrait of Fuller Albright"><figcaption class="collage-caption"><span class="collage-year">1940–1950</span><span class="collage-word">Renal alkali replacement</span></figcaption></figure>
+    <figure class="collage-tile paper" style="--i:6"><img class="collage-image" data-art="salicylate" alt="Original 1955 salicylate clearance versus urine pH figure"><figcaption class="collage-caption"><span class="collage-year">1955–1960</span><span class="collage-word">Salicylate elimination</span></figcaption></figure>
+    <figure class="collage-tile study" style="--i:7"><img class="collage-image" data-art="brown" alt="Authentic later portrait of Dr Kester Brown"><figcaption class="collage-caption"><span class="collage-year">1976</span><span class="collage-word">Tricyclic poisoning</span></figcaption></figure>
+    <figure class="collage-tile study" style="--i:8"><img class="collage-image" data-art="cooper" alt="Authentic later portrait of Professor David Jamie Cooper"><figcaption class="collage-caption"><span class="collage-year">1990–1991</span><span class="collage-word">Lactic acidosis</span></figcaption></figure>
+    <figure class="collage-tile study modern" style="--i:9"><img class="collage-image" data-art="jaber" alt="Authentic portrait of first author Samir Jaber"><figcaption class="collage-caption"><span class="collage-year">2018</span><span class="collage-word">BICAR-ICU · acidaemia</span></figcaption></figure>
+    <figure class="collage-tile study modern" style="--i:10"><img class="collage-image" data-art="jung" alt="Authentic later portrait of first author Boris Jung"><figcaption class="collage-caption"><span class="collage-year">2025</span><span class="collage-word">BICARICU-2 · AKI</span></figcaption></figure>
+    <figure class="collage-tile study modern" style="--i:11"><img class="collage-image" data-art="granfeldt" alt="Authentic portrait of BIHCA first author Asger Granfeldt"><figcaption class="collage-caption"><span class="collage-year">2026</span><span class="collage-word">BIHCA · CPR</span></figcaption></figure>
+  </div>
+</section>
 <div class="icon-nav left hidden" id="back-nav"><button id="back" aria-label="Previous scene" title="Previous scene">←</button></div>
-<div class="icon-nav right hidden" id="right-nav"><button id="reset" aria-label="Restart journey" title="Restart journey">↻</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+<div class="icon-nav right hidden" id="right-nav"><button id="continue-collage" aria-label="Continue to historical collage" title="Historical collage">→</button><button id="reset" aria-label="Restart journey" title="Restart journey">↻</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
 </main>
 <script>
 (()=> {
@@ -795,6 +845,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     else if(id==='hasselbalch'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true});}
     else if(id==='research-gallery') get('open-rta').focus({preventScroll:true});
     else if(id==='trial-gallery') get('open-bicar').focus({preventScroll:true});
+    else if(id==='history-collage') get('collage-heading').focus({preventScroll:true});
     else if(detailMap[id]) get(detailMap[id].back).focus({preventScroll:true});
   }
   // Astronomical year numbering lets us cross the BCE/CE boundary without displaying a year zero.
@@ -937,13 +988,14 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   get('reveal-hasselbalch').onclick=()=>{setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true})};
   get('continue-research').onclick=()=>{if(get('hasselbalch').dataset.revealed==='true')travel('research')};
   get('continue-trials').onclick=()=>travel('trials');
+  get('continue-collage').onclick=()=>show('history-collage');
   function returnToGallery(id){show(detailMap[id].gallery||'research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
   Object.entries(detailMap).forEach(([id,controls])=>{get(controls.open).onclick=()=>show(id);get(controls.back).onclick=()=>returnToGallery(id)});
   get('reset').onclick=()=>show('title');
-  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
+  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='history-collage'){show('trial-gallery');get('continue-collage').focus({preventScroll:true});return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
   show('title')
 })();
 </script>
