@@ -2,17 +2,30 @@
 
 Chapter 1: Ancient Egypt and natron
 
-Open `index.html` directly in a modern browser, or host it from the root of a GitHub Pages repository. It is self-contained, has no runtime dependencies or tracking, and does not require a server or Colab.
+Open `index.html` directly in a modern browser, or host it from the root of a GitHub Pages repository. The hosted version includes the bundled images in assets/; it has no external runtime dependencies or tracking and does not require Colab.
 
 ## Presenter controls
 - Right arrow, or click the on-screen control: advance to the next scene.
-- Start the time-travel sequence and wait 4.25 seconds to arrive at Giza.
+- Start the time-travel sequence: ten historical landscapes race past the rocket in 4.25 seconds, from 2026 CE to 1975 BCE (4,000 years earlier).
 - Click the glowing pyramid entrance to enter the chamber.
 - Click the natron basin to reveal the composition and compare the two characters.
+- Press the arrow after the natron comparison: the rocket flies forward across the centuries to 1830 CE in 4.25 seconds.
+- Click the bakery entrance in 1830, zoom into the worktable, then click the cake tin to see sour milk and bicarbonate form transient carbonic acid, release carbon dioxide and raise the cake in a single locked-camera time-lapse.
+- Click the next arrow after the cake rises: the rocket travels to 1890 and opens a comparison of Koelnitz (1892) and Lépine (1896). Press Next to reveal both clinical observations and reported circumstances of death, followed by the survival conclusion.
+- Click the next arrow after the 1890s conclusion: travel to Harvard in 1908, view Lawrence Joseph Henderson’s authentic archival portrait, and press Significance to reveal how bicarbonate and carbon dioxide influence blood acidity.
+- After the Henderson significance reveal, travel eight years forward to 1916, meet Karl Albert Hasselbalch, then reveal the modern clinical pH equation and three illustrative blood gas values.
 - Use the back and replay buttons to revisit scenes; fullscreen is available where the browser supports it.
 - Landscape orientation is recommended on a phone.
 
 ## Historical and scientific note
-All historical visuals are AI-generated educational reconstructions, not literal documentary photographs. The animated journey into a pyramid is a storytelling device; the embalming scene is not a historical claim about where a specific individual was mummified. Natron is a naturally occurring mixture, principally sodium carbonate and sodium bicarbonate, with sodium chloride and sodium sulphate among other salts; composition varies. Tissue drying is gradual, not instantaneous; the animation compresses time and uses museum-style mannequins to illustrate dehydration and final linen wrapping.
+Earlier historical scenes are AI-generated educational reconstructions, except the authentic Henderson and Hasselbalch portraits and the Finsen Institute archival photograph. The animated journey into a pyramid is a storytelling device; the embalming scene is not a historical claim about where a specific individual was mummified. Natron is a naturally occurring mixture, principally sodium carbonate and sodium bicarbonate, with sodium chloride and sodium sulphate among other salts; composition varies. Tissue drying is gradual, not instantaneous; the animation compresses time and uses museum-style mannequins to illustrate the unwrapped, dehydrated body before final linen wrapping.
 
 Reference: Global Egyptian Museum, Natron: https://www.globalegyptianmuseum.org/glossary.aspx?id=258
+
+Historical note: the American Chemical Society documents sodium bicarbonate with acidic sour milk in baking in the 1830s. This reconstruction uses sour milk as the lactic acid source and compresses the short-lived carbonic acid intermediate and baking time for teaching. It is not a documented recipe from one specific bakery. https://www.acs.org/education/whatischemistry/landmarks/bakingpowder.html
+
+Diabetic coma sources: The Year-book of Treatment (1893), p. 144 (Koelnitz, 1892), and The Year-book of Treatment (1898), pp. 113–114 (Lépine, December 1896, published 1897). These reports document transient improvements and deaths but do not establish causation or survival benefit. The images are historical educational reconstructions.
+
+Henderson source: Henderson LJ. Concerning the relationship between the strength of acids and their capacity to preserve neutrality. American Journal of Physiology 1908;21:173–179. DOI: 10.1152/ajplegacy.1908.21.2.173. The acid–base relationship is presented in modern notation. Portrait: Lawrence Joseph Henderson, circa 1940, courtesy Science History Institute, No Known Copyright, https://digital.sciencehistory.org/works/6m311p341. Harvard setting is an illustrative reconstruction.
+
+Hasselbalch source: K. A. Hasselbalch, Biochemische Zeitschrift 78:112–144, work dated 1916 (also cited as 1917): https://books.google.com/books?id=YSCvYgEACAAJ and https://www.ahajournals.org/doi/pdf/10.1161/01.RES.27.6.1012. Modern clinical formula at 37°C: pH = 6.1 + log10([HCO3-]/(0.03 × PaCO2)). Values are illustrative, not patient data. Portrait: Tikob local history (date unknown), https://tikobkommune.dk/borupgaard-gennem-tiderne/. Finsen Institute photograph: Frederik Riise / Museum of Copenhagen, undated, public domain, https://danmarkshistorien.lex.dk/Niels_Finsen_og_nobelprisen_i_1903.
