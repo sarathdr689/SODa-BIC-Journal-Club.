@@ -42,4 +42,6 @@ Hasselbalch source: K. A. Hasselbalch, Biochemische Zeitschrift 78:112–144, wo
 2018 BICAR-ICU: https://pubmed.ncbi.nlm.nih.gov/29910040/
 2025 BICARICU-2: https://jamanetwork.com/journals/jama/fullarticle/2840824
 2026 BIHCA: https://jamanetwork.com/journals/jama/article-abstract/2850405
-Outcome bars use the published percentages (bicarbonate first, comparator second). Secondary and subgroup findings are identified separately from the prespecified primary outcome. The SODa-BIC trial is reserved for a later, separate detailed chapter.
+The chambers display the actual first-author portraits, clinical question, eligible population, randomised intervention and comparator, then the key outcomes (bicarbonate first, comparator second). Full-screen outcome bars use the published percentages. These regimens are historical trial protocols, not bedside prescriptions. Secondary and subgroup findings are identified separately from the prespecified primary outcome. The SODa-BIC trial is reserved for a later, separate detailed chapter.
+
+Portrait sources (genuine investigator photos; not necessarily taken in the trial year): Samir Jaber, https://healthmanagement.org/icu/viewProfile/28413/Samir_Jaber; Boris Jung, https://facmedecine.umontpellier.fr/en/2026/communication/interview-de-boris-jung-vice-doyen-president-du-conseil-scientifique/ (July 2026 faculty interview, portrait cropped from banner); Asger Granfeldt, https://www.bihca.com/team (official study team).

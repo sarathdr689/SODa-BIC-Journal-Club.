@@ -371,6 +371,61 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 .trial-note{margin:0;font-size:clamp(8px,1.28cqw,19px);line-height:1.27;color:#d9e6ef}
 .trial-source{margin:auto 0 0;font-size:clamp(8px,1.17cqw,18px);color:#b9cddd}
 .trial-source a{color:#a9e8f5;text-underline-offset:2px}
+
+/* The clinical question and randomised comparison precede the results. */
+#trial-track .era-panel{background-size:contain;background-color:#111c29}
+#trial-track .era-panel::after{background:linear-gradient(90deg,#0a1119ab,transparent 35%,transparent 65%,#0a1119ab)}
+.trial-grid{inset:12% 3.6% 4%;gap:1.1cqw}
+.trial-card{padding:1cqw;gap:.53cqw;overflow:hidden}
+.trial-preview-head{display:grid;grid-template-columns:7.7cqw minmax(0,1fr);gap:.8cqw;align-items:center;min-height:8.45cqw}
+.trial-preview-head img{width:7.7cqw;height:8.45cqw;object-fit:cover;object-position:center 35%;border-radius:.47cqw;border:1px solid #84abc84d;background:#101b29}
+.trial-preview-heading{display:flex;flex-direction:column;gap:.42cqw;min-width:0}
+.trial-preview-heading .trial-meta{justify-content:flex-start;gap:.65cqw;flex-wrap:wrap}
+.trial-preview-heading .trial-year{font-size:clamp(12px,2.15cqw,33px)}
+.trial-preview-heading .trial-name{font-size:clamp(12px,2.05cqw,31px);white-space:nowrap}
+.trial-author{font-size:clamp(8px,1.17cqw,18px);font-weight:650;color:#b9cddd;line-height:1.15}
+.trial-question{font-weight:820;color:#f2e5c8;line-height:1.2;font-size:clamp(9px,1.42cqw,22px);margin:0}
+.trial-card .trial-question{min-height:3.4cqw}
+.trial-pop{font-size:clamp(8px,1.14cqw,17px);min-height:2.75cqw;line-height:1.18}
+.trial-arms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55cqw}
+.trial-arm{display:flex;flex-direction:column;gap:.27cqw;text-align:left;min-width:0;border-radius:.45cqw;padding:.52cqw .56cqw;font-size:clamp(8px,1.09cqw,16px);line-height:1.17;color:#dcecf4;background:#102a35;border:1px solid #6ccdd64d}
+.trial-arm.comparator{background:#202a37;border-color:#a6b5c34d}
+.arm-label{font-size:clamp(7px,.91cqw,14px);font-weight:800;color:#80dcea;display:block;line-height:1.15}
+.comparator .arm-label{color:#adbacb}
+.trial-preview-result{display:flex;flex-direction:column;gap:.23cqw;border-top:1px solid #88a0b63f;padding-top:.43cqw;min-width:0}
+.trial-preview-label{font-size:clamp(8px,1.13cqw,17px);font-weight:700;line-height:1.15;color:#eaf3f8;min-height:2.42cqw}
+.trial-preview-kind{display:block;color:#a6c4d5;font-size:clamp(7px,.93cqw,14px);font-weight:700;line-height:1.08;margin-bottom:.12cqw}
+.trial-preview-values{display:flex;align-items:baseline;gap:.58cqw;line-height:1.04;font-variant-numeric:tabular-nums}
+.trial-preview-values strong{font-size:clamp(12px,2.0cqw,30px);color:#78dce9;white-space:nowrap}
+.trial-preview-values strong:last-child{color:#b3c1d1}
+.trial-preview-values span{font-size:clamp(7px,.95cqw,14px);color:#c1cbd4}
+.trial-preview-stat{font-size:clamp(7px,1.0cqw,15px);line-height:1.05;color:#b9c9d4}
+.trial-card .trial-conclusion{padding:.57cqw .65cqw;font-size:clamp(8px,1.14cqw,17px);line-height:1.2}
+.trial-portrait{position:absolute;left:3.6%;top:14%;bottom:5%;width:19.6%;margin:0;display:flex;flex-direction:column;gap:.65cqw;align-items:center;justify-content:flex-start}
+.trial-portrait img{width:100%;max-height:71%;object-fit:contain;object-position:center;display:block;background:#101a27;border:1px solid #8195a54a;border-radius:.75cqw}
+.trial-portrait figcaption{display:flex;flex-direction:column;align-items:center;gap:.32cqw;font-size:clamp(8px,1.1cqw,17px);line-height:1.25;text-align:center;color:#b9c8d5}
+.trial-portrait figcaption strong{font-size:clamp(10px,1.6cqw,24px);font-weight:750;color:#f4e2c4}
+.trial-portrait figcaption a{color:#aadbee;font-size:clamp(7px,.97cqw,15px);line-height:1.25}
+.trial-detail-body{inset:8.5% 3.7% 3.5% 25%;gap:.51cqw}
+.trial-detail-head{gap:.8cqw;flex-wrap:wrap}
+.trial-detail-head h2{font-size:clamp(15px,3.0cqw,44px)}
+.trial-detail-head span{font-size:clamp(9px,1.45cqw,21px)}
+.trial-detail .trial-question{font-size:clamp(10px,1.53cqw,23px);line-height:1.15}
+.trial-detail .trial-design{font-size:clamp(8px,1.23cqw,18px);line-height:1.2}
+.trial-detail .trial-arms{gap:.7cqw}
+.trial-detail .trial-arm{font-size:clamp(8px,1.19cqw,18px);padding:.62cqw .8cqw;gap:.3cqw}
+.trial-detail .arm-label{font-size:clamp(8px,1.08cqw,16px)}
+.trial-detail .trial-legend{font-size:clamp(7px,1.02cqw,15px);gap:1.2cqw}
+.trial-detail-metrics{gap:.75cqw}
+.trial-detail-metrics .trial-metric{padding:.7cqw;gap:.32cqw}
+.trial-detail-metrics .trial-metric-title{font-size:clamp(9px,1.32cqw,20px);line-height:1.16;min-height:3cqw}
+.trial-detail-metrics .trial-bar-row{font-size:clamp(10px,1.6cqw,24px);grid-template-columns:minmax(0,1fr) 5.0cqw;column-gap:.5cqw}
+.trial-detail-metrics .trial-bar-track{height:.78cqw}
+.trial-detail-metrics .trial-stat{font-size:clamp(7px,1.05cqw,16px);line-height:1.18}
+.trial-detail .trial-conclusion{font-size:clamp(9px,1.29cqw,19px);padding:.55cqw .7cqw;line-height:1.2}
+.trial-detail .trial-note{font-size:clamp(8px,1.12cqw,17px);line-height:1.18}
+.trial-detail .trial-source{font-size:clamp(7px,.97cqw,15px);line-height:1.15}
+
 @media(prefers-reduced-motion:reduce){.trial-detail.active{animation:none}.trial-card{transition:none}}
 
 @media(prefers-reduced-motion:reduce){.hasselbalch[data-revealed="true"] .henderson-significance{animation:none}}
@@ -627,65 +682,88 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 </section>
 <section class="scene trial-gallery" id="trial-gallery" aria-hidden="true">
   <h2 class="trial-heading">Landmark Sodium Bicarbonate Trials</h2>
-  <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
   <div class="trial-grid">
     <button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
-      <span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span>
-      <span class="trial-name">BICAR-ICU</span><span class="trial-pop">389 patients · severe metabolic acidaemia</span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Death by day 28 or ≥1 organ failure at day 7</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 66%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:66%"></span></span><span>66%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 71%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:71%"></span></span><span>71%</span></span><span class="trial-stat">p = 0.24</span></span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Subgroup outcome</span>Day-28 survival · stage 2–3 acute kidney injury subgroup</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 54%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:54%"></span></span><span>54%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">p = 0.0283 · prespecified subgroup</span></span>
-      <span class="trial-conclusion">No significant overall primary-outcome benefit; survival signal in the acute kidney injury subgroup.</span>
+      <span class="trial-preview-head"><img data-art="jaber" alt="Authentic photograph of Samir Jaber"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span><span class="trial-name">BICAR-ICU</span><span class="trial-author">Samir Jaber et al.</span></span></span>
+      <span class="trial-question">Does correcting severe metabolic acidaemia improve ICU outcomes?</span>
+      <span class="trial-pop">389 ICU patients · pH ≤7.20</span>
+      <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>4.2% IV bicarbonate · pH target >7.30</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>Usual care; no bicarbonate</span></span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> Death by day 28 or organ failure on day 7</span><span class="trial-preview-values"><strong>66%</strong><span>vs</span><strong>71%</strong></span><span class="trial-preview-stat">p = 0.24</span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Prespecified subgroup</span> Day-28 survival in stage 2–3 AKI subgroup</span><span class="trial-preview-values"><strong>54%</strong><span>vs</span><strong>37%</strong></span><span class="trial-preview-stat">p = 0.0283</span></span>
+      <span class="trial-conclusion">Primary outcome negative overall. Survival signal in the AKI subgroup.</span>
     </button>
     <button class="trial-card" id="open-bicar2" aria-label="Explore BICARICU-2 trial, 2025">
-      <span class="trial-meta"><span class="trial-year">2025</span><span>JAMA</span></span>
-      <span class="trial-name">BICARICU-2</span><span class="trial-pop">627 analysed · severe acidaemia + acute kidney injury</span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>90-day mortality</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 62.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:62.1%"></span></span><span>62.1%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 61.7%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:61.7%"></span></span><span>61.7%</span></span><span class="trial-stat">p = 0.91</span></span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>Kidney replacement therapy by day 28</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 35%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:35%"></span></span><span>35%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 50%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:50%"></span></span><span>50%</span></span><span class="trial-stat">−15.5 percentage points</span></span>
-      <span class="trial-conclusion">No mortality benefit demonstrated; fewer patients received kidney replacement therapy.</span>
+      <span class="trial-preview-head"><img data-art="jung" alt="Authentic photograph of Boris Jung"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2025</span><span>JAMA</span></span><span class="trial-name">BICARICU-2</span><span class="trial-author">Boris Jung et al.</span></span></span>
+      <span class="trial-question">Would bicarbonate improve survival when severe acidaemia coexists with AKI?</span>
+      <span class="trial-pop">627 analysed · pH ≤7.20 + stage 2–3 AKI</span>
+      <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>4.2% IV bicarbonate · pH target ≥7.30</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>Usual care; no protocol bicarbonate</span></span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> 90-day mortality</span><span class="trial-preview-values"><strong>62.1%</strong><span>vs</span><strong>61.7%</strong></span><span class="trial-preview-stat">p = 0.91</span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Secondary outcome</span> Kidney replacement therapy by day 28</span><span class="trial-preview-values"><strong>35%</strong><span>vs</span><strong>50%</strong></span><span class="trial-preview-stat">−15.5 percentage points</span></span>
+      <span class="trial-conclusion">No mortality benefit; fewer patients started dialysis.</span>
     </button>
     <button class="trial-card" id="open-bihca" aria-label="Explore BIHCA trial, 2026">
-      <span class="trial-meta"><span class="trial-year">2026</span><span>JAMA</span></span>
-      <span class="trial-name">BIHCA</span><span class="trial-pop">779 analysed · in-hospital cardiac arrest (CPR)</span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Sustained return of spontaneous circulation</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 39%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:39%"></span></span><span>39%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">p = 0.62</span></span><span class="trial-rule"></span>
-      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>30-day survival</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 12%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:12%"></span></span><span>12%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 9.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:9.1%"></span></span><span>9.1%</span></span><span class="trial-stat">RR 1.25 (95% CI 0.84–1.88)</span></span>
-      <span class="trial-conclusion">No significant improvement in sustained circulation or 30-day survival.</span>
+      <span class="trial-preview-head"><img data-art="granfeldt" alt="Authentic photograph of Asger Granfeldt"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2026</span><span>JAMA</span></span><span class="trial-name">BIHCA</span><span class="trial-author">Asger Granfeldt et al.</span></span></span>
+      <span class="trial-question">Does giving bicarbonate during CPR improve sustained circulation?</span>
+      <span class="trial-pop">779 analysed · adult in-hospital cardiac arrest</span>
+      <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>8.4% IV bicarbonate · 50 mmol after epinephrine</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>Identical saline placebo + CPR</span></span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> Sustained return of spontaneous circulation</span><span class="trial-preview-values"><strong>39%</strong><span>vs</span><strong>37%</strong></span><span class="trial-preview-stat">p = 0.62</span></span>
+      <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Secondary outcome</span> 30-day survival</span><span class="trial-preview-values"><strong>12%</strong><span>vs</span><strong>9.1%</strong></span><span class="trial-preview-stat">RR 1.25 (95% CI 0.84–1.88)</span></span>
+      <span class="trial-conclusion">No significant benefit in sustained circulation or 30-day survival.</span>
     </button>
   </div>
 </section>
 <section class="scene trial-detail" id="bicar-detail" data-column="1" aria-hidden="true">
   <button class="chamber-back" id="back-bicar">Back to trials</button>
+  <figure class="trial-portrait">
+    <img data-art="jaber" alt="Authentic photograph of Samir Jaber">
+    <figcaption><strong>Samir Jaber</strong><span>First author</span><a href="https://healthmanagement.org/icu/viewProfile/28413/Samir_Jaber" target="_blank" rel="noopener noreferrer">HealthManagement faculty portrait; photo date not established.</a></figcaption>
+  </figure>
   <div class="trial-detail-body">
     <div class="trial-detail-head"><h2>2018 · BICAR-ICU</h2><span>The Lancet</span></div>
-    <p class="trial-design">Multicentre, open-label randomised trial · 389 patients with severe metabolic acidaemia (pH ≤7.20).</p>
+    <p class="trial-question">Does correcting severe metabolic acidaemia improve ICU outcomes?</p>
+    <p class="trial-design">389 adults in 26 French ICUs · open-label randomised trial. Severe metabolic acidaemia: pH ≤7.20, HCO₃⁻ ≤20 mmol/L, PaCO₂ ≤45 mmHg, with SOFA ≥4 or lactate ≥2 mmol/L.</p>
+    <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>4.2% IV sodium bicarbonate, 125–250 mL per infusion over 30 min. Initial 24-h limit: 1 L; arterial pH target >7.30.</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>Usual care without protocol bicarbonate infusion; open-label, no placebo.</span></span></span>
     <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
     <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Death by day 28 or ≥1 organ failure at day 7</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 66%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:66%"></span></span><span>66%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 71%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:71%"></span></span><span>71%</span></span><span class="trial-stat">Absolute difference −5.5 percentage points (95% CI −15.2 to 4.2); p = 0.24.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Prespecified subgroup outcome</span>Day-28 survival · stage 2–3 acute kidney injury subgroup</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 54%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:54%"></span></span><span>54%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">Kaplan–Meier survival; prespecified subgroup (n = 182); p = 0.0283.</span></span></div>
-    <p class="trial-conclusion">No significant overall primary-outcome benefit; survival signal in the acute kidney injury subgroup.</p>
-    <p class="trial-note">Subgroup finding motivated a dedicated trial in patients with kidney injury. It does not establish a survival benefit in the overall population.</p>
-    <p class="trial-source">Original research: <a href="https://pubmed.ncbi.nlm.nih.gov/29910040/" target="_blank" rel="noopener noreferrer">Jaber et al. · The Lancet · 2018 ↗</a></p>
+    <p class="trial-conclusion">Correcting pH did not significantly improve the primary outcome overall. The prespecified stage 2–3 AKI subgroup showed a survival signal, prompting BICARICU-2.</p>
+    <p class="trial-note">AKI subgroup: n = 182. This finding is not proof of overall benefit.</p>
+    <p class="trial-source">Study protocol, not a bedside prescription. · Original research: <a href="https://pubmed.ncbi.nlm.nih.gov/29910040/" target="_blank" rel="noopener noreferrer">Jaber et al. · The Lancet · 2018 ↗</a></p>
   </div>
 </section>
 <section class="scene trial-detail" id="bicar2-detail" data-column="2" aria-hidden="true">
   <button class="chamber-back" id="back-bicar2">Back to trials</button>
+  <figure class="trial-portrait">
+    <img data-art="jung" alt="Authentic photograph of Boris Jung">
+    <figcaption><strong>Boris Jung</strong><span>First author</span><a href="https://facmedecine.umontpellier.fr/en/2026/communication/interview-de-boris-jung-vice-doyen-president-du-conseil-scientifique/" target="_blank" rel="noopener noreferrer">Montpellier medical faculty, July 2026 interview; later portrait.</a></figcaption>
+  </figure>
   <div class="trial-detail-body">
     <div class="trial-detail-head"><h2>2025 · BICARICU-2</h2><span>JAMA</span></div>
-    <p class="trial-design">Multicentre, open-label randomised trial · 640 randomised; 627 analysed. Severe metabolic acidaemia (pH ≤7.20) with moderate-to-severe acute kidney injury.</p>
+    <p class="trial-question">Would bicarbonate improve survival when severe acidaemia coexists with AKI?</p>
+    <p class="trial-design">640 randomised; 627 analysed · multicentre open-label trial. Severe metabolic acidaemia (pH ≤7.20) with moderate-to-severe AKI (KDIGO stage 2–3).</p>
+    <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>4.2% IV sodium bicarbonate, 125–250 mL over 30 min. Initial 24-h limit: 1 L; target pH ≥7.30, up to day 28 or ICU discharge.</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>Usual care without allocated bicarbonate or placebo. 47 controls received rescue bicarbonate.</span></span></span>
     <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
     <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>90-day mortality</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 62.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:62.1%"></span></span><span>62.1%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 61.7%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:61.7%"></span></span><span>61.7%</span></span><span class="trial-stat">Absolute difference +0.4 percentage points (95% CI −7.2 to 8.0); p = 0.91.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>Kidney replacement therapy by day 28</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 35%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:35%"></span></span><span>35%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 50%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:50%"></span></span><span>50%</span></span><span class="trial-stat">Absolute difference −15.5 percentage points (95% CI −23.1 to −7.8).</span></span></div>
-    <p class="trial-conclusion">No mortality benefit demonstrated; fewer patients received kidney replacement therapy.</p>
-    <p class="trial-note">The open-label secondary finding reflects treatment initiation, not proof of improved renal recovery or survival.</p>
-    <p class="trial-source">Original research: <a href="https://jamanetwork.com/journals/jama/fullarticle/2840824" target="_blank" rel="noopener noreferrer">Jung et al. · JAMA · 2025 ↗</a></p>
+    <p class="trial-conclusion">The earlier AKI survival signal was not confirmed. Bicarbonate reduced kidney replacement therapy initiation but did not improve 90-day survival.</p>
+    <p class="trial-note">Open-label initiation of kidney replacement therapy is not proof of improved renal recovery.</p>
+    <p class="trial-source">Study protocol, not a bedside prescription. · Original research: <a href="https://jamanetwork.com/journals/jama/fullarticle/2840824" target="_blank" rel="noopener noreferrer">Jung et al. · JAMA · 2025 ↗</a></p>
   </div>
 </section>
 <section class="scene trial-detail" id="bihca-detail" data-column="3" aria-hidden="true">
   <button class="chamber-back" id="back-bihca">Back to trials</button>
+  <figure class="trial-portrait">
+    <img data-art="granfeldt" alt="Authentic photograph of Asger Granfeldt">
+    <figcaption><strong>Asger Granfeldt</strong><span>First author</span><a href="https://www.bihca.com/team" target="_blank" rel="noopener noreferrer">Official BIHCA investigator portrait; photo date not established.</a></figcaption>
+  </figure>
   <div class="trial-detail-body">
     <div class="trial-detail-head"><h2>2026 · BIHCA</h2><span>JAMA</span></div>
-    <p class="trial-design">Double-blind, placebo-controlled randomised trial · 913 randomised; 779 analysed. In-hospital cardiac arrest after at least one dose of epinephrine.</p>
+    <p class="trial-question">Does giving bicarbonate during CPR improve sustained circulation?</p>
+    <p class="trial-design">913 randomised; 779 analysed · 21 Danish hospitals, double-blind trial. Adults with in-hospital arrest after epinephrine; excluded patients with a clinical indication for bicarbonate.</p>
+    <span class="trial-arms"><span class="trial-arm intervention"><span class="arm-label">Bicarbonate arm</span><span>50 mmol (50 mL of 8.4%) IV after initial epinephrine. If arrest persisted, one further 50-mmol dose after the next epinephrine (100 mmol maximum).</span></span><span class="trial-arm comparator"><span class="arm-label">Comparator arm</span><span>0.9% saline in matched blinded vials, at the same time points; standard resuscitation in both arms.</span></span></span>
     <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
     <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Sustained return of spontaneous circulation</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 39%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:39%"></span></span><span>39%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">Risk ratio 1.05 (95% CI 0.88 to 1.24); p = 0.62.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>30-day survival</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 12%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:12%"></span></span><span>12%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 9.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:9.1%"></span></span><span>9.1%</span></span><span class="trial-stat">Risk ratio 1.25 (95% CI 0.84 to 1.88).</span></span></div>
-    <p class="trial-conclusion">No significant improvement in sustained circulation or 30-day survival.</p>
-    <p class="trial-note">Favourable neurological outcome at day 30: 8.1% vs 5.4% (risk ratio 1.39, 95% CI 0.82–2.34). Findings do not support routine bicarbonate during in-hospital cardiac arrest.</p>
-    <p class="trial-source">Original research: <a href="https://jamanetwork.com/journals/jama/article-abstract/2850405" target="_blank" rel="noopener noreferrer">BIHCA trial · JAMA · 11 June 2026 ↗</a></p>
+    <p class="trial-conclusion">Routine bicarbonate during in-hospital arrest did not significantly improve sustained circulation. Longer-term survival benefit was not established.</p>
+    <p class="trial-note">Favourable neurological outcome: 8.1% vs 5.4%; risk ratio 1.39 (95% CI 0.82–2.34). Not a trial of specific indications such as hyperkalaemia.</p>
+    <p class="trial-source">Study protocol, not a bedside prescription. · Original research: <a href="https://jamanetwork.com/journals/jama/article-abstract/2850405" target="_blank" rel="noopener noreferrer">Granfeldt et al. · JAMA · 11 June 2026 ↗</a></p>
   </div>
 </section>
 <div class="icon-nav left hidden" id="back-nav"><button id="back" aria-label="Previous scene" title="Previous scene">←</button></div>
@@ -693,7 +771,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 </main>
 <script>
 (()=> {
-  const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp",albright:"assets/67312783a6ec3184.webp",salicylate:"assets/c03e0191fcbedecb.webp",brown:"assets/f6db83d736de2ba1.webp",cooper:"assets/3bd88a16d4d111f3.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
+  const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp",albright:"assets/67312783a6ec3184.webp",salicylate:"assets/c03e0191fcbedecb.webp",brown:"assets/f6db83d736de2ba1.webp",cooper:"assets/3bd88a16d4d111f3.webp",jaber:"assets/c7650667bccd13f3.webp",jung:"assets/bd85308eee7d28a0.webp",granfeldt:"assets/f390f7eec0e1cc6c.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
   const stage=document.getElementById('stage'), all=[...document.querySelectorAll('.scene')];
   let current='title', timer=0, frame=0, busy=false;
   const detailMap={'rta-detail':{open:'open-rta',back:'back-rta'},'salicylate-detail':{open:'open-salicylate',back:'back-salicylate'},'tca-detail':{open:'open-tca',back:'back-tca'},'lactate-detail':{open:'open-lactate',back:'back-lactate'},'bicar-detail':{open:'open-bicar',back:'back-bicar',gallery:'trial-gallery'},'bicar2-detail':{open:'open-bicar2',back:'back-bicar2',gallery:'trial-gallery'},'bihca-detail':{open:'open-bihca',back:'back-bihca',gallery:'trial-gallery'}};
@@ -749,9 +827,9 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     {year:1991,name:'Lactic acidosis research',art:'assets/3bd88a16d4d111f3.webp'}
   ];
   const trialEras=[researchEras[researchEras.length-1],
-    {year:2018,name:'BICAR-ICU · The Lancet',art:eras[0].art},
-    {year:2025,name:'BICARICU-2 · JAMA',art:eras[0].art},
-    {year:2026,name:'BIHCA · JAMA',art:eras[0].art}
+    {year:2018,name:'BICAR-ICU · The Lancet',art:assets.jaber},
+    {year:2025,name:'BICARICU-2 · JAMA',art:assets.jung},
+    {year:2026,name:'BIHCA · JAMA',art:assets.granfeldt}
   ];
   const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'),researchTrack=get('research-track'),trialTrack=get('trial-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function installTrack(items,el,direction){
@@ -769,7 +847,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   installTrack(trialEras,trialTrack,'forward');
   get('arrival-bg').style.backgroundImage='url("'+era1830.art+'")';
   // Predecode every frame so neither rapid journey pauses on first viewing.
-  [...eras,era1830,era1860,era1890,era1908,era1916,...researchEras.slice(1)].forEach(era=>{const img=new Image();img.src=era.art;img.decode?.().catch(()=>{})});
+  [...eras,era1830,era1860,era1890,era1908,era1916,...researchEras.slice(1),...trialEras.slice(1)].forEach(era=>{const img=new Image();img.src=era.art;img.decode?.().catch(()=>{})});
   for(let i=0;i<25;i++){
     const line=document.createElement('i');line.style.cssText='--y:'+((i*37+8)%100)+'%;--w:'+(6+(i*7)%24)+'%;--speed:'+(0.23+(i%5)*.06)+'s;--delay:'+(-i*.093)+'s';get('time-speed').append(line);
   }
