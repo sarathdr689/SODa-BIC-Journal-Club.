@@ -15,6 +15,7 @@ Open `index.html` directly in a modern browser, or host it from the root of a Gi
 - Click the next arrow after the 1890s conclusion: travel to Harvard in 1908, view Lawrence Joseph Henderson’s authentic archival portrait, and press Significance to reveal how bicarbonate and carbon dioxide influence blood acidity.
 - After the Henderson significance reveal, travel eight years forward to 1916, meet Karl Albert Hasselbalch, then reveal the modern clinical pH equation and three illustrative blood gas values.
 - After the 1916 significance reveal, click the arrow. The rocket carries the SODIUM BICARBONATE BEYOND DKA banner and reaches a four-chamber gallery covering 1940–1950, 1955–1960, 1976 and 1990–1991. Select any chamber to zoom into its evidence and use Back to return to the gallery.
+- Click Next in the four-chamber gallery to travel from 1991 to 2026 and compare three landmark randomised trials (BICAR-ICU, BICARICU-2 and BIHCA). All bars share a 0–100% scale; select a trial for a concise full-screen study summary, outcome confidence intervals and primary-source link.
 - Use the back and replay buttons to revisit scenes; fullscreen is available where the browser supports it.
 - Landscape orientation is recommended on a phone.
 
@@ -36,3 +37,9 @@ Hasselbalch source: K. A. Hasselbalch, Biochemische Zeitschrift 78:112–144, wo
 1955–1960: Gutman et al. (1955), original Fig. 2 on salicylate/inulin clearance ratio versus urine pH, https://doi.org/10.1172/JCI103124; Oliver and Dyer (1960), https://pubmed.ncbi.nlm.nih.gov/14428719/.
 1976: T.C.K. Brown portrait published March 2019 in The Australian Anaesthetist (photo date unknown; later portrait), https://asa.org.au/wp-content/uploads/2024/04/Australian-Anaesthetist-March-19.pdf#page=63; clinical and experimental papers (1976), https://pubmed.ncbi.nlm.nih.gov/994903/ and https://pubmed.ncbi.nlm.nih.gov/7377/.
 1990–91: genuine later image of David Jamie Cooper published 2021 by Monash University, https://www.monash.edu/medicine/news/latest/2021-articles/jamie-cooper-ao-appointed-sir-john-monash-distinguished-professor; Cooper et al. (1990) https://pubmed.ncbi.nlm.nih.gov/2156475/; Mathieu et al. (1991) https://pubmed.ncbi.nlm.nih.gov/1935152/. Figures and photographs are attributed to their sources; later portraits are not photographs taken at the time of the experiments. Every chamber is a concise educational summary; the studies are not treatment protocols.
+
+## Three chambers — landmark randomised trials
+2018 BICAR-ICU: https://pubmed.ncbi.nlm.nih.gov/29910040/
+2025 BICARICU-2: https://jamanetwork.com/journals/jama/fullarticle/2840824
+2026 BIHCA: https://jamanetwork.com/journals/jama/article-abstract/2850405
+Outcome bars use the published percentages (bicarbonate first, comparator second). Secondary and subgroup findings are identified separately from the prespecified primary outcome. The SODa-BIC trial is reserved for a later, separate detailed chapter.

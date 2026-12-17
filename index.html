@@ -40,18 +40,20 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 @keyframes timeStreak{from{transform:translateX(-10cqw)}to{transform:translateX(145cqw)}}
 .rocket-wrap{position:absolute;width:23%;height:15%;top:41%;left:101%;filter:drop-shadow(3px 8px 10px #07121f75);z-index:3;will-change:transform;pointer-events:none}
 .travel.active .rocket-wrap{animation:rocketFlight 4.25s cubic-bezier(.3,.04,.5,1) both}
-#forward-track,#dka-track,#henderson-track,#hasselbalch-track,#research-track{display:none}
-.travel[data-direction="forward"] #time-track,.travel[data-direction="dka"] #time-track,.travel[data-direction="henderson"] #time-track,.travel[data-direction="hasselbalch"] #time-track,.travel[data-direction="research"] #time-track{display:none}
+#forward-track,#dka-track,#henderson-track,#hasselbalch-track,#research-track,#trial-track{display:none}
+.travel[data-direction="forward"] #time-track,.travel[data-direction="dka"] #time-track,.travel[data-direction="henderson"] #time-track,.travel[data-direction="hasselbalch"] #time-track,.travel[data-direction="research"] #time-track,.travel[data-direction="trials"] #time-track{display:none}
 .travel[data-direction="forward"] #forward-track{display:block}
 .travel[data-direction="dka"] #dka-track{display:block}
 .travel[data-direction="henderson"] #henderson-track{display:block}
 .travel[data-direction="hasselbalch"] #hasselbalch-track{display:block}
 .travel[data-direction="research"] #research-track{display:block}
-.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap{left:-24%;animation-name:rocketFlightForward}
+.travel[data-direction="trials"] #trial-track{display:block}
+.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap,.travel[data-direction="trials"].active .rocket-wrap{left:-24%;animation-name:rocketFlightForward}
 .travel[data-direction="dka"].active .rocket-wrap{animation-duration:2.6s}
 .travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap{animation-duration:1.9s}
-.travel[data-direction="forward"] .time-speed i,.travel[data-direction="dka"] .time-speed i,.travel[data-direction="henderson"] .time-speed i,.travel[data-direction="hasselbalch"] .time-speed i,.travel[data-direction="research"] .time-speed i{animation-direction:reverse}
+.travel[data-direction="forward"] .time-speed i,.travel[data-direction="dka"] .time-speed i,.travel[data-direction="henderson"] .time-speed i,.travel[data-direction="hasselbalch"] .time-speed i,.travel[data-direction="research"] .time-speed i,.travel[data-direction="trials"] .time-speed i{animation-direction:reverse}
 .travel[data-direction="research"].active .rocket-wrap{animation-duration:3.2s;top:34%}
+.travel[data-direction="trials"].active .rocket-wrap{animation-duration:2.4s}
 .rocket-banner{display:none;position:absolute;z-index:4;top:87%;left:-36%;width:169%;min-height:53%;background:linear-gradient(180deg,#e8daba,#c9b18b);color:#31261d;padding:.65cqw .45cqw;text-align:center;font-size:clamp(9px,1.38cqw,22px);font-weight:900;line-height:1.16;box-shadow:0 3px 10px #0009;border:.14cqw solid #b99458;border-radius:.18cqw;transform:scaleX(-1);transform-origin:50% 0}
 .rocket-banner::before,.rocket-banner::after{content:"";position:absolute;width:.13cqw;height:1.65cqw;background:#e6d1a3;top:-1.65cqw}
 .rocket-banner::before{left:13%;transform:rotate(15deg);transform-origin:bottom}
@@ -284,7 +286,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 /* Four independently explorable historical chambers. */
 .research-gallery,.research-chamber{background:radial-gradient(ellipse at 48% 0%,#203347 0%,#101926 50%,#080d15 100%)}
 .gallery-heading{position:absolute;top:4.3%;left:11%;right:11%;margin:0;text-align:center;font-weight:850;font-size:clamp(13px,3.05cqw,46px);letter-spacing:.015em;color:#f3e2bf;line-height:1.16}
-.gallery-grid{position:absolute;inset:13.5% 3.7% 5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.05cqw}
+.gallery-grid{position:absolute;inset:13.5% 3.7% 11.5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.05cqw}
 .gallery-card{display:grid;grid-template-columns:39% 1fr;align-items:stretch;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(135deg,#172536,#0d1724);border:1px solid #a6b6c45c;border-radius:.85cqw;padding:0;text-align:left;box-shadow:0 .5cqw 1.4cqw #0005;transition:background .2s,border-color .2s,transform .2s}
 .gallery-card:hover,.gallery-card:focus-visible{border-color:#e9c78f;transform:translateY(-.22cqw);background:#1f3545}
 .gallery-picture{display:flex;align-items:center;justify-content:center;background:#0a101a;min-height:0;min-width:0;overflow:hidden}
@@ -324,11 +326,58 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 .research-metrics .warn{color:#f3d3a7}
 @media(prefers-reduced-motion:reduce){.research-chamber.active,.travel[data-direction="research"] .rocket-banner{animation:none}.gallery-card{transition:none}}
 
+
+/* Landmark trials: aligned, common 0–100% outcome scales. */
+#continue-trials{position:absolute;bottom:1.2%;left:50%;transform:translateX(-50%);width:clamp(26px,3.7cqw,56px);font-size:clamp(14px,2.6cqw,38px)}
+.trial-gallery,.trial-detail{background:radial-gradient(ellipse at 48% 0%,#203347 0%,#101926 50%,#080d15 100%)}
+.trial-heading{position:absolute;top:4%;left:11%;right:11%;text-align:center;margin:0;color:#f3e2bf;font-size:clamp(13px,3.08cqw,46px);line-height:1.1;font-weight:850}
+.trial-legend{position:absolute;top:12%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:1.7cqw;font-size:clamp(8px,1.22cqw,18px);color:#d9e6ee}
+.trial-legend span{display:flex;align-items:center;gap:.4cqw}
+.trial-legend i{width:1.1cqw;height:.8cqw;border-radius:.15cqw;background:#78dce9}
+.trial-legend .control-key{background:#98a9bc}
+.trial-grid{position:absolute;inset:17% 3.6% 5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.05cqw}
+.trial-card{appearance:none;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:.66cqw;padding:1.15cqw 1.15cqw .75cqw;border:1px solid #90abba66;border-radius:.85cqw;color:#f1f6fa;background:linear-gradient(155deg,#1a2b3d,#101b29 75%);box-shadow:0 .45cqw 1.2cqw #0004;transition:border-color .2s,transform .2s}
+.trial-card:hover,.trial-card:focus-visible{border-color:#f4d69e;transform:translateY(-.18cqw)}
+.trial-meta{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font-size:clamp(8px,1.1cqw,17px);color:#b9ccd8;font-weight:700;line-height:1.1}
+.trial-year{font-size:clamp(13px,2.5cqw,38px);font-weight:850;color:#f4d69e}
+.trial-name{display:block;font-size:clamp(12px,2.05cqw,31px);font-weight:850;line-height:1.09;color:#f0f7fb}
+.trial-pop{display:block;color:#c0d2df;font-size:clamp(8px,1.19cqw,18px);line-height:1.23;min-height:2.93cqw}
+.trial-rule{display:block;height:1px;background:#9ab4ca33;margin:.05cqw 0}
+.trial-metric{display:flex;flex-direction:column;gap:.42cqw;min-width:0}
+.trial-metric-title{font-size:clamp(8px,1.27cqw,20px);line-height:1.18;font-weight:750;color:#eaf3f8;min-height:2.9cqw;display:block}
+.trial-metric-title .metric-kind{display:block;color:#a6c4d5;font-size:clamp(7px,.93cqw,14px);font-weight:700;margin-bottom:.22cqw;letter-spacing:.04em;text-transform:uppercase}
+.trial-bar-row{display:grid;grid-template-columns:minmax(0,1fr) 4.45cqw;align-items:center;column-gap:.55cqw;font-size:clamp(9px,1.35cqw,20px);font-weight:800;font-variant-numeric:tabular-nums}
+.trial-bar-track{display:block;height:.66cqw;min-height:3px;background:#08121c;border-radius:2px;overflow:hidden}
+.trial-bar-fill{height:100%;display:block;border-radius:2px;background:#78dce9;width:var(--value)}
+.trial-bar-row.control .trial-bar-fill{background:#98a9bc}
+.trial-bar-row.control{color:#b9c8d5}
+.trial-stat{font-size:clamp(7px,1.03cqw,16px);color:#c2d0dc;line-height:1.19;display:block}
+.trial-conclusion{display:block;margin-top:auto;padding:.66cqw .75cqw;border-left:.26cqw solid #f4d69e;background:#45392755;color:#f4e4c5;font-size:clamp(8px,1.25cqw,19px);font-weight:750;line-height:1.23}
+.trial-detail.active{animation:chamberZoom .42s cubic-bezier(.16,.84,.22,1) both;transform-origin:var(--zoom-origin,50% 50%)}
+.trial-detail[data-column="1"]{--zoom-origin:17% 55%}.trial-detail[data-column="2"]{--zoom-origin:50% 55%}.trial-detail[data-column="3"]{--zoom-origin:83% 55%}
+.trial-detail-body{position:absolute;inset:12.7% 5.2% 4.2%;display:flex;flex-direction:column;gap:.75cqw}
+.trial-detail-head{display:flex;align-items:baseline;gap:1.2cqw}
+.trial-detail-head h2{margin:0;font-size:clamp(15px,3.7cqw,54px);color:#f4d69e;line-height:1}
+.trial-detail-head span{color:#c5d8e3;font-size:clamp(9px,1.65cqw,25px);font-weight:650}
+.trial-design{font-size:clamp(9px,1.45cqw,22px);line-height:1.25;color:#dfebf3;margin:0}
+.trial-detail-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05cqw}
+.trial-detail-metrics .trial-metric{border:1px solid #84abc849;border-radius:.65cqw;background:#172735;padding:1cqw;gap:.6cqw}
+.trial-detail-metrics .trial-metric-title{font-size:clamp(10px,1.64cqw,24px);min-height:0}
+.trial-detail-metrics .trial-bar-row{font-size:clamp(12px,2cqw,30px);grid-template-columns:minmax(0,1fr) 6.2cqw}
+.trial-detail-metrics .trial-bar-track{height:1.05cqw}
+.trial-detail-metrics .trial-stat{font-size:clamp(8px,1.2cqw,18px)}
+.trial-detail .trial-legend{position:static;justify-content:flex-start}
+.trial-detail .trial-conclusion{margin-top:0;font-size:clamp(9px,1.46cqw,22px)}
+.trial-note{margin:0;font-size:clamp(8px,1.28cqw,19px);line-height:1.27;color:#d9e6ef}
+.trial-source{margin:auto 0 0;font-size:clamp(8px,1.17cqw,18px);color:#b9cddd}
+.trial-source a{color:#a9e8f5;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){.trial-detail.active{animation:none}.trial-card{transition:none}}
+
 @media(prefers-reduced-motion:reduce){.hasselbalch[data-revealed="true"] .henderson-significance{animation:none}}
 @media(prefers-reduced-motion:reduce){.henderson[data-revealed="true"] .henderson-significance{animation:none}}
 @media(prefers-reduced-motion:reduce){.dka-photo,.dka-conclusion{transition:none}.dka[data-revealed="true"] .dka-evidence{animation:none}}
 @media(prefers-reduced-motion:reduce){.end.entering .bg,.bakery.active .bg,.bakery.mixing .bg{animation:none}.single-bake-frame img,.reaction-step{transition:none}.bake-demo.active .shot-final{opacity:1}.bake-demo.active .co2-bubbles,.bake-demo.active .cake-rise{animation:none;opacity:0}}
-@media (prefers-reduced-motion:reduce){.scene,.hotspot .pulse,.natron-dust i{animation:none;transition:none}.travel.active .rocket-wrap{animation:none;left:39%}.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap{animation:none;left:39%;transform:scaleX(-1)}.time-speed{display:none}.compare.active .comp-row,.compare.active .fact{animation:reveal .01s both}.compare.active .right-fig .before-person{animation:none;opacity:0}.compare.active .right-fig .after-person{animation:none;opacity:1}.compare.active .water-dots{animation:none}}
+@media (prefers-reduced-motion:reduce){.scene,.hotspot .pulse,.natron-dust i{animation:none;transition:none}.travel.active .rocket-wrap{animation:none;left:39%}.travel[data-direction="forward"].active .rocket-wrap,.travel[data-direction="dka"].active .rocket-wrap,.travel[data-direction="henderson"].active .rocket-wrap,.travel[data-direction="hasselbalch"].active .rocket-wrap,.travel[data-direction="research"].active .rocket-wrap,.travel[data-direction="trials"].active .rocket-wrap{animation:none;left:39%;transform:scaleX(-1)}.time-speed{display:none}.compare.active .comp-row,.compare.active .fact{animation:reveal .01s both}.compare.active .right-fig .before-person{animation:none;opacity:0}.compare.active .right-fig .after-person{animation:none;opacity:1}.compare.active .water-dots{animation:none}}
 </style>
 </head>
 <body>
@@ -344,6 +393,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   <div class="time-track" id="henderson-track" aria-hidden="true"></div>
   <div class="time-track" id="hasselbalch-track" aria-hidden="true"></div>
   <div class="time-track" id="research-track" aria-hidden="true"></div>
+  <div class="time-track" id="trial-track" aria-hidden="true"></div>
   <div class="travel-vignette" aria-hidden="true"></div>
   <div class="time-speed" id="time-speed" aria-hidden="true"></div>
   <div class="time-readout" aria-live="off"><div class="year" id="year">2026 CE</div><div class="era-name" id="era-name">Modern era</div></div>
@@ -524,6 +574,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
       <span class="gallery-card-copy"><span class="gallery-date">1990–1991</span><span class="gallery-role">Buffering agent</span><span class="gallery-example">Lactic acidosis and circulatory shock</span><span class="gallery-credit">D. J. Cooper · later photograph, 2021</span><span class="gallery-open" aria-hidden="true">→</span></span>
     </button>
   </div>
+  <button class="arrow" id="continue-trials" aria-label="Continue to landmark clinical trials">→</button>
 </section>
 <section class="scene research-chamber" id="rta-detail" data-quadrant="1" aria-hidden="true">
   <button class="chamber-back" id="back-rta">Back to chambers</button>
@@ -574,6 +625,69 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     <p class="research-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/2156475/" target="_blank" rel="noopener noreferrer">Cooper et al., 1990</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1935152/" target="_blank" rel="noopener noreferrer">Mathieu et al., 1991</a></p>
   </div>
 </section>
+<section class="scene trial-gallery" id="trial-gallery" aria-hidden="true">
+  <h2 class="trial-heading">Landmark Sodium Bicarbonate Trials</h2>
+  <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
+  <div class="trial-grid">
+    <button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
+      <span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span>
+      <span class="trial-name">BICAR-ICU</span><span class="trial-pop">389 patients · severe metabolic acidaemia</span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Death by day 28 or ≥1 organ failure at day 7</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 66%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:66%"></span></span><span>66%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 71%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:71%"></span></span><span>71%</span></span><span class="trial-stat">p = 0.24</span></span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Subgroup outcome</span>Day-28 survival · stage 2–3 acute kidney injury subgroup</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 54%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:54%"></span></span><span>54%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">p = 0.0283 · prespecified subgroup</span></span>
+      <span class="trial-conclusion">No significant overall primary-outcome benefit; survival signal in the acute kidney injury subgroup.</span>
+    </button>
+    <button class="trial-card" id="open-bicar2" aria-label="Explore BICARICU-2 trial, 2025">
+      <span class="trial-meta"><span class="trial-year">2025</span><span>JAMA</span></span>
+      <span class="trial-name">BICARICU-2</span><span class="trial-pop">627 analysed · severe acidaemia + acute kidney injury</span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>90-day mortality</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 62.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:62.1%"></span></span><span>62.1%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 61.7%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:61.7%"></span></span><span>61.7%</span></span><span class="trial-stat">p = 0.91</span></span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>Kidney replacement therapy by day 28</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 35%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:35%"></span></span><span>35%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 50%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:50%"></span></span><span>50%</span></span><span class="trial-stat">−15.5 percentage points</span></span>
+      <span class="trial-conclusion">No mortality benefit demonstrated; fewer patients received kidney replacement therapy.</span>
+    </button>
+    <button class="trial-card" id="open-bihca" aria-label="Explore BIHCA trial, 2026">
+      <span class="trial-meta"><span class="trial-year">2026</span><span>JAMA</span></span>
+      <span class="trial-name">BIHCA</span><span class="trial-pop">779 analysed · in-hospital cardiac arrest (CPR)</span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Sustained return of spontaneous circulation</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 39%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:39%"></span></span><span>39%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">p = 0.62</span></span><span class="trial-rule"></span>
+      <span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>30-day survival</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 12%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:12%"></span></span><span>12%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 9.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:9.1%"></span></span><span>9.1%</span></span><span class="trial-stat">RR 1.25 (95% CI 0.84–1.88)</span></span>
+      <span class="trial-conclusion">No significant improvement in sustained circulation or 30-day survival.</span>
+    </button>
+  </div>
+</section>
+<section class="scene trial-detail" id="bicar-detail" data-column="1" aria-hidden="true">
+  <button class="chamber-back" id="back-bicar">Back to trials</button>
+  <div class="trial-detail-body">
+    <div class="trial-detail-head"><h2>2018 · BICAR-ICU</h2><span>The Lancet</span></div>
+    <p class="trial-design">Multicentre, open-label randomised trial · 389 patients with severe metabolic acidaemia (pH ≤7.20).</p>
+    <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
+    <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Death by day 28 or ≥1 organ failure at day 7</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 66%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:66%"></span></span><span>66%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 71%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:71%"></span></span><span>71%</span></span><span class="trial-stat">Absolute difference −5.5 percentage points (95% CI −15.2 to 4.2); p = 0.24.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Prespecified subgroup outcome</span>Day-28 survival · stage 2–3 acute kidney injury subgroup</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 54%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:54%"></span></span><span>54%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">Kaplan–Meier survival; prespecified subgroup (n = 182); p = 0.0283.</span></span></div>
+    <p class="trial-conclusion">No significant overall primary-outcome benefit; survival signal in the acute kidney injury subgroup.</p>
+    <p class="trial-note">Subgroup finding motivated a dedicated trial in patients with kidney injury. It does not establish a survival benefit in the overall population.</p>
+    <p class="trial-source">Original research: <a href="https://pubmed.ncbi.nlm.nih.gov/29910040/" target="_blank" rel="noopener noreferrer">Jaber et al. · The Lancet · 2018 ↗</a></p>
+  </div>
+</section>
+<section class="scene trial-detail" id="bicar2-detail" data-column="2" aria-hidden="true">
+  <button class="chamber-back" id="back-bicar2">Back to trials</button>
+  <div class="trial-detail-body">
+    <div class="trial-detail-head"><h2>2025 · BICARICU-2</h2><span>JAMA</span></div>
+    <p class="trial-design">Multicentre, open-label randomised trial · 640 randomised; 627 analysed. Severe metabolic acidaemia (pH ≤7.20) with moderate-to-severe acute kidney injury.</p>
+    <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
+    <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>90-day mortality</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 62.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:62.1%"></span></span><span>62.1%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 61.7%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:61.7%"></span></span><span>61.7%</span></span><span class="trial-stat">Absolute difference +0.4 percentage points (95% CI −7.2 to 8.0); p = 0.91.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>Kidney replacement therapy by day 28</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 35%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:35%"></span></span><span>35%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 50%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:50%"></span></span><span>50%</span></span><span class="trial-stat">Absolute difference −15.5 percentage points (95% CI −23.1 to −7.8).</span></span></div>
+    <p class="trial-conclusion">No mortality benefit demonstrated; fewer patients received kidney replacement therapy.</p>
+    <p class="trial-note">The open-label secondary finding reflects treatment initiation, not proof of improved renal recovery or survival.</p>
+    <p class="trial-source">Original research: <a href="https://jamanetwork.com/journals/jama/fullarticle/2840824" target="_blank" rel="noopener noreferrer">Jung et al. · JAMA · 2025 ↗</a></p>
+  </div>
+</section>
+<section class="scene trial-detail" id="bihca-detail" data-column="3" aria-hidden="true">
+  <button class="chamber-back" id="back-bihca">Back to trials</button>
+  <div class="trial-detail-body">
+    <div class="trial-detail-head"><h2>2026 · BIHCA</h2><span>JAMA</span></div>
+    <p class="trial-design">Double-blind, placebo-controlled randomised trial · 913 randomised; 779 analysed. In-hospital cardiac arrest after at least one dose of epinephrine.</p>
+    <div class="trial-legend"><span><i></i> Sodium bicarbonate</span><span><i class="control-key"></i> Control / placebo</span><span>0–100% scale</span></div>
+    <div class="trial-detail-metrics"><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Primary outcome</span>Sustained return of spontaneous circulation</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 39%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:39%"></span></span><span>39%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 37%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:37%"></span></span><span>37%</span></span><span class="trial-stat">Risk ratio 1.05 (95% CI 0.88 to 1.24); p = 0.62.</span></span><span class="trial-metric"><span class="trial-metric-title"><span class="metric-kind">Secondary outcome</span>30-day survival</span><span class="trial-bar-row" aria-label="Sodium bicarbonate: 12%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:12%"></span></span><span>12%</span></span><span class="trial-bar-row control" aria-label="Control / placebo: 9.1%"><span class="trial-bar-track" aria-hidden="true"><span class="trial-bar-fill" style="--value:9.1%"></span></span><span>9.1%</span></span><span class="trial-stat">Risk ratio 1.25 (95% CI 0.84 to 1.88).</span></span></div>
+    <p class="trial-conclusion">No significant improvement in sustained circulation or 30-day survival.</p>
+    <p class="trial-note">Favourable neurological outcome at day 30: 8.1% vs 5.4% (risk ratio 1.39, 95% CI 0.82–2.34). Findings do not support routine bicarbonate during in-hospital cardiac arrest.</p>
+    <p class="trial-source">Original research: <a href="https://jamanetwork.com/journals/jama/article-abstract/2850405" target="_blank" rel="noopener noreferrer">BIHCA trial · JAMA · 11 June 2026 ↗</a></p>
+  </div>
+</section>
 <div class="icon-nav left hidden" id="back-nav"><button id="back" aria-label="Previous scene" title="Previous scene">←</button></div>
 <div class="icon-nav right hidden" id="right-nav"><button id="reset" aria-label="Restart journey" title="Restart journey">↻</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
 </main>
@@ -582,7 +696,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp",albright:"assets/67312783a6ec3184.webp",salicylate:"assets/c03e0191fcbedecb.webp",brown:"assets/f6db83d736de2ba1.webp",cooper:"assets/3bd88a16d4d111f3.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
   const stage=document.getElementById('stage'), all=[...document.querySelectorAll('.scene')];
   let current='title', timer=0, frame=0, busy=false;
-  const detailMap={'rta-detail':{open:'open-rta',back:'back-rta'},'salicylate-detail':{open:'open-salicylate',back:'back-salicylate'},'tca-detail':{open:'open-tca',back:'back-tca'},'lactate-detail':{open:'open-lactate',back:'back-lactate'}};
+  const detailMap={'rta-detail':{open:'open-rta',back:'back-rta'},'salicylate-detail':{open:'open-salicylate',back:'back-salicylate'},'tca-detail':{open:'open-tca',back:'back-tca'},'lactate-detail':{open:'open-lactate',back:'back-lactate'},'bicar-detail':{open:'open-bicar',back:'back-bicar',gallery:'trial-gallery'},'bicar2-detail':{open:'open-bicar2',back:'back-bicar2',gallery:'trial-gallery'},'bihca-detail':{open:'open-bihca',back:'back-bihca',gallery:'trial-gallery'}};
   const get=id=>document.getElementById(id);
   function clear(){clearTimeout(timer);cancelAnimationFrame(frame);busy=false}
   function show(id){
@@ -602,6 +716,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     else if(id==='henderson'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true});}
     else if(id==='hasselbalch'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true});}
     else if(id==='research-gallery') get('open-rta').focus({preventScroll:true});
+    else if(id==='trial-gallery') get('open-bicar').focus({preventScroll:true});
     else if(detailMap[id]) get(detailMap[id].back).focus({preventScroll:true});
   }
   // Astronomical year numbering lets us cross the BCE/CE boundary without displaying a year zero.
@@ -633,7 +748,12 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     {year:1976,name:'Toxicology research',art:'assets/f6db83d736de2ba1.webp'},
     {year:1991,name:'Lactic acidosis research',art:'assets/3bd88a16d4d111f3.webp'}
   ];
-  const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'),researchTrack=get('research-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trialEras=[researchEras[researchEras.length-1],
+    {year:2018,name:'BICAR-ICU · The Lancet',art:eras[0].art},
+    {year:2025,name:'BICARICU-2 · JAMA',art:eras[0].art},
+    {year:2026,name:'BIHCA · JAMA',art:eras[0].art}
+  ];
+  const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'),researchTrack=get('research-track'),trialTrack=get('trial-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function installTrack(items,el,direction){
     items.forEach((era,i)=>{
       const sign=direction==='forward'?1:-1;
@@ -646,6 +766,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   installTrack(hendersonEras,hendersonTrack,'forward');
   installTrack(hasselbalchEras,hasselbalchTrack,'forward');
   installTrack(researchEras,researchTrack,'forward');
+  installTrack(trialEras,trialTrack,'forward');
   get('arrival-bg').style.backgroundImage='url("'+era1830.art+'")';
   // Predecode every frame so neither rapid journey pauses on first viewing.
   [...eras,era1830,era1860,era1890,era1908,era1916,...researchEras.slice(1)].forEach(era=>{const img=new Image();img.src=era.art;img.decode?.().catch(()=>{})});
@@ -654,11 +775,11 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   }
   function travel(direction='backward'){
     if(busy)return;
-    const research=direction==='research',hasselbalch=direction==='hasselbalch',henderson=direction==='henderson',dka=direction==='dka',forward=direction!=='backward',sequence=research?researchEras:hasselbalch?hasselbalchEras:henderson?hendersonEras:dka?dkaEras:forward?forwardEras:eras,activeTrack=research?researchTrack:hasselbalch?hasselbalchTrack:henderson?hendersonTrack:dka?dkaTrack:forward?forwardTrack:track;
+    const trials=direction==='trials',research=direction==='research',hasselbalch=direction==='hasselbalch',henderson=direction==='henderson',dka=direction==='dka',forward=direction!=='backward',sequence=trials?trialEras:research?researchEras:hasselbalch?hasselbalchEras:henderson?hendersonEras:dka?dkaEras:forward?forwardEras:eras,activeTrack=trials?trialTrack:research?researchTrack:hasselbalch?hasselbalchTrack:henderson?hendersonTrack:dka?dkaTrack:forward?forwardTrack:track;
     const first=sequence[0].year,last=sequence[sequence.length-1].year;
     get('travel').dataset.direction=direction;
-    get('journey-label').textContent=research?'75 YEARS FORWARD IN TIME':hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
-    show('travel');busy=true;const start=performance.now(),dur=research?3200:(henderson||hasselbalch)?1900:dka?2600:4250;
+    get('journey-label').textContent=trials?'35 YEARS FORWARD IN TIME':research?'75 YEARS FORWARD IN TIME':hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
+    show('travel');busy=true;const start=performance.now(),dur=trials?2400:research?3200:(henderson||hasselbalch)?1900:dka?2600:4250;
     function draw(f){
       // Full-width historical landscapes sweep opposite the direction of the rocket.
       const t=Math.min(1,Math.max(0,(f-.03)/.9));
@@ -676,7 +797,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     }
     draw(0);
     const tick=(now)=>{const f=Math.min(1,(now-start)/dur);draw(f);if(f<1)frame=requestAnimationFrame(tick)};
-    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
+    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(trials?'trial-gallery':research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
   }
   function enter(){
     if(busy)return;busy=true;get('door').disabled=true;get('giza').classList.add('entering');
@@ -737,13 +858,14 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   }
   get('reveal-hasselbalch').onclick=()=>{setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true})};
   get('continue-research').onclick=()=>{if(get('hasselbalch').dataset.revealed==='true')travel('research')};
-  function returnToGallery(id){show('research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
+  get('continue-trials').onclick=()=>travel('trials');
+  function returnToGallery(id){show(detailMap[id].gallery||'research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
   Object.entries(detailMap).forEach(([id,controls])=>{get(controls.open).onclick=()=>show(id);get(controls.back).onclick=()=>returnToGallery(id)});
   get('reset').onclick=()=>show('title');
-  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
+  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
   show('title')
 })();
 </script>
