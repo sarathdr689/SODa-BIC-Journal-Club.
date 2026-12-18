@@ -466,6 +466,29 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 @keyframes collageReveal{from{opacity:0;transform:scale(.965) translateY(.65cqw)}to{opacity:1;transform:scale(1) translateY(0)}}
 @media(prefers-reduced-motion:reduce){.history-collage.active .collage-tile{animation:none}}
 
+
+/* Direct scene navigation; available from the title and every stable scene. */
+.icon-nav #open-index{width:auto;aspect-ratio:auto;height:clamp(26px,3.4cqw,48px);padding:0 clamp(7px,.95cqw,14px);border-radius:99px;font-size:clamp(10px,1.25cqw,18px);font-weight:750;background:#1b3647;border-color:#b4d5e5b0;white-space:nowrap}
+.icon-nav #open-index:hover{background:#2b5368}
+.stage[data-scene="title"] #reset,.stage[data-scene="title"] #fullscreen{display:none}
+.index-menu{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 45% 0%,#263b4b 0%,#101a27 52%,#080e18 100%);color:#e8f1f7}
+.index-header{position:absolute;left:3.5%;right:3.5%;top:3.4%;display:flex;align-items:center;justify-content:space-between}
+.index-header h2{margin:0;font-size:clamp(17px,3.35cqw,50px);line-height:1.1;font-weight:850;letter-spacing:.012em;color:#f3dfb5}
+.index-close{display:grid;place-items:center;width:clamp(26px,3.4cqw,48px);aspect-ratio:1;border:1px solid #afc1d0a1;border-radius:50%;background:#101e2b;color:#e7eef6;font-size:clamp(16px,2.4cqw,32px);line-height:1}
+.index-close:hover{background:#334d5f}
+.index-columns{position:absolute;inset:13.6% 3.5% 4%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1cqw}
+.index-group{display:flex;flex-direction:column;gap:.45cqw;min-width:0;min-height:0}
+.index-group h3{margin:0 0 .24cqw;font-size:clamp(10px,1.6cqw,23px);font-weight:750;line-height:1.15;color:#b9cdd8}
+.index-jump{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:center;align-items:center;text-align:left;min-width:0;min-height:0;flex:1;gap:.19cqw .6cqw;padding:.47cqw .78cqw;border:1px solid #92adc342;border-radius:.55cqw;background:linear-gradient(120deg,#233446,#152334);color:#eef5fa;transition:background .15s,border-color .15s}
+.index-jump:hover,.index-jump:focus-visible{background:#2a4657;border-color:#a9d5e5}
+.index-jump[aria-current="page"]{border-color:#f0d097;background:#3c382e;box-shadow:inset .24cqw 0 #f2d49c}
+.index-date{font-size:clamp(8px,1.04cqw,15px);font-weight:800;color:#f0d09a;line-height:1.06;white-space:nowrap}
+.index-label{grid-column:1;grid-row:2;font-size:clamp(9px,1.36cqw,21px);font-weight:650;line-height:1.12;overflow-wrap:anywhere}
+.index-chevron{grid-row:1 / 3;grid-column:2;color:#a5c8d8;font-size:clamp(11px,1.9cqw,26px);line-height:1}
+.index-jump:focus-visible,.index-close:focus-visible{outline-offset:1px}
+@media(max-width:700px){.index-columns{inset:16% 2.7% 3%;gap:.7cqw}.index-group{gap:.32cqw}.index-group h3{font-size:clamp(8px,1.45cqw,13px)}.index-jump{padding:.36cqw .5cqw}.index-label{font-size:clamp(8px,1.29cqw,14px)}.stage[data-scene="trial-gallery"] .trial-heading{right:29%;left:11%}}
+@media(prefers-reduced-motion:reduce){.index-jump{transition:none}}
+
 </style>
 </head>
 <body>
@@ -817,22 +840,52 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   </div>
 </section>
 <div class="icon-nav left hidden" id="back-nav"><button id="back" aria-label="Previous scene" title="Previous scene">←</button></div>
-<div class="icon-nav right hidden" id="right-nav"><button id="continue-collage" aria-label="Continue to historical collage" title="Historical collage">→</button><button id="reset" aria-label="Restart journey" title="Restart journey">↻</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+<div class="icon-nav right hidden" id="right-nav"><button id="open-index" aria-haspopup="dialog" aria-controls="index-menu" aria-expanded="false" title="Jump directly to any scene">Index</button><button id="continue-collage" aria-label="Continue to historical collage" title="Historical collage">→</button><button id="reset" aria-label="Restart journey" title="Restart journey">↻</button><button id="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+<section id="index-menu" class="index-menu hidden" role="dialog" aria-modal="true" aria-labelledby="index-heading" aria-hidden="true" inert>
+  <header class="index-header"><h2 id="index-heading">Index</h2><button class="index-close" id="close-index" aria-label="Close index" title="Close index">×</button></header>
+  <div class="index-columns">
+    <div class="index-group"><h3>Origins &amp; early medicine</h3>
+      <button class="index-jump" id="jump-giza" aria-current="false"><span class="index-date">1975 BCE</span><span class="index-label">Ancient Egypt</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-chamber" aria-current="false"><span class="index-date">1975 BCE</span><span class="index-label">Embalming chamber</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-compare" aria-current="false"><span class="index-date">1975 BCE</span><span class="index-label">Natron dehydration</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-end" aria-current="false"><span class="index-date">1830</span><span class="index-label">Arrival at the bakery</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-bakery" aria-current="false"><span class="index-date">1830</span><span class="index-label">Sour milk and bicarbonate</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-bake-demo" aria-current="false"><span class="index-date">1830</span><span class="index-label">Cake rising demonstration</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-dka" aria-current="false"><span class="index-date">1892–1896</span><span class="index-label">Diabetic coma cases</span><span class="index-chevron" aria-hidden="true">›</span></button>
+    </div>
+    <div class="index-group"><h3>Buffer science &amp; clinical uses</h3>
+      <button class="index-jump" id="jump-henderson" aria-current="false"><span class="index-date">1908</span><span class="index-label">Henderson: buffer physiology</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-hasselbalch" aria-current="false"><span class="index-date">1916</span><span class="index-label">Hasselbalch: blood pH equation</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-research-gallery" aria-current="false"><span class="index-date">1940–1991</span><span class="index-label">Four clinical-use chambers</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-rta-detail" aria-current="false"><span class="index-date">1940–1950</span><span class="index-label">Renal alkali replacement</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-salicylate-detail" aria-current="false"><span class="index-date">1955–1960</span><span class="index-label">Salicylate poisoning</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-tca-detail" aria-current="false"><span class="index-date">1976</span><span class="index-label">Tricyclic poisoning</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-lactate-detail" aria-current="false"><span class="index-date">1990–1991</span><span class="index-label">Lactic acidosis and shock</span><span class="index-chevron" aria-hidden="true">›</span></button>
+    </div>
+    <div class="index-group"><h3>Modern research &amp; recap</h3>
+      <button class="index-jump" id="jump-trial-gallery" aria-current="false"><span class="index-date">2018–2026</span><span class="index-label">Three landmark trials</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-bicar-detail" aria-current="false"><span class="index-date">2018</span><span class="index-label">BICAR-ICU</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-bicar2-detail" aria-current="false"><span class="index-date">2025</span><span class="index-label">BICARICU-2</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-bihca-detail" aria-current="false"><span class="index-date">2026</span><span class="index-label">BIHCA · CPR</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-history-collage" aria-current="false"><span class="index-date">1975 BCE–2026</span><span class="index-label">4,000-year historical collage</span><span class="index-chevron" aria-hidden="true">›</span></button>
+    </div>
+  </div>
+</section>
 </main>
 <script>
 (()=> {
   const assets={before:"assets/1552ffb588516347.webp",after:"assets/041c3d7fc995527f.webp",mix0:"assets/4c6104044bacf8a4.webp",mix1:"assets/49a6679c5408520c.webp",cake0:"assets/21735575ee25e2a3.webp",cake1:"assets/ef96a05eb5943060.webp",case1892:"assets/f3348924b6935088.webp",case1896:"assets/28d0113c10c31264.webp",henderson:"assets/4fe91c05e0b4722b.webp",hasselbalch:"assets/33ea00c29ad75c80.webp",albright:"assets/67312783a6ec3184.webp",salicylate:"assets/c03e0191fcbedecb.webp",brown:"assets/f6db83d736de2ba1.webp",cooper:"assets/3bd88a16d4d111f3.webp",jaber:"assets/c7650667bccd13f3.webp",jung:"assets/bd85308eee7d28a0.webp",granfeldt:"assets/f390f7eec0e1cc6c.webp"};document.querySelectorAll("img[data-art]").forEach(im=>im.src=assets[im.dataset.art]);
   const stage=document.getElementById('stage'), all=[...document.querySelectorAll('.scene')];
-  let current='title', timer=0, frame=0, busy=false;
+  let current='title', timer=0, frame=0, busy=false, indexOpen=false;
   const detailMap={'rta-detail':{open:'open-rta',back:'back-rta'},'salicylate-detail':{open:'open-salicylate',back:'back-salicylate'},'tca-detail':{open:'open-tca',back:'back-tca'},'lactate-detail':{open:'open-lactate',back:'back-lactate'},'bicar-detail':{open:'open-bicar',back:'back-bicar',gallery:'trial-gallery'},'bicar2-detail':{open:'open-bicar2',back:'back-bicar2',gallery:'trial-gallery'},'bihca-detail':{open:'open-bihca',back:'back-bihca',gallery:'trial-gallery'}};
   const get=id=>document.getElementById(id);
   function clear(){clearTimeout(timer);cancelAnimationFrame(frame);busy=false}
   function show(id){
     clear(); get('giza').classList.remove('entering');get('chamber').classList.remove('inspecting'); get('door').disabled=false;get('natron').disabled=false;get('end').classList.remove('entering');get('bakery').classList.remove('mixing');get('bakery-door').disabled=false;get('mix').disabled=false;
-    all.forEach(s=>{const on=s.id===id;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));s.inert=!on;});
+    all.forEach(s=>{const on=s.id===id;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));s.inert=!on||indexOpen;});
     current=id; stage.dataset.scene=id;
     get('back-nav').classList.toggle('hidden',id==='title'||id==='travel');
-    get('right-nav').classList.toggle('hidden',id==='title'||id==='travel');
+    get('right-nav').classList.toggle('hidden',id==='travel');
     if(id==='giza') get('door').focus({preventScroll:true});
     else if(id==='chamber') get('natron').focus({preventScroll:true});
     else if(id==='compare') get('continue').focus({preventScroll:true});
@@ -991,11 +1044,38 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   get('continue-collage').onclick=()=>show('history-collage');
   function returnToGallery(id){show(detailMap[id].gallery||'research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
   Object.entries(detailMap).forEach(([id,controls])=>{get(controls.open).onclick=()=>show(id);get(controls.back).onclick=()=>returnToGallery(id)});
-  get('reset').onclick=()=>show('title');
+
+  const indexTargets=['giza', 'chamber', 'compare', 'end', 'bakery', 'bake-demo', 'dka', 'henderson', 'hasselbalch', 'research-gallery', 'rta-detail', 'salicylate-detail', 'tca-detail', 'lactate-detail', 'trial-gallery', 'bicar-detail', 'bicar2-detail', 'bihca-detail', 'history-collage'];
+  const indexControls=()=>[get('close-index'),...indexTargets.map(id=>get('jump-'+id))];
+  function openIndex(){
+    if(indexOpen||current==='travel')return;
+    indexOpen=true;
+    get('index-menu').classList.remove('hidden');get('index-menu').inert=false;
+    get('index-menu').setAttribute('aria-hidden','false');get('open-index').setAttribute('aria-expanded','true');
+    get(current).inert=true;get('back-nav').inert=true;get('right-nav').inert=true;
+    for(const id of indexTargets)get('jump-'+id).setAttribute('aria-current',id===current?'page':'false');
+    get(indexTargets.includes(current)?'jump-'+current:'close-index').focus({preventScroll:true});
+  }
+  function closeIndex(restoreFocus=true){
+    if(!indexOpen)return;
+    indexOpen=false;
+    get('index-menu').classList.add('hidden');get('index-menu').inert=true;
+    get('index-menu').setAttribute('aria-hidden','true');get('open-index').setAttribute('aria-expanded','false');
+    get(current).inert=false;get('back-nav').inert=false;get('right-nav').inert=false;
+    if(restoreFocus)get('open-index').focus({preventScroll:true});
+  }
+  get('open-index').onclick=openIndex;get('close-index').onclick=()=>closeIndex();
+  for(const id of indexTargets)get('jump-'+id).onclick=()=>{
+    if(!indexOpen)return;
+    closeIndex(false);
+    // The baking scene must be initialised just as when entering from the bakery.
+    if(id==='bake-demo')beginBake();else show(id);
+  };
+  get('reset').onclick=()=>{closeIndex(false);show('title')};
   get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='history-collage'){show('trial-gallery');get('continue-collage').focus({preventScroll:true});return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
+  document.addEventListener('keydown',e=>{if(indexOpen){if(e.key==='Escape'){e.preventDefault();closeIndex();return}if(e.key==='Tab'){const items=indexControls(),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
   show('title')
 })();
 </script>

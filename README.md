@@ -5,6 +5,7 @@ Chapter 1: Ancient Egypt and natron
 Open `index.html` directly in a modern browser, or host it from the root of a GitHub Pages repository. The hosted version includes the bundled images in assets/; it has no external runtime dependencies or tracking and does not require Colab.
 
 ## Presenter controls
+- Click **Index** at the top right of the title or any stable scene to jump directly to all 19 content scenes, organised chronologically by section. The cake demo starts normally and staged evidence can still be revealed after jumping. Press Escape or × to close the index without leaving the current scene.
 - Right arrow, or click the on-screen control: advance to the next scene.
 - Start the time-travel sequence: ten historical landscapes race past the rocket in 4.25 seconds, from 2026 CE to 1975 BCE (4,000 years earlier).
 - Click the glowing pyramid entrance to enter the chamber.
