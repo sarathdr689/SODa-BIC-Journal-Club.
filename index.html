@@ -494,7 +494,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.index-jump{transition:none}}
 
 </style>
-</head>
+<style>.appraisal-chamber{display:flex;flex-direction:column;min-width:0;min-height:0;gap:.45cqw}.appraisal-chamber .trial-card{flex:1;overflow:auto}.fallacy-btn{flex:none;background:#352b22;color:#ffe0a4;border:1px solid #b68c58;border-radius:.5cqw;padding:.55cqw;font-weight:700;font-size:clamp(9px,1.2cqw,18px);cursor:pointer}.fallacy-dialog{width:min(850px,92vw);max-height:85vh;overflow:auto;background:#142131;color:#f1f6fa;border:1px solid #b68c58;border-radius:14px;padding:clamp(16px,3vw,32px);font-family:Arial,sans-serif}.fallacy-dialog::backdrop{background:#000b}.fallacy-dialog h2{color:#ffe0a4;margin:0 0 12px}.fallacy-dialog li{margin:12px 0;line-height:1.45}.fallacy-dialog a{color:#a9eafb}.fallacy-dialog button{float:right;padding:8px 14px;cursor:pointer}</style></head>
 <body>
 <main class="stage" id="stage" aria-label="Interactive SODa-BIC journal club">
 <section class="scene title-scene active" id="title" aria-hidden="false">
@@ -763,7 +763,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 <section class="scene trial-gallery" id="trial-gallery" aria-hidden="true">
   <h2 class="trial-heading">Landmark Sodium Bicarbonate Trials</h2>
   <div class="trial-grid">
-    <button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
+    <div class="appraisal-chamber"><button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
       <span class="trial-preview-head"><img data-art="jaber" alt="Authentic photograph of Samir Jaber"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span><span class="trial-name">BICAR-ICU</span><span class="trial-author">Samir Jaber et al.</span></span></span>
       <span class="trial-question">Does correcting severe metabolic acidaemia improve ICU outcomes?</span>
       <span class="trial-pop">389 ICU patients · pH ≤7.20</span>
@@ -771,8 +771,8 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> Death by day 28 or organ failure on day 7</span><span class="trial-preview-values"><strong>66%</strong><span>vs</span><strong>71%</strong></span><span class="trial-preview-stat">p = 0.24</span></span>
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Prespecified subgroup</span> Day-28 survival in stage 2–3 AKI subgroup</span><span class="trial-preview-values"><strong>54%</strong><span>vs</span><strong>37%</strong></span><span class="trial-preview-stat">p = 0.0283</span></span>
       <span class="trial-conclusion">Primary outcome negative overall. Survival signal in the AKI subgroup.</span>
-    </button>
-    <button class="trial-card" id="open-bicar2" aria-label="Explore BICARICU-2 trial, 2025">
+    </button><button type="button" class="fallacy-btn" data-fallacy="bicar">FALLACIES · Critical appraisal</button></div>
+    <div class="appraisal-chamber"><button class="trial-card" id="open-bicar2" aria-label="Explore BICARICU-2 trial, 2025">
       <span class="trial-preview-head"><img data-art="jung" alt="Authentic photograph of Boris Jung"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2025</span><span>JAMA</span></span><span class="trial-name">BICARICU-2</span><span class="trial-author">Boris Jung et al.</span></span></span>
       <span class="trial-question">Would bicarbonate improve survival when severe acidaemia coexists with AKI?</span>
       <span class="trial-pop">627 analysed · pH ≤7.20 + stage 2–3 AKI</span>
@@ -780,8 +780,8 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> 90-day mortality</span><span class="trial-preview-values"><strong>62.1%</strong><span>vs</span><strong>61.7%</strong></span><span class="trial-preview-stat">p = 0.91</span></span>
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Secondary outcome</span> Kidney replacement therapy by day 28</span><span class="trial-preview-values"><strong>35%</strong><span>vs</span><strong>50%</strong></span><span class="trial-preview-stat">−15.5 percentage points</span></span>
       <span class="trial-conclusion">No mortality benefit; fewer patients started dialysis.</span>
-    </button>
-    <button class="trial-card" id="open-bihca" aria-label="Explore BIHCA trial, 2026">
+    </button><button type="button" class="fallacy-btn" data-fallacy="bicar2">FALLACIES · Critical appraisal</button></div>
+    <div class="appraisal-chamber"><button class="trial-card" id="open-bihca" aria-label="Explore BIHCA trial, 2026">
       <span class="trial-preview-head"><img data-art="granfeldt" alt="Authentic photograph of Asger Granfeldt"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2026</span><span>JAMA</span></span><span class="trial-name">BIHCA</span><span class="trial-author">Asger Granfeldt et al.</span></span></span>
       <span class="trial-question">Does giving bicarbonate during CPR improve sustained circulation?</span>
       <span class="trial-pop">779 analysed · adult in-hospital cardiac arrest</span>
@@ -789,7 +789,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Primary outcome</span> Sustained return of spontaneous circulation</span><span class="trial-preview-values"><strong>39%</strong><span>vs</span><strong>37%</strong></span><span class="trial-preview-stat">p = 0.62</span></span>
       <span class="trial-preview-result"><span class="trial-preview-label"><span class="trial-preview-kind">Secondary outcome</span> 30-day survival</span><span class="trial-preview-values"><strong>12%</strong><span>vs</span><strong>9.1%</strong></span><span class="trial-preview-stat">RR 1.25 (95% CI 0.84–1.88)</span></span>
       <span class="trial-conclusion">No significant benefit in sustained circulation or 30-day survival.</span>
-    </button>
+    </button><button type="button" class="fallacy-btn" data-fallacy="bihca">FALLACIES · Critical appraisal</button></div>
   </div>
 </section>
 <section class="scene trial-detail" id="bicar-detail" data-column="1" aria-hidden="true">
@@ -1106,5 +1106,5 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   show('title')
 })();
 </script>
-</body>
+<dialog class="fallacy-dialog" id="fallacy-dialog" aria-labelledby="fallacy-title"><form method="dialog"><button>Close ×</button></form><h2 id="fallacy-title"></h2><p>Critical appraisal · limitations and interpretation pitfalls, not evidence of misconduct.</p><ol id="fallacy-list"></ol><a id="fallacy-source" target="_blank" rel="noopener noreferrer">Original trial ↗</a></dialog><script>(()=>{const data=[["bicar","BICAR-ICU · 2018","https://pubmed.ncbi.nlm.nih.gov/29910040/",[["Open-label design","Clinicians knew allocation; co-interventions and dialysis decisions could be influenced, although primary endpoints were assessed masked."],["Subgroup inference","The overall primary endpoint was negative (p = 0.24). The prespecified AKI survival signal was not definitive confirmation of benefit."],["Composite endpoint","Death and day-7 organ failure differ in clinical importance; the composite can obscure component-specific effects."],["Heterogeneous acidosis","Different mechanisms may respond differently; randomisation did not stratify by acidosis mechanism."],["Protocol specificity","Fixed infusion ranges and a pH target do not establish the optimal dose; ventilator settings were not collected."],["Dialysis endpoint","Correction of pH may avert a dialysis trigger without necessarily improving renal recovery."]]],["bicar2","BICARICU-2 · 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC12573113/",[["Open-label design","Mortality is objective, but clinician-dependent dialysis decisions remain susceptible to performance bias."],["Dialysis trigger","Acidaemia contributes to dialysis criteria; bicarbonate directly changes that criterion. Less dialysis is not proof of renal recovery."],["Control crossover","47 control patients received bicarbonate; this can dilute treatment separation. Rescue recipients cannot be compared causally with treated patients."],["Power and precision","Designed for a 10-point mortality reduction; the 90-day mortality difference was 0.4 points (95% CI −7.2 to 8.0), so smaller effects remain possible."],["Secondary outcomes","Dialysis reduction was one of 18 secondary outcomes; interpret in the context of multiplicity and the negative primary endpoint."],["External validity","French ICUs, severe acidaemia and stage 2–3 AKI; results do not establish effects in other populations or dosing regimens."]]],["bihca","BIHCA · 2026","https://jamanetwork.com/journals/jama/fullarticle/2850405",[["Primary endpoint","Sustained return of spontaneous circulation is an intermediate outcome, not neurologically intact survival."],["Limited statistical power","The trial targeted a 10-point improvement in circulation; survival and neurological outcomes had wide confidence intervals."],["No intra-arrest pH selection","Baseline acidaemia severity was not measured before enrolment during arrest; a severely acidotic subgroup may respond differently."],["Modified intention-to-treat","913 randomised, 779 analysed. Eligibility and drug-receipt exclusions warrant scrutiny; blinding mitigates but does not automatically eliminate concerns."],["Fixed dosing","Up to 100 mmol was tested, not a personalised pH- or base-deficit-guided regimen."],["External validity","Danish in-hospital arrests, predominantly nonshockable rhythms; do not extrapolate to out-of-hospital arrest or specific toxicological indications."]]]];const d=document.getElementById('fallacy-dialog');document.querySelectorAll('[data-fallacy]').forEach(b=>b.addEventListener('click',()=>{const x=data.find(a=>a[0]===b.dataset.fallacy);document.getElementById('fallacy-title').textContent=x[1];const list=document.getElementById('fallacy-list');list.replaceChildren();x[3].forEach(([h,t])=>{const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=h+' — ';li.append(strong,document.createTextNode(t));list.append(li)});document.getElementById('fallacy-source').href=x[2];d.showModal()}));})();</script></body>
 </html>
