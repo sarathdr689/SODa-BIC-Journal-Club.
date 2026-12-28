@@ -774,7 +774,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   </div>
 </section>
 <section class="scene trial-gallery" id="trial-gallery" aria-hidden="true">
-  <h2 class="trial-heading">Landmark trials　<button id="guide" class="fallacy-btn">▶ Journey to SODa-BIC</button></h2>
+  <h2 class="trial-heading">Landmark trials　<button id="guide" class="fallacy-btn">▶ Why these trials?</button></h2>
   <div class="trial-grid">
     <div class="appraisal-chamber"><button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
       <span class="trial-preview-head"><img data-art="jaber" alt="Authentic photograph of Samir Jaber"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span><span class="trial-name">BICAR-ICU</span><span class="trial-author">Samir Jaber et al.</span></span></span>
@@ -1020,7 +1020,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     }
     draw(0);
     const tick=(now)=>{const f=Math.min(1,(now-start)/dur);draw(f);if(f<1)frame=requestAnimationFrame(tick)};
-    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(trials?'trial-gallery':research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
+    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);if(trials)requestAnimationFrame(()=>{if(current==='trial-gallery')window.startStory()});show(trials?'trial-gallery':research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
   }
   function enter(){
     if(busy)return;busy=true;get('door').disabled=true;get('giza').classList.add('entering');
@@ -1121,21 +1121,21 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
 })();
 </script>
 <dialog class="fallacy-dialog" id="fallacy-dialog" aria-labelledby="fallacy-title"><form method="dialog"><button>Close ×</button></form><h2 id="fallacy-title"></h2><p>Critical appraisal · limitations and interpretation pitfalls, not evidence of misconduct.</p><ol id="fallacy-list"></ol><a id="fallacy-source" target="_blank" rel="noopener noreferrer">Original trial ↗</a></dialog><script>(()=>{const data=[["bicar","BICAR-ICU · 2018","https://pubmed.ncbi.nlm.nih.gov/29910040/",[["Open-label design","Clinicians knew allocation; co-interventions and dialysis decisions could be influenced, although primary endpoints were assessed masked."],["Subgroup inference","The overall primary endpoint was negative (p = 0.24). The prespecified AKI survival signal was not definitive confirmation of benefit."],["Composite endpoint","Death and day-7 organ failure differ in clinical importance; the composite can obscure component-specific effects."],["Heterogeneous acidosis","Different mechanisms may respond differently; randomisation did not stratify by acidosis mechanism."],["Protocol specificity","Fixed infusion ranges and a pH target do not establish the optimal dose; ventilator settings were not collected."],["Dialysis endpoint","Correction of pH may avert a dialysis trigger without necessarily improving renal recovery."]]],["bicar2","BICARICU-2 · 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC12573113/",[["Open-label design","Mortality is objective, but clinician-dependent dialysis decisions remain susceptible to performance bias."],["Dialysis trigger","Acidaemia contributes to dialysis criteria; bicarbonate directly changes that criterion. Less dialysis is not proof of renal recovery."],["Control crossover","47 control patients received bicarbonate; this can dilute treatment separation. Rescue recipients cannot be compared causally with treated patients."],["Power and precision","Designed for a 10-point mortality reduction; the 90-day mortality difference was 0.4 points (95% CI −7.2 to 8.0), so smaller effects remain possible."],["Secondary outcomes","Dialysis reduction was one of 18 secondary outcomes; interpret in the context of multiplicity and the negative primary endpoint."],["External validity","French ICUs, severe acidaemia and stage 2–3 AKI; results do not establish effects in other populations or dosing regimens."]]],["bihca","BIHCA · 2026","https://jamanetwork.com/journals/jama/fullarticle/2850405",[["Primary endpoint","Sustained return of spontaneous circulation is an intermediate outcome, not neurologically intact survival."],["Limited statistical power","The trial targeted a 10-point improvement in circulation; survival and neurological outcomes had wide confidence intervals."],["No intra-arrest pH selection","Baseline acidaemia severity was not measured before enrolment during arrest; a severely acidotic subgroup may respond differently."],["Modified intention-to-treat","913 randomised, 779 analysed. Eligibility and drug-receipt exclusions warrant scrutiny; blinding mitigates but does not automatically eliminate concerns."],["Fixed dosing","Up to 100 mmol was tested, not a personalised pH- or base-deficit-guided regimen."],["External validity","Danish in-hospital arrests, predominantly nonshockable rhythms; do not extrapolate to out-of-hospital arrest or specific toxicological indications."]]]];const d=document.getElementById('fallacy-dialog');document.querySelectorAll('[data-fallacy]').forEach(b=>b.addEventListener('click',()=>{const x=data.find(a=>a[0]===b.dataset.fallacy);document.getElementById('fallacy-title').textContent=x[1];const list=document.getElementById('fallacy-list');list.replaceChildren();x[3].forEach(([h,t])=>{const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=h+' — ';li.append(strong,document.createTextNode(t));list.append(li)});document.getElementById('fallacy-source').href=x[2];d.showModal()}));})();</script><style>
-#voy{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;color:#eff8ff;background:radial-gradient(ellipse at 85% 0,#12465b,transparent 55%),#071321;font:clamp(16px,1.55vw,24px)/1.5 system-ui;overflow:auto}
-#voy main{width:min(90%,1100px);margin:4vh auto}
+#voy{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;color:#eff8ff;background:radial-gradient(ellipse at 85% 0,#12465b,transparent 55%),#071321;font:clamp(16px,1.33vw,21px)/1.5 system-ui;overflow:auto}
+#voy main{width:min(90%,1100px);margin:2vh auto}
 #voy button,.crit{position:static;cursor:pointer;border:1px solid #517081;border-radius:12px;padding:.65em .95em;background:#102639;color:#deeff9;font:600 .8em system-ui}
 #voy button:hover,#voy .lit{color:#042230;background:#80ecd9}
 #voy nav,#voy header{display:flex;gap:.45em;flex-wrap:wrap;align-items:center}
 #voy header{justify-content:space-between}
 #voy small,#voy a{color:#87e8de;font-size:.73em;letter-spacing:.07em}
 #voy h1{font:600 clamp(32px,4.6vw,70px)/1.08 Georgia;margin:.38em 0;color:white}
-#voy article{margin:1em 0;padding:1.3em;border-radius:18px;background:#0c2033e8;border:1px solid #325565;box-shadow:0 16px 40px #0003}
+#voy article{margin:.6em 0;padding:1em;border-radius:18px;background:#0c2033e8;border:1px solid #325565;box-shadow:0 16px 40px #0003}
 #voy p{margin:.6em 0;color:#d3e2ed}
 #voy strong{color:#ffce85}
 #voy aside{margin:1.2em 0;border-bottom:1px dashed #6594a9}
 #voy aside span{display:block;width:fit-content;transition:margin .65s}
 #voy b{display:block;background:#73decf;height:8px;border-radius:8px;margin:.25em 0 .6em}
-#voy footer{display:flex;justify-content:space-between;align-items:center;gap:.4em}
+#voy footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4em}
 </style>
 <dialog id="voy" aria-label="Clinical trial journey"><main></main></dialog>
 <script>
@@ -1190,7 +1190,36 @@ d.scrollTop=0
 }
 document.querySelector('#open-soda').onclick=()=>draw(2);document.querySelector('#soda-limit').onclick=()=>draw(2,4)
 d.addEventListener('keydown',e=>{e.stopPropagation();if(['ArrowLeft','ArrowRight'].includes(e.key))m.querySelector(e.key==='ArrowLeft'?'#prev':'#advance').click()}) 
-document.querySelector('#guide').onclick=()=>draw()
+const steps=[
+['Early studies showed that bicarbonate could raise blood pH. But did patients with severely acidic blood survive longer or have fewer organs fail?',
+'66% vs 71%','Death by day 28 or organ failure on day 7 · p = 0.24',
+'The difference was too uncertain to conclude that bicarbonate helped overall.',
+'Among patients with moderate or severe kidney injury, estimated survival at 28 days was 54% with bicarbonate and 37% with usual care. Would that finding hold up in a trial focused on these patients?'],
+['BICAR-ICU suggested that people with severe acidemia and substantial kidney injury might survive longer. Researchers tested that possibility directly.',
+'62.1% vs 61.7%','Deaths by day 90 · p = 0.91',
+'About 62 in every 100 people died in each group. The new trial did not confirm the earlier survival signal.',
+'Fewer people started dialysis with bicarbonate (35% vs 50%). That alone cannot tell us whether their kidneys recovered better. Meanwhile, a separate team was studying patients in shock.'],
+['Could bicarbonate help patients with acidic blood who needed medicines to maintain blood pressure, even before the acidity became severe? This study began in 2023, while BICARICU-2 was still underway.',
+'40.2% vs 39.4%','Death, dialysis or persistent kidney dysfunction by day 30 · p = 0.78',
+'About 40 in every 100 people in each group had at least one of these outcomes. Bicarbonate did not significantly reduce that risk.',
+'Across these trials, correcting blood acidity did not establish a survival benefit. The finding of fewer dialysis starts in BICARICU-2 applies to that specific group.']]
+function story(n=0){
+const [why,rate,end,plain,next]=steps[n]
+if(!d.open)d.showModal()
+m.innerHTML=`<header><small>🚀　FROM THE FIVE CHAMBERS　 /　 0${n+1} OF 03</small><button id="skipStory">Four chambers ↗</button></header>
+<article><small>${data[n][0]}</small><h1>${data[n][1]}</h1><strong>Why this trial?</strong><p>${why}</p>
+<small>BICARBONATE vs ${n===2?'PLACEBO':'USUAL CARE'}</small><div style="font-size:1.65em;font-weight:750">${rate}</div>${end}<p>${plain}</p>
+<strong>${['Why BICARICU-2?','What about shock?','What have we learned?'][n]}</strong><p>${next}</p><a target="_blank" rel="noopener" href="${data[n][8]}">Read the paper ↗</a></article>
+<footer><button id="prev">← ${n?'Back':'Five chambers'}</button><button id="details">Trial details</button><button class="lit" id="advance">${n===2?'Four chambers':data[n+1][1]} →</button></footer>`
+m.querySelector('#prev').onclick=()=>n?story(n-1):(d.close(),window.historyGallery())
+m.querySelector('#advance').onclick=()=>n===2?d.close():story(n+1)
+m.querySelector('#skipStory').onclick=()=>d.close()
+m.querySelector('#details').onclick=()=>draw(n)
+d.scrollTop=0
+}
+window.startStory=()=>story()
+document.querySelector('#guide').onclick=window.startStory
+
 })()
 </script>
 <style>
