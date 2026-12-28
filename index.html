@@ -701,7 +701,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   <div class="research-body">
     <h1 class="research-year">1940–1950</h1><h2>Replacement agent</h2><p class="research-subtitle">Renal tubular acidosis and bicarbonate loss</p>
     <div class="research-info"><h3>Why alkali?</h3><p>Renal tubular disorders can impair acid excretion or bicarbonate reclamation. Gastrointestinal bicarbonate loss can also deplete the buffer. Replacing alkali addresses the underlying deficit.</p></div>
-    <div class="research-info"><h3>Historical research</h3><p>Albright and colleagues described renal acidosis with rickets and nephrocalcinosis in 1940, and treated it with citrate alkali. Salvesen discussed alkali therapy for renal acidosis in 1950.</p></div>
+    <div class="research-info"><h3>Historical research</h3><p>Albright and colleagues described renal acidosis with rickets and nephrocalcinosis in 1940, and used citrate. This supports the concept of alkali replacement only. Salvesen discussed alkali therapy for renal acidosis in 1950.</p></div>
     <p class="research-takeaway">Alkali is being replaced when base is depleted or renal acid excretion is impaired — not simply given to normalise a number.</p>
     <p class="research-sources"><a href="https://adc.bmj.com/content/27/135/409" target="_blank" rel="noopener noreferrer">Doxiadis, 1952 (review of Albright's 1940 work)</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/14902344/" target="_blank" rel="noopener noreferrer">Salvesen, 1950</a></p>
   </div>
@@ -761,7 +761,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   </div>
 </section>
 <section class="scene trial-gallery" id="trial-gallery" aria-hidden="true">
-  <h2 class="trial-heading">Landmark Sodium Bicarbonate Trials</h2>
+  <h2 class="trial-heading">Landmark trials　<button id="guide" class="fallacy-btn">▶ Journey to SODa-BIC</button></h2>
   <div class="trial-grid">
     <div class="appraisal-chamber"><button class="trial-card" id="open-bicar" aria-label="Explore BICAR-ICU trial, 2018">
       <span class="trial-preview-head"><img data-art="jaber" alt="Authentic photograph of Samir Jaber"><span class="trial-preview-heading"><span class="trial-meta"><span class="trial-year">2018</span><span>The Lancet</span></span><span class="trial-name">BICAR-ICU</span><span class="trial-author">Samir Jaber et al.</span></span></span>
@@ -1103,8 +1103,115 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
   document.addEventListener('keydown',e=>{if(indexOpen){if(e.key==='Escape'){e.preventDefault();closeIndex();return}if(e.key==='Tab'){const items=indexControls(),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
-  show('title')
+  window.gallery=()=>show('trial-gallery');window.historyGallery=()=>show('research-gallery');show('title')
 })();
 </script>
-<dialog class="fallacy-dialog" id="fallacy-dialog" aria-labelledby="fallacy-title"><form method="dialog"><button>Close ×</button></form><h2 id="fallacy-title"></h2><p>Critical appraisal · limitations and interpretation pitfalls, not evidence of misconduct.</p><ol id="fallacy-list"></ol><a id="fallacy-source" target="_blank" rel="noopener noreferrer">Original trial ↗</a></dialog><script>(()=>{const data=[["bicar","BICAR-ICU · 2018","https://pubmed.ncbi.nlm.nih.gov/29910040/",[["Open-label design","Clinicians knew allocation; co-interventions and dialysis decisions could be influenced, although primary endpoints were assessed masked."],["Subgroup inference","The overall primary endpoint was negative (p = 0.24). The prespecified AKI survival signal was not definitive confirmation of benefit."],["Composite endpoint","Death and day-7 organ failure differ in clinical importance; the composite can obscure component-specific effects."],["Heterogeneous acidosis","Different mechanisms may respond differently; randomisation did not stratify by acidosis mechanism."],["Protocol specificity","Fixed infusion ranges and a pH target do not establish the optimal dose; ventilator settings were not collected."],["Dialysis endpoint","Correction of pH may avert a dialysis trigger without necessarily improving renal recovery."]]],["bicar2","BICARICU-2 · 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC12573113/",[["Open-label design","Mortality is objective, but clinician-dependent dialysis decisions remain susceptible to performance bias."],["Dialysis trigger","Acidaemia contributes to dialysis criteria; bicarbonate directly changes that criterion. Less dialysis is not proof of renal recovery."],["Control crossover","47 control patients received bicarbonate; this can dilute treatment separation. Rescue recipients cannot be compared causally with treated patients."],["Power and precision","Designed for a 10-point mortality reduction; the 90-day mortality difference was 0.4 points (95% CI −7.2 to 8.0), so smaller effects remain possible."],["Secondary outcomes","Dialysis reduction was one of 18 secondary outcomes; interpret in the context of multiplicity and the negative primary endpoint."],["External validity","French ICUs, severe acidaemia and stage 2–3 AKI; results do not establish effects in other populations or dosing regimens."]]],["bihca","BIHCA · 2026","https://jamanetwork.com/journals/jama/fullarticle/2850405",[["Primary endpoint","Sustained return of spontaneous circulation is an intermediate outcome, not neurologically intact survival."],["Limited statistical power","The trial targeted a 10-point improvement in circulation; survival and neurological outcomes had wide confidence intervals."],["No intra-arrest pH selection","Baseline acidaemia severity was not measured before enrolment during arrest; a severely acidotic subgroup may respond differently."],["Modified intention-to-treat","913 randomised, 779 analysed. Eligibility and drug-receipt exclusions warrant scrutiny; blinding mitigates but does not automatically eliminate concerns."],["Fixed dosing","Up to 100 mmol was tested, not a personalised pH- or base-deficit-guided regimen."],["External validity","Danish in-hospital arrests, predominantly nonshockable rhythms; do not extrapolate to out-of-hospital arrest or specific toxicological indications."]]]];const d=document.getElementById('fallacy-dialog');document.querySelectorAll('[data-fallacy]').forEach(b=>b.addEventListener('click',()=>{const x=data.find(a=>a[0]===b.dataset.fallacy);document.getElementById('fallacy-title').textContent=x[1];const list=document.getElementById('fallacy-list');list.replaceChildren();x[3].forEach(([h,t])=>{const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=h+' — ';li.append(strong,document.createTextNode(t));list.append(li)});document.getElementById('fallacy-source').href=x[2];d.showModal()}));})();</script></body>
+<dialog class="fallacy-dialog" id="fallacy-dialog" aria-labelledby="fallacy-title"><form method="dialog"><button>Close ×</button></form><h2 id="fallacy-title"></h2><p>Critical appraisal · limitations and interpretation pitfalls, not evidence of misconduct.</p><ol id="fallacy-list"></ol><a id="fallacy-source" target="_blank" rel="noopener noreferrer">Original trial ↗</a></dialog><script>(()=>{const data=[["bicar","BICAR-ICU · 2018","https://pubmed.ncbi.nlm.nih.gov/29910040/",[["Open-label design","Clinicians knew allocation; co-interventions and dialysis decisions could be influenced, although primary endpoints were assessed masked."],["Subgroup inference","The overall primary endpoint was negative (p = 0.24). The prespecified AKI survival signal was not definitive confirmation of benefit."],["Composite endpoint","Death and day-7 organ failure differ in clinical importance; the composite can obscure component-specific effects."],["Heterogeneous acidosis","Different mechanisms may respond differently; randomisation did not stratify by acidosis mechanism."],["Protocol specificity","Fixed infusion ranges and a pH target do not establish the optimal dose; ventilator settings were not collected."],["Dialysis endpoint","Correction of pH may avert a dialysis trigger without necessarily improving renal recovery."]]],["bicar2","BICARICU-2 · 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC12573113/",[["Open-label design","Mortality is objective, but clinician-dependent dialysis decisions remain susceptible to performance bias."],["Dialysis trigger","Acidaemia contributes to dialysis criteria; bicarbonate directly changes that criterion. Less dialysis is not proof of renal recovery."],["Control crossover","47 control patients received bicarbonate; this can dilute treatment separation. Rescue recipients cannot be compared causally with treated patients."],["Power and precision","Designed for a 10-point mortality reduction; the 90-day mortality difference was 0.4 points (95% CI −7.2 to 8.0), so smaller effects remain possible."],["Secondary outcomes","Dialysis reduction was one of 18 secondary outcomes; interpret in the context of multiplicity and the negative primary endpoint."],["External validity","French ICUs, severe acidaemia and stage 2–3 AKI; results do not establish effects in other populations or dosing regimens."]]],["bihca","BIHCA · 2026","https://jamanetwork.com/journals/jama/fullarticle/2850405",[["Primary endpoint","Sustained return of spontaneous circulation is an intermediate outcome, not neurologically intact survival."],["Limited statistical power","The trial targeted a 10-point improvement in circulation; survival and neurological outcomes had wide confidence intervals."],["No intra-arrest pH selection","Baseline acidaemia severity was not measured before enrolment during arrest; a severely acidotic subgroup may respond differently."],["Modified intention-to-treat","913 randomised, 779 analysed. Eligibility and drug-receipt exclusions warrant scrutiny; blinding mitigates but does not automatically eliminate concerns."],["Fixed dosing","Up to 100 mmol was tested, not a personalised pH- or base-deficit-guided regimen."],["External validity","Danish in-hospital arrests, predominantly nonshockable rhythms; do not extrapolate to out-of-hospital arrest or specific toxicological indications."]]]];const d=document.getElementById('fallacy-dialog');document.querySelectorAll('[data-fallacy]').forEach(b=>b.addEventListener('click',()=>{const x=data.find(a=>a[0]===b.dataset.fallacy);document.getElementById('fallacy-title').textContent=x[1];const list=document.getElementById('fallacy-list');list.replaceChildren();x[3].forEach(([h,t])=>{const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=h+' — ';li.append(strong,document.createTextNode(t));list.append(li)});document.getElementById('fallacy-source').href=x[2];d.showModal()}));})();</script><style>
+#voy{position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;color:#eff8ff;background:radial-gradient(ellipse at 85% 0,#12465b,transparent 55%),#071321;font:clamp(16px,1.55vw,24px)/1.5 system-ui;overflow:auto}
+#voy main{width:min(90%,1100px);margin:4vh auto}
+#voy button,.crit{position:static;cursor:pointer;border:1px solid #517081;border-radius:12px;padding:.65em .95em;background:#102639;color:#deeff9;font:600 .8em system-ui}
+#voy button:hover,#voy .lit{color:#042230;background:#80ecd9}
+#voy nav,#voy header{display:flex;gap:.45em;flex-wrap:wrap;align-items:center}
+#voy header{justify-content:space-between}
+#voy small,#voy a{color:#87e8de;font-size:.73em;letter-spacing:.07em}
+#voy h1{font:600 clamp(32px,4.6vw,70px)/1.08 Georgia;margin:.38em 0;color:white}
+#voy article{margin:1em 0;padding:1.3em;border-radius:18px;background:#0c2033e8;border:1px solid #325565;box-shadow:0 16px 40px #0003}
+#voy p{margin:.6em 0;color:#d3e2ed}
+#voy strong{color:#ffce85}
+#voy aside{margin:1.2em 0;border-bottom:1px dashed #6594a9}
+#voy aside span{display:block;width:fit-content;transition:margin .65s}
+#voy b{display:block;background:#73decf;height:8px;border-radius:8px;margin:.25em 0 .6em}
+#voy footer{display:flex;justify-content:space-between;align-items:center;gap:.4em}
+</style>
+<dialog id="voy" aria-label="Clinical trial journey"><main></main></dialog>
+<script>
+(()=>{
+const d=document.querySelector('#voy'),m=d.firstChild
+const data=[
+['2018 · THE LANCET','BICAR-ICU','Early lactic acidosis studies showed that raising pH did not reliably improve haemodynamics. Would correcting severe acidemia improve outcomes that matter to patients?',
+'Could bicarbonate reduce death by day 28 or the presence of at least one organ failure on day 7?',
+'389 adults with pH ≤7.20, bicarbonate ≤20 mmol/L, PaCO₂ ≤45 mmHg and organ dysfunction or elevated lactate. Open-label randomisation to 4.2% bicarbonate targeting pH >7.30 or usual care.',
+'Death or organ failure|66|71|128/195 vs 138/194. Difference −5.5 percentage points (95% CI −15.2 to +4.2), p = 0.24. Overall day-28 survival also did not differ significantly (p = 0.09).',
+'Combining death and organ failure can obscure differences between components. Clinicians knew the allocation. A significant result within one subgroup alone cannot establish that treatment works differently across subgroups.',
+'In the prespecified stage 2–3 acute kidney injury subgroup, estimated day-28 survival was 54% with bicarbonate vs 37% with control (p = 0.0283). Would that signal hold up in a dedicated mortality trial?',
+'https://pubmed.ncbi.nlm.nih.gov/29910040/'],
+['2025 · JAMA','BICARICU-2','BICAR-ICU raised a specific possibility. Patients with impaired renal acid excretion might benefit more. The investigators tested survival in that population directly.',
+'Does bicarbonate reduce all-cause mortality at 90 days in severe metabolic acidemia with moderate to severe acute kidney injury?',
+'627 adults analysed. pH ≤7.20 and stage 2–3 acute kidney injury. Open-label randomisation to 4.2% bicarbonate targeting pH ≥7.30 or usual care.',
+'Death by day 90|62.1|61.7|195/314 vs 193/313. Difference +0.4 percentage points (95% CI −7.2 to +8.0), p = 0.91. Kidney replacement therapy was less frequent (35% vs 50%), a secondary finding.',
+'Acidemia itself can trigger dialysis. Raising pH can remove that trigger. Fewer dialysis starts therefore cannot establish improved renal recovery. Clinicians also knew which treatment patients received.',
+'What about patients receiving vasopressors, including those with less severe acidemia? SODa-BIC began enrolling in 2023, before these results appeared. It addressed this question in parallel.',
+'https://pubmed.ncbi.nlm.nih.gov/41159812/'],
+['2026 · NEW ENGLAND JOURNAL OF MEDICINE','SODa-BIC','Shock raises a broader question. Could earlier correction of metabolic acidosis protect the kidneys in patients already needing vasopressors? Recruitment began in 2023.',
+'Would bicarbonate reduce major adverse kidney events within 30 days, defined as death, kidney replacement therapy or persistent renal dysfunction?',
+'Double-blind randomised trial in 500 critically ill adults receiving vasopressors with metabolic acidosis and pH below 7.30. Intravenous sodium bicarbonate was compared with 5% dextrose placebo.',
+'Major adverse kidney event by day 30|40.2|39.4|98/244 vs 100/254. Adjusted difference +1.2 percentage points (95% CI −7.1 to +9.4), p = 0.78. In-hospital death by day 30 was 25.4% vs 24.0%.',
+'The composite combines outcomes of different clinical importance. The confidence interval allows both benefit and harm. Comparing dialysis rates across trials is difficult because eligibility and treatment protocols differed.',
+'Journal club discussion · Would fewer dialysis starts alone change your practice if survival and renal recovery were unchanged? Which outcome would you choose for the next trial?',
+'https://doi.org/10.1056/NEJMoa2600526'],
+['2026 · JAMA   /   CARDIAC ARREST BRANCH','BIHCA','During cardiac arrest, severe acidosis develops rapidly. Does buffering during resuscitation improve the chance of restoring circulation?',
+'Does bicarbonate increase sustained return of spontaneous circulation during in-hospital cardiac arrest?',
+'779 adults analysed in a blinded randomised comparison of intravenous bicarbonate with placebo during in-hospital resuscitation.',
+'Sustained return of spontaneous circulation|39|37|146 vs 150 patients. Risk ratio 1.05, p = 0.62. No significant improvement in 30-day survival was demonstrated.',
+'Restored circulation is an intermediate outcome. The trial had less precision for neurological recovery. In-hospital arrest findings cannot automatically be extended to out-of-hospital arrest or specific poisonings.',
+'Return to the ICU trials. Buffering during cardiac arrest addresses a different clinical question from correcting acidosis in vasopressor-dependent shock.',
+'https://jamanetwork.com/journals/jama/article-abstract/2850405']]
+const tabs=['Why this trial?','Hypothesis','Methodology','Results','Fallacies','What next?']
+let i,j
+function draw(k=-1,t=0){
+i=k;j=t
+if(!d.open)d.showModal()
+let a=data[i],v=a?.[2+j],r=v?.split('|')
+m.innerHTML='<header><small>SODa-BIC　 /　 JOURNAL CLUB</small><button id="leave">Full module ×</button></header><aside><span style="margin-left:'+Math.min(90,(i+1)*30)+'%">🚀</span></aside><nav>'+data.map((x,n)=>'<button data-i="'+n+'" class="'+(n===i?'lit':'')+'">'+(n===3?'↗ ':'')+x[1]+'</button>').join('')+'</nav>'+
+(i<0?'<article><small>AFTER THE FIVE CHAMBERS　 /　 1990–1991</small><h1>We can raise the pH.<br>Can we improve survival?</h1><p>Cooper and Mathieu studied short-term haemodynamics in lactic acidosis. Bicarbonate raised arterial pH without a clear haemodynamic advantage over saline.</p><strong>What would happen if we measured death and organ failure instead?</strong></article>':
+'<article><small>'+a[0]+'</small><h1>'+a[1]+'</h1><nav>'+tabs.map((x,n)=>'<button data-j="'+n+'" class="'+(n===j?'lit':'')+'">'+x+'</button>').join('')+'</nav><p aria-live="polite">'+(j===3?'<strong>'+r[0]+'</strong><br>Bicarbonate　'+r[1]+'%<b style="width:'+r[1]+'%"></b>'+(i<2?'Usual care':'Placebo')+'　'+r[2]+'%<b style="background:#a4b7d3;width:'+r[2]+'%"></b>'+r[3]:v)+'</p><a target="_blank" rel="noopener" href="'+a[8]+'">Original publication ↗</a></article>')+
+'<footer><button id="prev">'+(i<0?'Five chambers':'← Back')+'</button><button class="lit" id="advance">'+(i<0?'Enter BICAR-ICU':j<5?tabs[j+1]:i<2?data[i+1][1]:'Trial gallery')+' →</button></footer>'
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)m.querySelector('aside span').animate([{transform:'translateX(-36px)'},{transform:'translateX(0)'}],450)
+m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>draw(+b.dataset.i))
+m.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>draw(i,+b.dataset.j))
+m.querySelector('#leave').onclick=()=>d.close()
+m.querySelector('#prev').onclick=()=>i<0?(d.close(),window.historyGallery()):j?draw(i,j-1):i===3?d.close():draw(i-1,i>0?5:0)
+m.querySelector('#advance').onclick=()=>i<0?draw(0):j<5?draw(i,j+1):i<2?draw(i+1):(d.close(),window.gallery())
+d.scrollTop=0
+}
+document.querySelector('#continue-trials').onclick=()=>draw()
+d.addEventListener('keydown',e=>{e.stopPropagation();if(['ArrowLeft','ArrowRight'].includes(e.key))m.querySelector(e.key==='ArrowLeft'?'#prev':'#advance').click()}) 
+document.querySelector('#guide').onclick=()=>draw()
+})()
+</script>
+<style>
+.research-chamber .review5{left:28%;color:#ffda92;background:#33281d;max-width:56%;font-size:1.28cqw}
+#brief5{position:fixed;inset:0;margin:auto;padding:clamp(16px,3vw,36px);width:min(90vw,810px);max-height:88dvh;overflow:auto;background:#0d1e31;color:#e4eef8;border:1px solid #567289;border-radius:18px;font:clamp(16px,1.55vw,21px)/1.45 system-ui}
+#brief5::backdrop{background:#030910dd}
+#brief5 h2{font:600 1.6em Georgia;margin:.5em 0}
+#brief5 h3{color:#83e5d1;font-size:1em;margin:1em 0 .2em}
+#brief5 h3:last-of-type{color:#ffcb81}
+#brief5 a{color:#a8dafa;font-size:.8em}
+#brief5 button{float:right}
+</style>
+<dialog id="brief5" aria-labelledby="briefTitle"></dialog>
+<script>
+(()=>{
+const cards=[
+['Renal acidosis','The kidneys could not keep acid and base in balance. Albright used citrate to supply alkali. This illustrates why doctors replace lost base.','The 1940 report used citrate. It cannot tell us how well sodium bicarbonate itself worked. The historical reports do not establish a survival benefit or a statistically significant bicarbonate endpoint.','Sodium bicarbonate can cause bloating when taken orally. Its sodium load can worsen swelling or high blood pressure. Excess treatment can make the blood too alkaline.'],
+['Salicylate poisoning','As urine became more alkaline, the kidneys cleared more salicylate. In simple terms, more aspirin-related toxin left through the urine.','The 1955 study measured kidney clearance. The 1960 clinical report adds experience, but neither establishes fewer deaths. No survival p-value can be inferred from clearance.','Potassium can fall, which also makes urine harder to alkalinise. Large infusions can cause fluid overload. Excess bicarbonate can make blood too alkaline.'],
+['Severe hyperkalaemia','In 1959, blood potassium fell in all four patients and their heart tracings improved. Potassium can move into cells while the total amount in the body stays high.','Four patients, no comparison group. One also received calcium, which can improve the heart tracing. No reliable survival comparison or formal primary endpoint test. A later dialysis study found no rapid benefit from bicarbonate alone.','Patients with poor kidney function may retain sodium and fluid. Dangerous potassium levels may persist while waiting for a response. That delay is a treatment risk, not a drug reaction.'],
+['Tricyclic antidepressant poisoning','Brown reported that abnormal heart rhythms changed or reversed in 11 children. The heart’s electrical activity could improve after bicarbonate.','This small paediatric report had no untreated comparison group. It cannot isolate the effect of bicarbonate, quantify an adult benefit or show that fewer children died.','Repeated doses can raise sodium and blood pH too far. Low potassium and low ionised calcium can contribute to further rhythm problems.'],
+['Lactic acidosis and shock','In Cooper’s 14 patients, mean pH rose from 7.22 to 7.36 (p < 0.001). Circulation improved no more than with saline. Mathieu’s 10 patients showed no advantage in circulation or tissue oxygenation either.','The pH change was statistically significant. The circulation benefit was not. Each patient received both fluids in random order, which helps comparison, but these small, short studies could not establish a survival benefit.','Cooper measured a rise in arterial carbon dioxide from 35 to 40 mmHg and a fall in ionised calcium. Patients with limited ventilation may struggle to remove the extra carbon dioxide.']]
+const d=document.querySelector('#brief5')
+d.onkeydown=e=>e.stopPropagation()
+document.querySelectorAll('.research-chamber').forEach((el,i)=>{
+const b=document.createElement('button')
+b.className='chamber-back review5'
+b.textContent='Results  ·  Fallacies  ·  Side effects'
+el.append(b)
+b.onclick=()=>{
+const [title,result,limit,risk]=cards[i]
+d.innerHTML='<form method="dialog"><button class="fallacy-btn">Close ×</button></form>CHAMBER 0'+(i+1)+' / 05<h2 id="briefTitle">'+title+'</h2><h3>Results in plain language</h3>'+result+'<h3>Fallacies · What can we conclude?</h3>'+limit+'<h3>'+(i===4?'Measured changes and clinical risk':'Possible side effects · General risks, not study rates')+'</h3>'+risk+'<hr>'+el.querySelector('.research-sources').innerHTML+' · <a target="_blank" rel="noopener" href="https://www.ncbi.nlm.nih.gov/books/NBK559139/">Bicarbonate safety</a>'
+d.showModal();d.scrollTop=0
+}
+})
+})()
+</script>
+</body>
 </html>
