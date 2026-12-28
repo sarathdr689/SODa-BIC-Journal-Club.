@@ -984,9 +984,9 @@ html #poll output{margin-top:.5em;font-size:.9em}
     {year:1991,name:'Lactic acidosis research',art:'assets/3bd88a16d4d111f3.webp'}
   ];
   const trialEras=[researchEras[researchEras.length-1],
-    {year:2018,name:'BICAR-ICU · The Lancet',art:assets.jaber},
-    {year:2025,name:'BICARICU-2 · JAMA',art:assets.jung},
-    {year:2026,name:'BIHCA · JAMA',art:assets.granfeldt}
+    {year:2018,name:'Severe acidemia',art:assets.jaber},
+    {year:2025,name:'Acute kidney injury',art:assets.jung},
+    {year:2026,name:'Cardiac arrest',art:assets.granfeldt}
   ];
   const track=get('time-track'), forwardTrack=get('forward-track'), dkaTrack=get('dka-track'), hendersonTrack=get('henderson-track'),hasselbalchTrack=get('hasselbalch-track'),researchTrack=get('research-track'),trialTrack=get('trial-track'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function installTrack(items,el,direction){
@@ -1285,32 +1285,79 @@ d.showModal();d.scrollTop=0
 #poll small{font-weight:700;color:#306691;letter-spacing:.1em}
 #poll output{display:block;color:#075840;font-weight:600}
 </style>
+<style>
+html #poll{background:radial-gradient(ellipse at top right,#193b50,#0c1d30 65%);color:#edf6ff;border:1px solid #42607b;border-radius:18px;font:clamp(16px,min(1.65vw,2.8dvh),26px)/1.45 system-ui;padding:clamp(18px,3vw,42px);width:min(94vw,1100px)}
+html #poll h2,html #poll strong{color:#f6d699}
+html #poll .opt{background:#122c43;color:#ecf7ff;border:1px solid #37556e;border-radius:12px;padding:.6em .85em;margin:.45em 0;opacity:1}
+html #poll .opt b{color:#8bdefa}
+html #poll .opt.picked,html #poll .opt:hover:enabled{background:#19435d;border-color:#8bdefa;box-shadow:inset 4px 0 #8bdefa}
+html #poll .opt.rightAnswer{background:#124338;border-color:#81eaca;box-shadow:inset 4px 0 #81eaca}
+html #poll output{color:#c0f2e7;font-size:1em}
+html #poll footer{font-size:.92em;flex-wrap:wrap}
+html #poll footer button{color:#a9eafb;background:#14293d;border:1px solid #446078}
+html #poll #revealVote{color:#071828;background:#91e2fc}
+html #poll #revealVote:disabled{opacity:.45;cursor:default}
+#trial-gallery .trial-card:not(.known)>span:not(.blind),.known .blind{display:none!important}
+#trial-gallery .trial-card:not(.known)>span.blind{display:grid!important;gap:.8cqw;color:#9de4fc;font-size:1.5cqw}
+.blind strong{font:600 2.15cqw Georgia;color:#f7d89e}
+.blind small{letter-spacing:.15em}
+</style>
 <dialog id="poll" aria-labelledby="voteTitle"></dialog>
 <script>
 (()=>{
-const bank={"dka": ["Has the patient recovered?", "In the 1890s, a patient in diabetic coma briefly wakes after receiving alkali. The family asks whether the danger has passed. What can you tell them?", "The patient has stopped producing ketones|The patient no longer needs treatment|Alertness has improved, but survival remains uncertain|The underlying insulin deficiency has resolved", 2, "The early reports describe temporary improvement. They cannot establish whether alkali saved lives."], "rta": ["Why prescribe citrate?", "A child with renal tubular acidosis has poor growth, rickets and persistently low serum bicarbonate. The physician prescribes citrate. What is the intended effect?", "Increase calcium absorption from the gut|Provide alkali to correct chronic acidosis|Increase urinary bicarbonate loss|Reduce carbon dioxide production", 1, "Metabolism of citrate provides alkali. Albright used citrate, so this case cannot establish the effect of sodium bicarbonate itself."], "salicylate": ["Why give bicarbonate when blood pH is already high?", "After an aspirin overdose, a patient has tinnitus, rapid breathing and an arterial pH of 7.48. Kidney function and urine output are preserved. The team starts intravenous sodium bicarbonate. How can it help remove salicylate?", "Raise urine pH so less salicylate returns to the blood|Lower urine pH to increase salicylate excretion|Increase salicylate breakdown in the liver|Bind aspirin remaining in the stomach", 0, "Bicarbonate raises urine pH. More salicylate stays ionised in the urine, so the kidneys excrete more of it."], "hyperkalemia": ["Did the potassium fall?", "A patient with kidney failure has potassium 7.4 mmol/L, severe metabolic acidosis and a wide QRS. After IV calcium and bicarbonate, the QRS narrows. What should you do next?", "Stop treatment because the QRS is narrower|Assume bicarbonate removed enough potassium|Wait for the ECG to widen again before rechecking potassium|Continue emergency potassium treatment and recheck potassium promptly", 3, "Calcium can improve the ECG while potassium remains dangerously high. The ECG alone cannot show how much potassium changed."], "tca": ["Which treatment targets the wide QRS?", "After an amitriptyline overdose, a patient develops hypotension and a QRS duration of 150 ms. Which drug would you give first to counter cardiac sodium-channel blockade?", "IV magnesium sulphate|IV sodium bicarbonate|IV calcium gluconate|IV amiodarone", 1, "Bicarbonate supplies sodium and raises blood pH. Look for a narrower QRS and improved blood pressure."], "lactate": ["Has circulation improved?", "A patient in shock receives bicarbonate. Arterial pH rises from 7.22 to 7.36. The team says the heart is now pumping better. What should you check?", "The repeat serum bicarbonate alone|Whether the urine has become alkaline|Cardiac output and blood pressure before and after treatment|Whether arterial pH is now above 7.35", 2, "Cooper found a significant rise in pH. Cardiac output and blood pressure showed no advantage over saline."], "bicar": ["What can you promise the family?", "An ICU patient with severe metabolic acidosis has a pH of 7.16. The family asks whether bicarbonate will prevent death or organ failure. What does the overall trial tell you?", "The trial established a survival benefit for everyone|The trial found no significant reduction in death or organ failure overall|Raising pH prevented organ failure in every subgroup|Bicarbonate significantly increased mortality", 1, "Death by day 28 or organ failure at day 7 occurred in 66% with bicarbonate and 71% with usual care. The difference was statistically uncertain (p = 0.24)."], "bicar2": ["Will bicarbonate help this patient survive?", "A patient with pH 7.12 and stage 3 acute kidney injury has no immediate indication for dialysis. A colleague expects bicarbonate to improve survival. Which finding should guide your discussion?", "Fewer deaths and fewer dialysis starts|Fewer deaths with no change in dialysis use|No significant mortality difference, but fewer patients started dialysis|More deaths despite fewer dialysis starts", 2, "At 90 days, mortality was 62.1% with bicarbonate and 61.7% with usual care (p = 0.91). Dialysis was started in 35% versus 50%, a secondary outcome."], "bihca": ["Should bicarbonate be routine during CPR?", "An adult has an in-hospital cardiac arrest. CPR is underway. There is no evidence of severe hyperkalaemia or sodium-channel blocker poisoning. A colleague requests bicarbonate for the duration of the arrest alone. What would you do?", "Continue standard resuscitation and look for reversible causes|Give bicarbonate after every adrenaline dose|Start a bicarbonate infusion to improve survival|Delay further CPR until a blood gas is available", 0, "Routine bicarbonate did not significantly increase sustained return of spontaneous circulation. Specific causes of arrest require separate assessment."], "soda": ["Does this ABG need bicarbonate?", "Septic shock on noradrenaline 0.2 µg/kg/min. Arterial pH 7.24, PaCO₂ 30 mmHg, lactate 6 mmol/L and normal creatinine. A resident suggests bicarbonate to help the vasopressor work. What is your next step?", "Treat the cause, reassess perfusion and ventilation, and repeat the blood gas|Start bicarbonate to raise pH above 7.30 because it improves survival|Start bicarbonate because it reliably prevents dialysis|Start dialysis immediately for this pH alone", 0, "SODa-BIC found no significant reduction in death, dialysis or persistent kidney dysfunction by day 30. Treat the underlying shock and reassess."]}
+const bank={"dka": ["What would you reassess?", "Before insulin was available, a patient in diabetic coma wakes briefly after receiving alkali. The breathing remains deep and rapid. What would you do next?", "Stop observation once the patient is awake|Repeat alkali solely to slow the breathing|Continue monitoring consciousness, breathing and hydration|Assume the patient has stopped producing ketones", 2, "A brief improvement in alertness can coexist with persistent metabolic illness.", "Diabetic coma · 1890s", "Could alkali reverse diabetic coma and keep patients alive before insulin was available?", "The case reports described temporary improvement. They could not establish a survival benefit."], "rta": ["What would you replace?", "A child with renal tubular acidosis has rickets, poor growth and persistently low blood bicarbonate. Which plan addresses the chronic acid imbalance?", "Calcium supplements alone|Prescribe alkali and monitor bicarbonate and potassium|Restrict dietary calcium alone|Give saline to increase urinary chloride", 1, "Alkali replaces lost base or offsets impaired acid excretion. Citrate can supply alkali after metabolism.", "Albright and colleagues · 1940", "Could treating chronic renal acidosis help children with bone disease?", "The report describes citrate therapy. It cannot establish how well sodium bicarbonate itself works."], "salicylate": ["Would you alkalinise the urine?", "After an aspirin overdose, an adult has tinnitus, rapid breathing, rising salicylate levels and arterial pH 7.48. Urine pH is 5.5 and kidney function is preserved. Which intervention promotes urinary salicylate elimination?", "Give IV bicarbonate and monitor urine pH and potassium|Acidify the urine with ammonium chloride|Withhold alkali until blood pH falls below 7.35|Give a diuretic solely to increase urine flow", 0, "Blood can be alkaline while urine is acidic. Raising urine pH keeps more salicylate ionised, reducing reabsorption into blood.", "Gutman, Yü and Sirota · 1955", "How much does urine pH affect the amount of salicylate removed by the kidneys?", "Salicylate clearance increased as urine pH rose. The study measured drug clearance, not survival."], "hyperkalemia": ["Is the patient out of danger?", "A patient with kidney failure has potassium 7.4 mmol/L, severe metabolic acidosis and a wide QRS. After IV calcium and bicarbonate the QRS narrows. What would you do next?", "Stop treatment because the ECG improved|Assume potassium has been removed from the body|Wait for recurrent ECG changes before checking potassium|Continue emergency potassium treatment and promptly recheck potassium", 3, "Calcium can improve the ECG while potassium remains dangerously high.", "Schwarz and colleagues · 1959", "Could bicarbonate lower blood potassium and improve the ECG in patients with severe acidosis and kidney failure?", "Potassium fell and ECG changes improved in four patients. One also received calcium. There was no control group."], "tca": ["Which drug would you give first?", "After an amitriptyline overdose, a patient develops hypotension and a QRS duration of 150 ms. Which drug would you give to counter cardiac sodium-channel blockade?", "IV magnesium sulphate|IV sodium bicarbonate|IV calcium gluconate|IV amiodarone", 1, "Bicarbonate provides sodium and raises pH. Reassess QRS width and blood pressure.", "Brown · 1976", "Could bicarbonate reverse abnormal rhythms after tricyclic antidepressant poisoning?", "Arrhythmias changed or reversed in 11 children. The uncontrolled report could not establish a survival benefit."], "lactate": ["Is the circulation improving?", "A patient in shock receives bicarbonate for severe lactic acidosis. Blood pH rises, but the patient remains cold and mottled. What would you assess to decide whether circulation improved?", "Serum bicarbonate alone|Urine pH|Cardiac output, blood pressure and peripheral perfusion|The change in arterial pH alone", 2, "A blood gas tells us about acidity. Circulatory improvement requires assessment of blood flow and perfusion.", "Cooper · 1990 and Mathieu · 1991", "Does bicarbonate improve circulation more than saline in lactic acidosis?", "Blood pH rose. Neither small crossover study found a circulatory advantage over saline."], "bicar": ["Would you start bicarbonate now?", "A patient with septic shock has pH 7.16, lactate 7 mmol/L and preserved kidney function. Noradrenaline requirements are rising. A resident suggests bicarbonate solely to reduce the vasopressor dose. What would you do?", "Start a bicarbonate infusion until pH exceeds 7.30 before reassessing shock|Reassess perfusion, source control and ventilation while continuing shock treatment|Start dialysis solely because pH is below 7.20|Repeat bicarbonate boluses until lactate normalises", 1, "The priority is to identify and treat ongoing shock. A higher blood pH alone does not guarantee a better response to vasopressors.", "BICAR-ICU · 2018", "Earlier studies showed that bicarbonate raised pH without clear improvement in circulation. Could it reduce death or organ failure in patients with severe metabolic acidemia?", "Death by day 28 or organ failure on day 7 occurred in 66% with bicarbonate versus 71% with usual care (p = 0.24). There was no significant overall benefit. In the subgroup with stage 2–3 kidney injury, estimated 28-day survival was 54% versus 37%."], "bicar2": ["Would you start dialysis immediately?", "A patient with septic shock and stage 3 acute kidney injury has pH 7.15 despite initial resuscitation. Potassium is 4.8 mmol/L, ventilation is adequate and there is no pulmonary oedema or other urgent dialysis indication. What is a reasonable next step?", "Start dialysis solely because kidney injury is stage 3|Give bicarbonate and cancel further dialysis assessments|Consider monitored bicarbonate while treating shock and reassessing the need for dialysis|Wait for potassium to rise before reassessing acidosis", 2, "A monitored bicarbonate trial is reasonable here. Reassess pH, ventilation, sodium and fluid balance. Do not delay dialysis if life-threatening acidosis persists or another urgent indication develops.", "BICARICU-2 · 2025", "In the first trial, more patients with substantial kidney injury survived to day 28 with bicarbonate. Would a dedicated trial in this group show fewer deaths by day 90?", "Mortality was 62.1% with bicarbonate versus 61.7% with usual care (p = 0.91). No survival benefit was demonstrated. Fewer patients started dialysis (35% versus 50%), a secondary outcome."], "bihca": ["Would you give bicarbonate during CPR?", "An adult has an in-hospital cardiac arrest. CPR is underway. There is no evidence of severe hyperkalaemia or sodium-channel blocker poisoning. A colleague requests bicarbonate because CPR has been prolonged. What would you do?", "Continue standard resuscitation and look for reversible causes|Give bicarbonate after each adrenaline dose|Start a bicarbonate infusion based on arrest duration alone|Pause compressions until a blood gas is available", 0, "Arrest duration alone does not justify routine bicarbonate. Specific reversible causes may require targeted therapy.", "BIHCA · 2026", "Would routine bicarbonate during in-hospital CPR help more patients regain sustained circulation?", "Sustained circulation returned in 39% with bicarbonate versus 37% with placebo (p = 0.62). The difference was not statistically significant."], "soda": ["Does this blood gas need bicarbonate?", "A patient with septic shock is receiving noradrenaline 0.2 µg/kg/min. Arterial pH is 7.24, PaCO₂ 30 mmHg, lactate 6 mmol/L and creatinine normal. A colleague proposes early bicarbonate to protect the kidneys. What would you do?", "Start bicarbonate to maintain pH above 7.30 in every patient on vasopressors|Start dialysis before kidney injury develops|Give bicarbonate until lactate normalises|Treat the cause of shock, reassess perfusion and ventilation, and repeat the blood gas", 3, "This blood gas alone is insufficient reason to start bicarbonate for kidney protection. Monitor kidney function and the response to shock treatment.", "SODa-BIC · 2026", "Could earlier bicarbonate treatment prevent death, dialysis or persistent kidney dysfunction in patients with metabolic acidosis receiving vasopressors? This trial began before BICARICU-2 reported its results.", "By day 30, 40.2% with bicarbonate and 39.4% with placebo had at least one of those outcomes (p = 0.78). The trial did not demonstrate a reduction in risk."]}
 const d=document.getElementById('poll')
+const entries=['bicar','bicar2','bihca','soda']
+const labels=['Severe metabolic acidosis','Acute kidney injury','In-hospital cardiac arrest','Shock on vasopressors']
+entries.forEach((id,n)=>{
+ const b=document.getElementById('open-'+id)
+ b.setAttribute('aria-label',labels[n])
+ b.insertAdjacentHTML('beforeend','<span class="blind"><small>CASE 0'+(n+1)+'</small><strong>'+labels[n]+'</strong><span>Open case →</span></span>')
+})
 window.vote=id=>{
-const item=bank[id.replace('-detail','')]
+const code=id.replace('-detail',''),item=bank[code]
 if(!item)return
-const [title,stem,options,key,why]=item
-let chosen=-1,shown=false
-d.innerHTML=`<h2 id="voteTitle">${title}</h2><p>${stem}</p>${options.split('|').map((x,n)=>`<button class="opt" aria-pressed="false"><b>${'ABCD'[n]}</b>${x}</button>`).join('')}<output aria-live="polite"></output><footer><button id="skipVote">Skip to study</button><button id="revealVote">Reveal answer</button></footer>`
-const opts=[...d.querySelectorAll('.opt')],go=d.querySelector('#revealVote')
-opts.forEach((b,n)=>b.onclick=()=>{chosen=n;opts.forEach((x,k)=>{x.classList.toggle('picked',k===n);x.setAttribute('aria-pressed',k===n)})})
-d.querySelector('#skipVote').onclick=()=>d.close()
+const [title,stem,options,key,why,name,reason,result]=item
+let chosen=-1,phase=0
+d.innerHTML=`<h2 id="voteTitle">${title}</h2><p>${stem}</p>${options.split('|').map((x,n)=>`<button class="opt" aria-pressed="false"><b>${'ABCD'[n]}</b>${x}</button>`).join('')}<output aria-live="polite"></output><footer><button id="returnCases">← Back</button><button disabled id="revealVote">Reveal answer</button></footer>`
+const opts=[...d.querySelectorAll('.opt')],go=d.querySelector('#revealVote'),out=d.querySelector('output')
+opts.forEach((b,n)=>b.onclick=()=>{chosen=n;go.disabled=false;opts.forEach((x,k)=>{x.classList.toggle('picked',k===n);x.setAttribute('aria-pressed',k===n)})})
+function leave(){
+ d.close()
+ const v=document.querySelector('#voy')
+ if(v.open)v.close()
+ if(entries.includes(code))window.gallery()
+ else if(code==='dka')document.querySelector('#back').click()
+ else window.historyGallery()
+}
+d.querySelector('#returnCases').onclick=leave
+d.oncancel=e=>{e.preventDefault();leave()}
 go.onclick=()=>{
-if(shown)return d.close()
-shown=true
-opts.forEach(x=>x.disabled=true)
-opts[key].classList.add('rightAnswer')
-d.querySelector('output').textContent=(chosen===key?'Correct. ':'')+'Answer '+ 'ABCD'[key]+' — '+why
-d.querySelector('#skipVote').style.display='none'
-go.textContent='See the study →'
-go.scrollIntoView({block:'nearest'})
+ if(chosen<0)return
+ phase++
+ if(phase===1){
+ opts.forEach(x=>x.disabled=true)
+ opts[key].classList.add('rightAnswer')
+ out.textContent='Answer '+ 'ABCD'[key]+' — '+why
+ go.textContent=entries.includes(code)?'Why this trial? →':'Why this study? →'
+ go.scrollIntoView({block:'nearest'})
+ }else if(phase===2){
+ opts.forEach(x=>x.remove())
+ d.querySelector('h2').textContent=name
+ d.querySelector('p').innerHTML='<strong>'+ (entries.includes(code)?'Why this trial?':'Why this study?')+'</strong><br>'+reason
+ out.textContent=''
+ go.textContent='Reveal results →'
+ d.scrollTop=0
+ }else if(phase===3){
+ out.innerHTML='<strong>Results</strong><br>'+result
+ go.textContent='Study details →'
+ go.scrollIntoView({block:'nearest'})
+ const card=document.getElementById('open-'+code)
+ if(card&&entries.includes(code)){card.classList.add('known');card.setAttribute('aria-label',name)}
+ }else d.close()
 }
 d.showModal();d.scrollTop=0
-d.onkeydown=e=>{e.stopPropagation();if(!shown&&/^[a-d]$/i.test(e.key))opts['ABCD'.indexOf(e.key.toUpperCase())].click()}
+d.onkeydown=e=>{e.stopPropagation();if(!phase&&/^[a-d]$/i.test(e.key))opts['ABCD'.indexOf(e.key.toUpperCase())].click()}
 }
 })()
 </script>
