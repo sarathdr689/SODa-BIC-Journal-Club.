@@ -924,6 +924,7 @@ button:focus-visible{outline:3px solid #8bdefa;outline-offset:5px}
     clear(); get('giza').classList.remove('entering');get('chamber').classList.remove('inspecting'); get('door').disabled=false;get('natron').disabled=false;get('end').classList.remove('entering');get('bakery').classList.remove('mixing');get('bakery-door').disabled=false;get('mix').disabled=false;
     all.forEach(s=>{const on=s.id===id;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));s.inert=!on||indexOpen;});
     current=id; stage.dataset.scene=id;
+    if(id==='dka'||detailMap[id])queueMicrotask(()=>{if(current===id)window.vote(id)});
     get('back-nav').classList.toggle('hidden',id==='title'||id==='travel');
     get('right-nav').classList.toggle('hidden',id==='travel');
     if(id==='giza') get('door').focus({preventScroll:true});
@@ -1181,14 +1182,14 @@ m.innerHTML='<header><small>SODa-BIC　 /　 JOURNAL CLUB</small><button id="lea
 '<article><small>'+a[0]+'</small><h1>'+a[1]+'</h1><nav>'+tabs.map((x,n)=>'<button data-j="'+n+'" class="'+(n===j?'lit':'')+'">'+x+'</button>').join('')+'</nav><p aria-live="polite">'+(j===3?'<strong>'+r[0]+'</strong><br>Bicarbonate　'+r[1]+'%<b style="width:'+r[1]+'%"></b>'+(i<2?'Usual care':'Placebo')+'　'+r[2]+'%<b style="background:#a4b7d3;width:'+r[2]+'%"></b>'+r[3]:v)+'</p><a target="_blank" rel="noopener" href="'+a[8]+'">Original publication ↗</a></article>')+
 '<footer><button id="prev">'+(i<0?'Five chambers':'← Back')+'</button><button class="lit" id="advance">'+(i<0?'Enter BICAR-ICU':j<5?tabs[j+1]:i<2?data[i+1][1]:'Trial gallery')+' →</button></footer>'
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)m.querySelector('aside span').animate([{transform:'translateX(-36px)'},{transform:'translateX(0)'}],450)
-m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>draw(+b.dataset.i))
+m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{draw(+b.dataset.i);window.vote(['bicar','bicar2','soda','bihca'][+b.dataset.i])})
 m.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>draw(i,+b.dataset.j))
 m.querySelector('#leave').onclick=()=>d.close()
 m.querySelector('#prev').onclick=()=>i<0?(d.close(),window.historyGallery()):j?draw(i,j-1):i===3?d.close():draw(i-1,i>0?5:0)
 m.querySelector('#advance').onclick=()=>i<0?draw(0):j<5?draw(i,j+1):i<2?draw(i+1):(d.close(),window.gallery())
 d.scrollTop=0
 }
-document.querySelector('#open-soda').onclick=()=>draw(2);document.querySelector('#soda-limit').onclick=()=>draw(2,4)
+document.querySelector('#open-soda').onclick=()=>{draw(2);window.vote('soda')};document.querySelector('#soda-limit').onclick=()=>draw(2,4)
 d.addEventListener('keydown',e=>{e.stopPropagation();if(['ArrowLeft','ArrowRight'].includes(e.key))m.querySelector(e.key==='ArrowLeft'?'#prev':'#advance').click()}) 
 const steps=[
 ['Early studies showed that bicarbonate could raise blood pH. But did patients with severely acidic blood survive longer or have fewer organs fail?',
@@ -1203,7 +1204,8 @@ const steps=[
 '40.2% vs 39.4%','Death, dialysis or persistent kidney dysfunction by day 30 · p = 0.78',
 'About 40 in every 100 people in each group had at least one of these outcomes. Bicarbonate did not significantly reduce that risk.',
 'Across these trials, correcting blood acidity did not establish a survival benefit. The finding of fewer dialysis starts in BICARICU-2 applies to that specific group.']]
-function story(n=0){
+function story(n=0,ask=true){
+if(ask)queueMicrotask(()=>window.vote(["bicar","bicar2","soda"][n]))
 const [why,rate,end,plain,next]=steps[n]
 if(!d.open)d.showModal()
 m.innerHTML=`<header><small>🚀　FROM THE FIVE CHAMBERS　 /　 0${n+1} OF 03</small><button id="skipStory">Four chambers ↗</button></header>
@@ -1211,7 +1213,7 @@ m.innerHTML=`<header><small>🚀　FROM THE FIVE CHAMBERS　 /　 0${n+1} OF 03<
 <small>BICARBONATE vs ${n===2?'PLACEBO':'USUAL CARE'}</small><div style="font-size:1.65em;font-weight:750">${rate}</div>${end}<p>${plain}</p>
 <strong>${['Why BICARICU-2?','What about shock?','What have we learned?'][n]}</strong><p>${next}</p><a target="_blank" rel="noopener" href="${data[n][8]}">Read the paper ↗</a></article>
 <footer><button id="prev">← ${n?'Back':'Five chambers'}</button><button id="details">Trial details</button><button class="lit" id="advance">${n===2?'Four chambers':data[n+1][1]} →</button></footer>`
-m.querySelector('#prev').onclick=()=>n?story(n-1):(d.close(),window.historyGallery())
+m.querySelector('#prev').onclick=()=>n?story(n-1,false):(d.close(),window.historyGallery())
 m.querySelector('#advance').onclick=()=>n===2?d.close():story(n+1)
 m.querySelector('#skipStory').onclick=()=>d.close()
 m.querySelector('#details').onclick=()=>draw(n)
@@ -1254,6 +1256,62 @@ d.innerHTML='<form method="dialog"><button class="fallacy-btn">Close ×</button>
 d.showModal();d.scrollTop=0
 }
 })
+})()
+</script>
+<style>
+#poll{position:fixed;inset:0;margin:auto;width:min(94vw,1060px);max-width:96vw;max-height:94dvh;overflow:auto;padding:clamp(16px,3vw,42px);background:#f8fbff;color:#12293e;border:0;border-radius:18px;font:clamp(16px,1.45vw,23px)/1.4 system-ui}
+#poll::backdrop{background:#081729}
+#poll h2{margin:.35em 0;font-size:1.65em;line-height:1.12}
+#poll p{margin:.65em 0}
+#poll button{position:static;display:block;background:white;color:#183751;border:1px solid #b2c6d7;border-radius:10px;text-align:left;padding:.6em .85em;font:inherit}
+#poll .opt{width:100%;margin:.42em 0;display:flex;gap:.9em;align-items:center}
+#poll .opt b{font-size:1.1em;color:#245d90}
+#poll .picked{background:#deedff;border-color:#205d99;box-shadow:inset 4px 0 #205d99}
+#poll .rightAnswer{background:#d4f8e6;border-color:#08734c;box-shadow:inset 4px 0 #08734c}
+#poll footer{display:flex;justify-content:space-between;gap:.5em;margin-top:1em}
+#poll footer button{font-weight:650;font-size:.9em}
+#poll #revealVote{background:#204f75;color:white;margin-left:auto}
+#poll small{font-weight:700;color:#306691;letter-spacing:.1em}
+#poll output{display:block;color:#075840;font-weight:600}
+</style>
+<dialog id="poll" aria-labelledby="voteTitle"></dialog>
+<script>
+(()=>{
+const bank={
+dka:['Has the patient recovered?','Before insulin was available, a patient in diabetic coma becomes more alert after alkali. What can this observation establish?','The diabetes has resolved|Survival has improved|A clinical sign improved temporarily|Ketone production has stopped',2,'Alertness improved. Only follow-up can tell us whether the patient survived.'],
+rta:['What did the patient actually receive?','A child with renal acidosis and rickets improves after citrate therapy. How should you describe this evidence at journal club?','Direct proof of sodium bicarbonate efficacy|Support for replacing alkali in renal acidosis|Proof that citrate is superior to bicarbonate|Evidence for intravenous bicarbonate in shock',1,'Citrate supplies alkali after metabolism. This observation cannot isolate the effect of sodium bicarbonate.'],
+salicylate:['Where should the aspirin go?','After an aspirin overdose, urine becomes more alkaline and salicylate clearance rises. Which change best explains this?','Less salicylate is reabsorbed from urine|More aspirin is broken down in the stomach|More salicylate enters the brain|The liver stops producing salicylate',0,'More salicylate stays in its charged form in urine, so less crosses back into the blood.'],
+hyperkalemia:['What explains the better ECG?','Four patients with kidney failure and high potassium receive bicarbonate. One also gets calcium. Their ECGs improve. What can you conclude?','Bicarbonate alone corrected every ECG|Potassium was removed from the body|Calcium lowered the blood potassium|The series cannot isolate the effect of bicarbonate',3,'Calcium can improve the ECG without lowering potassium. Four uncontrolled cases cannot separate treatment effects.'],
+tca:['Which response would you look for?','A child has a broad QRS and an abnormal rhythm after a tricyclic antidepressant overdose. Which finding best suggests an immediate improvement in cardiac conduction after bicarbonate?','More alkaline urine|Narrower QRS complexes|Higher blood sodium|Higher serum bicarbonate',1,'A narrower QRS suggests improved ventricular conduction. A rhythm response alone cannot establish a survival benefit.'],
+lactate:['The pH rises. Has circulation improved?','A patient in shock has lactic acidosis. After bicarbonate, arterial pH rises from 7.22 to 7.36. What would best test whether bicarbonate improved circulation?','Repeat the pH alone|Document the rise in serum bicarbonate|Compare cardiac output and blood pressure after bicarbonate versus saline|Check urine pH',2,'The blood gas confirms a pH change. A comparison with saline helps distinguish the circulatory effect from that of giving fluid.'],
+bicar:['Does correcting the pH help the patient?','An ICU patient has pH 7.16, bicarbonate 11 mmol/L and organ dysfunction. Which outcome best tests whether raising pH translates into clinical benefit?','Death by day 28 or organ failure on day 7|Time until the first normal pH|Change in serum bicarbonate|Number of bicarbonate infusions',0,'Death and organ failure directly matter to patients. The trial compared this combined outcome between groups.'],
+bicar2:['Would you trust the kidney subgroup?','An earlier trial was neutral overall, but patients with substantial acute kidney injury appeared to survive more often with bicarbonate. How would you test that finding?','Assume it applies to all ICU patients|Repeat the subgroup calculation until significant|Use a rise in pH as proof of survival|Randomise patients with severe acidemia and stage 2–3 kidney injury and compare mortality',3,'A dedicated randomised trial can test whether the survival signal holds up in a new population.'],
+bihca:['Did circulation really return?','During an in-hospital cardiac arrest, a patient receives study medication during CPR. Which measure best captures whether the heart resumed pumping on its own beyond a brief pulse?','A higher arterial pH|Sustained return of spontaneous circulation|A transient organised electrical rhythm|A rise in serum sodium',1,'Sustained circulation is the immediate outcome. Survival with good neurological function is a separate question.'],
+soda:['Does this blood gas need bicarbonate?','Septic shock on noradrenaline 0.2 µg/kg/min. Arterial pH 7.24, PaCO₂ 30 mmHg, lactate 6 mmol/L and normal creatinine. A resident proposes bicarbonate to improve the response to noradrenaline. What do you do?','Start bicarbonate because it improves survival in shock|Start dialysis for this pH alone|Treat the cause, reassess perfusion and ventilation, and repeat the blood gas|Give bicarbonate because it reliably prevents dialysis',2,'These findings alone do not justify routine bicarbonate. The trial did not demonstrate fewer major kidney events. Severe acidemia with significant kidney injury is a separate clinical question.']
+}
+const d=document.getElementById('poll')
+window.vote=id=>{
+const item=bank[id.replace('-detail','')]
+if(!item)return
+const [title,stem,options,key,why]=item
+let chosen=-1,shown=false
+d.innerHTML=`<small>JOURNAL CLUB　/　AUDIENCE VOTE</small><h2 id="voteTitle">${title}</h2><p>${stem}</p>${options.split('|').map((x,n)=>`<button class="opt" aria-pressed="false"><b>${'ABCD'[n]}</b>${x}</button>`).join('')}<output aria-live="polite"></output><footer><button id="skipVote">Skip to study</button><button id="revealVote">Reveal answer</button></footer>`
+const opts=[...d.querySelectorAll('.opt')],go=d.querySelector('#revealVote')
+opts.forEach((b,n)=>b.onclick=()=>{chosen=n;opts.forEach((x,k)=>{x.classList.toggle('picked',k===n);x.setAttribute('aria-pressed',k===n)})})
+d.querySelector('#skipVote').onclick=()=>d.close()
+go.onclick=()=>{
+if(shown)return d.close()
+shown=true
+opts.forEach(x=>x.disabled=true)
+opts[key].classList.add('rightAnswer')
+d.querySelector('output').textContent=(chosen===key?'Correct. ':'')+'Answer '+ 'ABCD'[key]+' — '+why
+d.querySelector('#skipVote').hidden=true
+go.textContent='See the study →'
+go.scrollIntoView({block:'nearest'})
+}
+d.showModal();d.scrollTop=0
+d.onkeydown=e=>{e.stopPropagation();if(!shown&&/^[a-d]$/i.test(e.key))opts['ABCD'.indexOf(e.key.toUpperCase())].click()}
+}
 })()
 </script>
 </body>
