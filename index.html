@@ -1361,5 +1361,53 @@ d.onkeydown=e=>{e.stopPropagation();if(!phase&&/^[a-d]$/i.test(e.key))opts['ABCD
 }
 })()
 </script>
+<style>
+.safetyRow{display:grid;grid-template-columns:1fr 1fr;gap:.5cqw}
+#trial-gallery .safetyRow button{font-size:1.15cqw;padding:.6cqw .2cqw}
+.safetyRow .harms{color:#a7e9fd;background:#123346;border-color:#427489}
+#harmView{position:fixed;inset:0;margin:auto;width:min(94vw,900px);max-height:92dvh;overflow:auto;background:linear-gradient(145deg,#17334a,#091827);color:#edf6ff;border:1px solid #507996;border-radius:18px;padding:clamp(16px,3vw,38px);font:clamp(15px,1.5vw,22px)/1.45 system-ui}
+#harmView::backdrop{background:#05101ce8}
+#harmView h2{color:#ffd999;margin:.5em 0;font:600 1.55em Georgia}
+#harmView table{width:100%;border-collapse:collapse;font-size:.93em}
+#harmView td,#harmView th{padding:.6em .25em;border-bottom:1px solid #42627b;text-align:right}
+#harmView tr>*:first-child{text-align:left}
+#harmView th,#harmView a{color:#96e4ff}
+#harmView small{display:block;color:#bbd4e5}
+#harmView button{float:right;font-size:.9em;padding:.4em .65em}
+@media(max-width:550px){#harmView table{font-size:13px}}
+</style>
+<dialog id="harmView" aria-labelledby="harmTitle"></dialog>
+<script>
+(()=>{
+const data=[
+['BICAR-ICU · 2018','Usual care',[
+['High sodium','Above 145 mmol/L','96/195 (49%)','57/194 (29%)'],
+['Low ionised calcium','Below 0.9 mmol/L','48/195 (24%)','29/194 (15%)'],
+['Alkalosis','Blood pH above 7.45','31/195 (16%)','17/194 (9%)']],
+'All three abnormalities occurred more often with bicarbonate. The investigators reported no life-threatening complications from these abnormalities. A patient could have more than one abnormality.','https://pubmed.ncbi.nlm.nih.gov/29910040/','https://ftp.criticalcarereviews.com/foundational-trials/bicar-icu-trial'],
+['BICARICU-2 · 2025','Usual care',[],
+'The investigators found no statistically clear difference in adverse events between groups (Supplement 1, eTable 10). Alkalosis and high sodium occurred infrequently. The trial also documented a more positive fluid balance by day 2 with bicarbonate. This fluid measurement alone does not establish pulmonary oedema.','https://jamanetwork.com/journals/jama/fullarticle/2840824','https://www.subscribe.criticalcarereviews.com/foundational-trials/bicaricu-2'],
+['BIHCA · 2026','Placebo',[
+['Alkalosis','Blood pH above 7.45','52/147 (35%)','31/153 (20%)'],
+['High sodium','Above 145 mmol/L','62/147 (42%)','44/153 (29%)']],
+'Both abnormalities were more common with bicarbonate. These percentages apply to the 300 patients in the post-arrest laboratory comparison. The main trial analysed 779 patients.','https://jamanetwork.com/journals/jama/article-abstract/2850405','https://costr.ilcor.org/document/als-3205-buffering-agents-for-cardiac-arrest'],
+['SODa-BIC · 2026','Placebo',[
+['Patients with an adverse event','Reported by investigators','4 (1.6%)','0 (0%)']],
+'Four patients receiving bicarbonate had a reported adverse event. The small numbers leave the difference uncertain. The event types could not be verified individually, so no specific complication is attributed to these four patients here.','https://doi.org/10.1056/NEJMoa2600526','']
+]
+const d=document.getElementById('harmView')
+document.querySelectorAll('.appraisal-chamber').forEach((cell,n)=>{
+const old=cell.querySelector('.fallacy-btn'),row=document.createElement('div'),b=document.createElement('button')
+row.className='safetyRow';old.before(row);row.append(old,b);old.textContent='Fallacies'
+b.textContent='Side effects';b.className='fallacy-btn harms'
+b.onclick=()=>{
+const [title,control,items,note,link,extra]=data[n]
+d.innerHTML=`<form method="dialog"><button class="fallacy-btn">Close ×</button></form><small>REPORTED SIDE EFFECTS</small><h2 id="harmTitle">${title}</h2>${items.length?'<table><thead><tr><th>Finding</th><th>Bicarbonate</th><th>'+control+'</th></tr></thead><tbody>'+items.map(([a,c,x,y])=>'<tr><td>'+a+'<small>'+c+'</small></td><td>'+x+'</td><td>'+y+'</td></tr>').join('')+'</tbody></table>':''}<p>${note}</p><a target="_blank" rel="noopener" href="${link}">Trial publication ↗</a>${extra?' · <a target="_blank" rel="noopener" href="'+extra+'">Safety data ↗</a>':''}`
+d.showModal();d.scrollTop=0
+}
+})
+d.onkeydown=e=>e.stopPropagation()
+})()
+</script>
 </body>
 </html>
