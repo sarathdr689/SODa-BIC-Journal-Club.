@@ -1409,5 +1409,55 @@ d.showModal();d.scrollTop=0
 d.onkeydown=e=>e.stopPropagation()
 })()
 </script>
+<style>
+.research-chamber .newer{left:58%;top:3.7%;color:#a3f2fc;border-color:#4193ad;background:#10364b;font-size:1.28cqw}
+#update5{position:fixed;inset:0;margin:auto;width:min(94vw,910px);max-height:93dvh;overflow:auto;padding:clamp(18px,3vw,36px);background:linear-gradient(145deg,#153548,#091525);color:#e7f3fd;border:1px solid #49758d;border-radius:18px;font:clamp(16px,1.4vw,21px)/1.45 system-ui}
+#update5::backdrop{background:#04101cec}
+#update5 h2{font:600 1.65em Georgia;color:#ffde9e;margin:.45em 0}
+#update5 p{margin:.4em 0 .8em}
+#update5 small,#update5 a{color:#93e8ff}
+#update5 a{display:inline-block;margin-right:1em;font-size:.84em}
+#update5 article{background:#102438;border:1px solid #325269;padding:1em;margin:.8em 0;border-radius:12px}
+#update5 strong{color:#89ead5}
+#update5 button{float:right;font-size:.86em}
+</style>
+<dialog id="update5" aria-labelledby="updateTitle"></dialog>
+<script>
+(()=>{
+const items=[
+['Distal renal tubular acidosis','Albright used citrate for chronic renal acidosis. Does keeping bicarbonate in range matter for children’s growth?',
+'European registry · 2026 · 214 patients','Higher serum bicarbonate was associated with better height for age (p = 0.008). This five-year registry analysis cannot establish which drug caused the difference.',
+'Supports chronic alkali replacement','A separate open-label study enrolled 37 patients. The proportion meeting the bicarbonate response criterion rose from 43% on standard care to 90% on prolonged-release potassium citrate plus potassium bicarbonate. Neither study isolated sodium bicarbonate alone.',
+[['2026 registry','41790493'],['Combination study','https://pmc.ncbi.nlm.nih.gov/articles/PMC7701073/']]],
+['Salicylate poisoning','The 1955 clearance work suggested that alkalinising urine helps remove salicylate. Does the blood level fall faster after an overdose?',
+'Isoardi et al. · 2022 · Retrospective series','Among 132 presentations involving 108 patients, bicarbonate was used 34 times. Apparent salicylate half-life was 9.3 hours with bicarbonate versus 13.4 hours without it.',
+'Supports faster elimination','The blood concentration fell by half sooner in the treated group. Treatment was not randomised, and the study cannot establish a survival benefit.',
+[['Aspirin toxicity series','34845647']]],
+['Acute hyperkalaemia','Four historical cases improved after bicarbonate. Does adding bicarbonate to insulin lower potassium more than insulin alone?',
+'Geng et al. · 2021 · Retrospective study of 106 adults','At the first repeat test, potassium fell by 1.0 mmol/L with bicarbonate plus insulin versus 0.9 mmol/L with insulin alone (p = 0.976).',
+'No clear additional potassium reduction','The groups started at different potassium levels. This study does not settle the question in profound metabolic acidemia. UK Kidney Association guidance advises against routine IV bicarbonate for acute hyperkalaemia.',
+[['Emergency department study','34364111'],['UK Kidney Association guidance','https://guidelines.ukkidney.org/hyperkalaemia/']]],
+['Tricyclic antidepressant poisoning','Brown described rhythm improvement in children. Do more recent data support improvement in cardiac conduction?',
+'Pai et al. · 2022 · Observational study of 210 patients','QRS narrowing occurred about twice as quickly in the 84 patients who received both sodium bicarbonate and ventilation compared with patients receiving one intervention or supportive care.',
+'Supports a faster ECG response with combined treatment','The combination group was sicker at baseline. The comparison cannot separate the effects of ventilation and bicarbonate or establish a survival advantage.',
+[['QRS study','34312917'],['2025 AHA guidance','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/']]],
+['Lactic acidosis and shock','Cooper and Mathieu found that pH rose without a clear circulatory advantage over saline. Does correction improve clinical outcomes in shock?',
+'SODa-BIC · 2026 · Randomised placebo-controlled trial','Among patients receiving vasopressors for shock with metabolic acidosis, death, dialysis or persistent kidney dysfunction by day 30 occurred in 40.2% with bicarbonate versus 39.4% with placebo (p = 0.78).',
+'No clear reduction in major kidney events','This broader shock trial included different causes of metabolic acidosis. It did not directly repeat the earlier circulation studies. The 2026 sepsis guideline advises against using bicarbonate solely to improve haemodynamics or reduce vasopressors in hypoperfusion-related lactic acidemia. Severe acidemia with stage 2–3 acute kidney injury is a separate clinical question.',
+[['SODa-BIC','42283370'],['2026 sepsis guidance','https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026']]]
+]
+const d=document.getElementById('update5')
+d.onkeydown=e=>e.stopPropagation()
+document.querySelectorAll('.research-chamber').forEach((el,i)=>{
+const b=document.createElement('button')
+b.className='chamber-back newer';b.textContent='Newer evidence ↗';el.append(b)
+b.onclick=()=>{
+const [title,old,paper,finding,verdict,limit,refs]=items[i]
+d.innerHTML=`<form method="dialog"><button class="fallacy-btn">Close ×</button></form><small>CHAMBER 0${i+1} / 05</small><h2 id="updateTitle">${title}</h2><p>${old}</p><article><small>${paper}</small><p>${finding}</p><strong>${verdict}</strong><p>${limit}</p></article>${refs.map(([label,url])=>'<a target="_blank" rel="noopener" href="'+(url.startsWith('https')?url:'https://pubmed.ncbi.nlm.nih.gov/'+url+'/')+'">'+label+' ↗</a>').join('')}`
+d.showModal();d.scrollTop=0
+}
+})
+})()
+</script>
 </body>
 </html>
