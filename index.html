@@ -518,7 +518,40 @@ html #poll .opt.picked{background:#eaf2fc}
 html #poll .opt.rightAnswer{background:#dcf7ed}
 html #poll footer{font-size:.8em}
 html #poll output{margin-top:.5em;font-size:.9em}
-</style></head>
+</style><style>
+#gap{background:radial-gradient(ellipse at 10% 50%,#10344d,transparent 56%),radial-gradient(ellipse at 95% 55%,#382332,transparent 58%),#071320;color:#eff6fd;text-align:center}
+#gap [hidden]{display:none}
+#gapTitle{position:absolute;top:3%;width:100%;margin:0;color:#ffdda0;font:600 2.5cqw Georgia}
+#gapPaper{position:absolute;inset:16% 21%;z-index:2;background:linear-gradient(120deg,#fffdf6,#efe6d3);box-shadow:0 1cqw 4cqw #0007, .32cqw .35cqw #beae93;color:#182936;padding:2.3cqw 3cqw;font:1.52cqw/1.3 Georgia;transform:scale(1);transition:transform .76s cubic-bezier(.2,.7,.2,1)}
+#gap.mapped #gapPaper{transform:scale(.235);pointer-events:none}
+#gap .journalLine{display:flex;justify-content:space-between;border-bottom:.2cqw double;padding-bottom:.7cqw;font:700 1.12cqw system-ui;letter-spacing:.1em}
+#gapPaper h3{font-size:3cqw;margin:1.45cqw 0 .45cqw}
+.journalFormula{font:600 2.1cqw Georgia;padding:1.1cqw;background:#192f40;color:#fff2d5;margin:1.6cqw 0}
+.balance{display:flex;justify-content:space-around;font:1.5cqw system-ui}
+.balance b{display:block;color:#036384}.balance div+div b{color:#973f32}
+#gapPaper p{font:1.35cqw/1.4 system-ui;margin:1.25cqw 0}
+#gapPaper small{font:1.05cqw system-ui}#gapPaper a{color:#0b5678}
+#gapTree,#gapTree svg{position:absolute;inset:0;width:100%;height:100%}
+#gapTree svg{pointer-events:none}
+#gapTree path{stroke-dasharray:1;stroke-dashoffset:1;animation:sprout .65s ease-out forwards;animation-delay:var(--delay)}
+@keyframes sprout{to{stroke-dashoffset:0}}
+.blue{--ink:#80e2ff;left:5%}.red{--ink:#ffa78e;right:5%}
+.wing{position:absolute;top:10%;width:30%;color:var(--ink);font:1.15cqw system-ui}
+.wing h3{margin:0;font:bold 2cqw Georgia;letter-spacing:.08em}
+#gapTree button,#gapNext{position:absolute;border:1px solid #80dbfc77;color:#bceeff;background:#112b40;border-radius:.7cqw;font:600 1.24cqw system-ui;padding:.62cqw 1cqw}
+#gapTree .twig{width:30%;height:7.15%;display:flex;align-items:center;gap:1cqw;background:linear-gradient(105deg,#142f44,#0e2334);border-color:#46718b;text-align:left;color:white;animation:leaf .32s var(--delay) backwards}
+#gapTree .twig.red{background:linear-gradient(105deg,#302330,#412b37);border-color:#92565c}
+#gapTree .twig span{color:var(--ink);font-size:1.1cqw}#gapTree .twig:hover,#gapTree .twig:focus-visible{border-color:var(--ink);box-shadow:0 0 1.2cqw #ffffff24}
+#gapTree .twig.done:after{content:'✓';margin-left:auto;color:#82eaca}
+@keyframes leaf{from{opacity:0;transform:translateY(.45cqw)}}
+#gapTree #gapZoom{top:60.6%;left:50%;transform:translateX(-50%);font-size:1.05cqw}
+#gapNote{position:absolute;top:85%;width:100%;color:#cdd5e1;font-size:1.15cqw}
+#gapNext{bottom:2%;left:50%;transform:translateX(-50%);background:#edce92;color:#162632;white-space:nowrap}
+#poll .gaprefs a{display:inline-block;color:#9ce3ff;font-size:.88em;margin:.5em 1em .2em 0}
+#poll .gaprefs{font-weight:400}
+@media(prefers-reduced-motion:reduce){#gapPaper{transition:none}#gapTree .twig,#gapTree path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
 <body>
 <main class="stage" id="stage" aria-label="Interactive sodium bicarbonate journal club">
 <section class="scene title-scene active" id="title" aria-hidden="false">
@@ -692,6 +725,26 @@ html #poll output{margin-top:.5em;font-size:.9em}
       <button class="arrow" id="continue-research" aria-label="Explore sodium bicarbonate beyond DKA" disabled>→</button>
     </div>
   </div>
+</section>
+<section class="scene" id="gap" aria-hidden="true">
+<h2 id="gapTitle">Why did bicarbonate fall?</h2>
+<div id="gapPaper">
+<div class="journalLine">MEDICINE <span>JANUARY 1977　·　56 (1)　·　38–54</span></div>
+<h3>Clinical Use of the Anion Gap</h3>
+<i>M. Emmett　 &amp;　 R. G. Narins</i>
+<div class="journalFormula">Anion gap = Na⁺ − (Cl⁻ + HCO₃⁻)</div>
+<div class="balance"><div><b>Normal gap</b>140 − (114 + 14) = <strong>12</strong></div><div><b>High gap</b>140 − (104 + 14) = <strong>22</strong></div></div>
+<p>Both patients have bicarbonate of 14 mmol/L. In the first, chloride is higher. In the second, other anions account for the difference.</p>
+<small>Teaching summary of the 1977 review　·　<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/401925/">Original record ↗</a></small>
+</div>
+<div id="gapTree" hidden>
+<svg viewBox="0 0 1000 562.5" aria-hidden="true"></svg>
+<div class="wing blue"><h3>NAGMA</h3>Normal anion gap</div>
+<div class="wing red"><h3>HAGMA</h3>High anion gap</div>
+<button id="gapZoom">1977 · Reopen paper</button>
+<div id="gapNote">Use the local reference range and account for low albumin. Mixed disorders are common.</div>
+</div>
+<button id="gapNext">Next　 ·　 Explore the branches →</button>
 </section>
 <section class="scene research-gallery" id="research-gallery" aria-hidden="true">
   <h2 class="gallery-heading">Sodium Bicarbonate Beyond DKA</h2>
@@ -906,7 +959,7 @@ html #poll output{margin-top:.5em;font-size:.9em}
     <div class="index-group"><h3>Buffer science &amp; clinical uses</h3>
       <button class="index-jump" id="jump-henderson" aria-current="false"><span class="index-date">1908</span><span class="index-label">Henderson: buffer physiology</span><span class="index-chevron" aria-hidden="true">›</span></button>
       <button class="index-jump" id="jump-hasselbalch" aria-current="false"><span class="index-date">1916</span><span class="index-label">Hasselbalch: blood pH equation</span><span class="index-chevron" aria-hidden="true">›</span></button>
-      <button class="index-jump" id="jump-research-gallery" aria-current="false"><span class="index-date">1940–1991</span><span class="index-label">Five clinical-use chambers</span><span class="index-chevron" aria-hidden="true">›</span></button>
+      <button class="index-jump" id="jump-gap"><span class="index-date">1977</span><span class="index-label">NAGMA and HAGMA</span><span class="index-chevron">›</span></button><button class="index-jump" id="jump-research-gallery" aria-current="false"><span class="index-date">1940–1991</span><span class="index-label">Five clinical-use chambers</span><span class="index-chevron" aria-hidden="true">›</span></button>
       <button class="index-jump" id="jump-rta-detail" aria-current="false"><span class="index-date">1940–1950</span><span class="index-label">Renal alkali replacement</span><span class="index-chevron" aria-hidden="true">›</span></button>
       <button class="index-jump" id="jump-salicylate-detail" aria-current="false"><span class="index-date">1955–1960</span><span class="index-label">Salicylate poisoning</span><span class="index-chevron" aria-hidden="true">›</span></button>
       <button class="index-jump" id="jump-hyperkalemia-detail" aria-current="false"><span class="index-date">1959</span><span class="index-label">Severe hyperkalaemia</span><span class="index-chevron" aria-hidden="true">›</span></button>
@@ -934,7 +987,7 @@ html #poll output{margin-top:.5em;font-size:.9em}
   function show(id){
     clear(); get('giza').classList.remove('entering');get('chamber').classList.remove('inspecting'); get('door').disabled=false;get('natron').disabled=false;get('end').classList.remove('entering');get('bakery').classList.remove('mixing');get('bakery-door').disabled=false;get('mix').disabled=false;
     all.forEach(s=>{const on=s.id===id;s.classList.toggle('active',on);s.setAttribute('aria-hidden',String(!on));s.inert=!on||indexOpen;});
-    current=id; stage.dataset.scene=id;
+    current=id; stage.dataset.scene=id;if(id==='gap')window.gapState(false);
     if(id==='dka'||detailMap[id])queueMicrotask(()=>{if(current===id)window.vote(id)});
     get('back-nav').classList.toggle('hidden',id==='title'||id==='travel');
     get('right-nav').classList.toggle('hidden',id==='travel');
@@ -983,7 +1036,8 @@ html #poll output{margin-top:.5em;font-size:.9em}
     {year:1976,name:'Toxicology research',art:'assets/f6db83d736de2ba1.webp'},
     {year:1991,name:'Lactic acidosis research',art:'assets/3bd88a16d4d111f3.webp'}
   ];
-  const trialEras=[researchEras[researchEras.length-1],
+  const priorEnd=researchEras[researchEras.length-1];researchEras.splice(4,2,{year:1977,name:'Clinical use of the anion gap',art:researchEras[3].art});
+  const trialEras=[priorEnd,
     {year:2018,name:'Severe acidemia',art:assets.jaber},
     {year:2025,name:'Acute kidney injury',art:assets.jung},
     {year:2026,name:'Cardiac arrest',art:assets.granfeldt}
@@ -1013,7 +1067,7 @@ html #poll output{margin-top:.5em;font-size:.9em}
     const trials=direction==='trials',research=direction==='research',hasselbalch=direction==='hasselbalch',henderson=direction==='henderson',dka=direction==='dka',forward=direction!=='backward',sequence=trials?trialEras:research?researchEras:hasselbalch?hasselbalchEras:henderson?hendersonEras:dka?dkaEras:forward?forwardEras:eras,activeTrack=trials?trialTrack:research?researchTrack:hasselbalch?hasselbalchTrack:henderson?hendersonTrack:dka?dkaTrack:forward?forwardTrack:track;
     const first=sequence[0].year,last=sequence[sequence.length-1].year;
     get('travel').dataset.direction=direction;
-    get('journey-label').textContent=trials?'35 YEARS FORWARD IN TIME':research?'75 YEARS FORWARD IN TIME':hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
+    get('journey-label').textContent=trials?'35 YEARS FORWARD IN TIME':research?'61 YEARS FORWARD IN TIME':hasselbalch?'8 YEARS FORWARD IN TIME':henderson?'12 YEARS FORWARD IN TIME':dka?'60 YEARS FORWARD IN TIME':forward?'3,804 YEARS FORWARD IN TIME':'4,000 YEARS BACK IN TIME';
     show('travel');busy=true;const start=performance.now(),dur=trials?2400:research?3200:(henderson||hasselbalch)?1900:dka?2600:4250;
     function draw(f){
       // Full-width historical landscapes sweep opposite the direction of the rocket.
@@ -1032,7 +1086,7 @@ html #poll output{margin-top:.5em;font-size:.9em}
     }
     draw(0);
     const tick=(now)=>{const f=Math.min(1,(now-start)/dur);draw(f);if(f<1)frame=requestAnimationFrame(tick)};
-    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(trials?'trial-gallery':research?'research-gallery':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
+    frame=requestAnimationFrame(tick);timer=setTimeout(()=>{draw(1);show(trials?'trial-gallery':research?'gap':hasselbalch?'hasselbalch':henderson?'henderson':dka?'dka':forward?'end':'giza')},dur);
   }
   function enter(){
     if(busy)return;busy=true;get('door').disabled=true;get('giza').classList.add('entering');
@@ -1098,7 +1152,7 @@ html #poll output{margin-top:.5em;font-size:.9em}
   function returnToGallery(id){show(detailMap[id].gallery||'research-gallery');get(detailMap[id].open).focus({preventScroll:true})}
   Object.entries(detailMap).forEach(([id,controls])=>{get(controls.open).onclick=()=>show(id);get(controls.back).onclick=()=>returnToGallery(id)});
 
-  const indexTargets=['giza', 'chamber', 'compare', 'end', 'bakery', 'bake-demo', 'dka', 'henderson', 'hasselbalch', 'research-gallery', 'rta-detail', 'salicylate-detail', 'hyperkalemia-detail', 'tca-detail', 'lactate-detail', 'trial-gallery', 'bicar-detail', 'bicar2-detail', 'bihca-detail', 'history-collage'];
+  const indexTargets=['giza', 'chamber', 'compare', 'end', 'bakery', 'bake-demo', 'dka', 'henderson', 'hasselbalch', 'gap', 'research-gallery', 'rta-detail', 'salicylate-detail', 'hyperkalemia-detail', 'tca-detail', 'lactate-detail', 'trial-gallery', 'bicar-detail', 'bicar2-detail', 'bihca-detail', 'history-collage'];
   const indexControls=()=>[get('close-index'),...indexTargets.map(id=>get('jump-'+id))];
   function openIndex(){
     if(indexOpen||current==='travel')return;
@@ -1125,10 +1179,10 @@ html #poll output{margin-top:.5em;font-size:.9em}
     if(id==='bake-demo')beginBake();else show(id);
   };
   get('reset').onclick=()=>{closeIndex(false);show('title')};
-  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='history-collage'){show('trial-gallery');get('continue-collage').focus({preventScroll:true});return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
+  get('back').onclick=()=>{if(detailMap[current]){returnToGallery(current);return}if(current==='history-collage'){show('trial-gallery');get('continue-collage').focus({preventScroll:true});return}if(current==='trial-gallery'){show('research-gallery');get('continue-trials').focus({preventScroll:true});return}if(current==='research-gallery'){show('gap');window.gapState(true);return}if(current==='gap'){if(get('gap').classList.contains('mapped')){window.gapState(false);return}show('hasselbalch');setHasselbalchSignificance(true);get('continue-research').focus({preventScroll:true});return}if(current==='hasselbalch'){if(get('hasselbalch').dataset.revealed==='true'){setHasselbalchSignificance(false);get('reveal-hasselbalch').focus({preventScroll:true})}else{show('henderson');setHendersonSignificance(true);get('continue-hasselbalch').focus({preventScroll:true})}return;}if(current==='henderson'){if(get('henderson').dataset.revealed==='true'){setHendersonSignificance(false);get('reveal-henderson').focus({preventScroll:true})}else{show('dka');setDkaEvidence(true);get('continue-henderson').focus({preventScroll:true})}return;}if(current==='dka'){if(get('dka').dataset.revealed==='true'){setDkaEvidence(false);get('dka-next').focus({preventScroll:true})}else{show('bake-demo');get('bake-demo').dataset.phase='4';get('bake-phase').textContent=bakeSteps[4].text;get('continue-dka').disabled=false;get('continue-dka').focus({preventScroll:true})}return;}const prev={giza:'title',chamber:'giza',compare:'chamber',end:'compare',bakery:'end','bake-demo':'bakery'};if(prev[current])show(prev[current]);};
   get('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.requestFullscreen)await stage.requestFullscreen();}catch{}};
   if(!stage.requestFullscreen)get('fullscreen').classList.add('hidden');
-  document.addEventListener('keydown',e=>{if(indexOpen){if(e.key==='Escape'){e.preventDefault();closeIndex();return}if(e.key==='Tab'){const items=indexControls(),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
+  document.addEventListener('keydown',e=>{if(indexOpen){if(e.key==='Escape'){e.preventDefault();closeIndex();return}if(e.key==='Tab'){const items=indexControls(),first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}return}if(e.key==='Escape')return;if(e.key==='ArrowLeft'&&!['title','travel'].includes(current)){e.preventDefault();get('back').click()}if(e.key==='ArrowRight'){const next={gap:'gapNext',title:'start',giza:'door',chamber:'natron',compare:'continue',end:'bakery-door',bakery:'mix','bake-demo':'continue-dka',dka:get('dka').dataset.revealed==='true'?'continue-henderson':'dka-next',henderson:get('henderson').dataset.revealed==='true'?'continue-hasselbalch':'reveal-henderson',hasselbalch:get('hasselbalch').dataset.revealed==='true'?'continue-research':'reveal-hasselbalch','research-gallery':'continue-trials','trial-gallery':'continue-collage'};if(next[current]){e.preventDefault();get(next[current]).click()}}});
   window.gallery=()=>show('trial-gallery');window.historyGallery=()=>show('research-gallery');show('title')
 })();
 </script>
@@ -1314,6 +1368,31 @@ entries.forEach((id,n)=>{
  b.setAttribute('aria-label',labels[n])
  b.insertAdjacentHTML('beforeend','<span class="blind"><small>CASE 0'+(n+1)+'</small><strong>'+labels[n]+'</strong><span>Open case →</span></span>')
 })
+const gapData=[["Diarrhoea", "A child with profuse diarrhoea has severe dehydration and persistent normal-gap acidosis. What takes priority?", "Bicarbonate alone|Rehydrate and reassess the base deficit|Restrict fluids|Start dialysis for stool loss", 1, "Stools carry bicarbonate out of the body. Rehydration is essential. Severe persistent losses may also need replacement.", "Heese 1966 · Takia 2025", "Does replacing bicarbonate speed recovery beyond rehydration alone?", "In 50 children, adding bicarbonate shortened median time to resolution from 12 to 8 hours (p = 0.0067). Earlier work also showed that rehydration alone can correct acidosis.", "Consider replacement", "Small open-label paediatric trial. Adult mortality benefit is unknown. Monitor sodium and volume status.", "1966 controlled study=5939152|2025 randomised trial=38155325"], ["Renal tubular acidosis", "A child with distal renal tubular acidosis has rickets and persistent low bicarbonate. What addresses chronic acid retention?", "Oral alkali with electrolyte monitoring|Calcium alone|Saline boluses|Wait for renal recovery", 0, "Distal disease impairs acid secretion. Proximal disease wastes bicarbonate. Type 4 often involves hyperkalaemia and reduced ammonium excretion. Treatment depends on the type and potassium level.", "McSherry & Morris 1978 · European registry 2026", "Can sustained correction of acidosis improve growth?", "Ten children attained normal stature with sustained alkali therapy. In a later registry of 214 patients, higher serum bicarbonate was associated with better height for age.", "Replace alkali in distal RTA", "These data support alkali therapy. They do not establish superiority of sodium bicarbonate over citrate. Potassium-containing alkali can be unsafe in hyperkalaemia.", "1978 cohort=621287|2025 review=39864011|2026 registry=41790493"], ["Saline loading", "After several litres of saline, chloride rises to 119 mmol/L. Perfusion is restored and lactate is normal. What would you do first?", "Give more saline|Normalise pH with repeated boluses|Stop avoidable chloride loading and reassess|Start insulin", 2, "Chloride rises relative to sodium. If more crystalloid is required, consider a balanced fluid when appropriate.", "Scheingraber 1999 · Rehm & Finsterer 2003", "Can saline cause acidosis, and can a buffer correct it?", "Saline caused hyperchloraemic acidosis during surgery. In a separate 24-patient trial, both bicarbonate and THAM improved base excess.", "Avoid routine correction", "Both groups received buffers. No untreated comparison established a clinical benefit. Bicarbonate generates additional CO₂.", "1999 fluid trial=10319771|2003 buffer trial=12651685"], ["Earlier kidney disease", "An adult with stable chronic kidney disease has persistent bicarbonate of 16 mmol/L and a normal gap. What is reasonable?", "Wait for the gap to rise|Give an emergency IV bolus solely for this value|Ignore the result|Confirm metabolic acidosis and assess oral alkali therapy", 3, "Reduced ammonium excretion limits new bicarbonate generation. Consider the cause, blood pressure and fluid status.", "Chronic kidney disease · 2009–2024", "Can oral bicarbonate slow progression of kidney disease?", "A 2009 trial suggested slower progression. BiCARB found no improvement in physical function in older adults and more adverse events.", "Individualise oral therapy", "The trials did not select patients by gap. KDIGO gives bicarbonate below 18 mmol/L in adults as an example of clinically important acidosis. Monitor potassium, blood pressure and fluid status.", "2009 trial=19608703|2020 BiCARB=32268897|KDIGO 2024=https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"], ["Fistula or high-output stoma", "A pancreatic fistula is draining 1.5 L daily. Bicarbonate is falling and chloride rising. What should guide therapy?", "Restrict all fluids|Measure losses and replace fluid, electrolytes and alkali as indicated|Give insulin|Give bicarbonate alone regardless of losses", 1, "Pancreatic and intestinal secretions contain bicarbonate. Biliary drainage and high-output stomas can also cause large electrolyte losses.", "French expert panel · 2019", "When should clinicians replace base lost through the gut?", "The panel supports bicarbonate for poorly tolerated metabolic acidosis from gastrointestinal or renal base loss.", "Replace significant losses", "Expert opinion. No demonstrated mortality benefit specific to fistulas. Check output, sodium, potassium and volume status.", "2019 guidance=PMC6695455|Acute NAGMA review=PMC4377741"], ["Recovery from DKA", "After insulin, blood ketones are 0.3 mmol/L, venous pH 7.32, chloride 115 and bicarbonate 17. What explains the remaining acidosis?", "Persistent ketosis is certain|New methanol exposure|Chloride loading and urinary ketoanion loss|Respiratory acidosis alone", 2, "Ketoanions lost with sodium or potassium cannot regenerate bicarbonate. Saline can add a second chloride-related effect.", "Oh et al. 1981 · Adult consensus 2024", "Why can bicarbonate remain low after ketones clear?", "Serial measurements documented the mismatch between disappearance of organic anions and bicarbonate recovery. This temporary normal-gap acidosis usually resolves during recovery.", "Usually no additional alkali", "Use ketones and pH or bicarbonate to assess resolution. A low bicarbonate alone does not prove ongoing ketoacidosis. Ensure appropriate insulin transition.", "1981 physiology=6781960|2024 consensus=PMC11272983"], ["Acetazolamide", "After starting acetazolamide, a patient develops hyperchloraemic acidosis and hypokalaemia. What should you review first?", "Drug indication, renal function and electrolytes|Escalate acetazolamide|Treat for ketoacidosis|Start bicarbonate indefinitely without reviewing the drug", 0, "Carbonic anhydrase inhibition reduces proximal bicarbonate reabsorption. Topiramate can also cause renal bicarbonate loss.", "Drug-related renal tubular acidosis", "Why does a diuretic lower plasma bicarbonate?", "Renal bicarbonate wasting explains the low concentration. Reassess the medication and correct clinically significant electrolyte abnormalities.", "Treat the cause first", "Mechanistic evidence and review guidance. Persistent or severe acidosis may require alkali. Monitor potassium.", "Renal tubular acidosis review=39864011|Physiology=32657159"], ["Urinary diversion", "A patient with an ileal urinary reservoir develops chronic hyperchloraemic acidosis. What would you assess?", "Ketones alone|Start saline automatically|Assume lactic acidosis|Renal function, urinary drainage and need for alkali", 3, "Bowel exposed to urine can absorb ammonium and chloride and secrete bicarbonate. Renal impairment increases the risk.", "Bowel-based urinary diversion", "Why can acidosis persist after urinary reconstruction?", "Bowel continues to exchange solutes with urine. Persistent clinically important acidosis may require oral alkali and review of the diversion.", "Consider replacement", "Physiological rationale and clinical experience. Monitor sodium load, potassium and recurrent losses.", "NAGMA review=PMC4377741"], ["Lactic acidosis", "Septic shock, pH 7.18, lactate 8 mmol/L and preserved kidney function. A colleague wants bicarbonate solely to reduce noradrenaline. What would you do?", "Give boluses until lactate falls|Reassess perfusion and treat the source of shock|Delay antibiotics until pH rises|Dialyse on the lactate value alone", 1, "Correcting pH does not reliably improve circulation. Retained lactate can yield bicarbonate equivalents when metabolised.", "Cooper 1990 · Mathieu 1991", "Does raising pH improve circulation more than saline?", "In two small crossover studies, pH rose without a clear haemodynamic advantage. Cooper also found that PaCO₂ rose and ionised calcium fell.", "Avoid routine use for blood pressure", "The 2026 sepsis guideline separately suggests bicarbonate for septic shock with pH ≤7.20 and stage 2–3 acute kidney injury. The small studies could not establish survival effects.", "1990 study=2156475|1991 study=1935152|2026 sepsis guideline=https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"], ["Diabetic ketoacidosis", "An adult has diabetic ketoacidosis, pH 7.12 and potassium 4.6 mmol/L. What would you start?", "Fluids, insulin and potassium monitoring|Bicarbonate alone|Delay insulin until pH normalises|Dialysis for this pH alone", 0, "Insulin suppresses ketone production. Metabolism of retained ketoanions restores base equivalents.", "Hale 1984 · Morris 1986 · Gamba 1991", "Does additional bicarbonate accelerate clinical recovery?", "Small trials showed no sustained clinical advantage. Early changes in pH did not reliably translate into faster recovery.", "Avoid routine use", "The 2024 adult consensus advises considering bicarbonate at pH below 7.0. Evidence at extreme acidemia is sparse. Monitor for hypokalaemia.", "1984 study=6091840|1986 trial=3096181|1991 trial=1667955|2024 consensus=PMC11272983"], ["Alcohol or starvation ketosis", "An undernourished adult with heavy alcohol use has prolonged vomiting, high ketones and low glucose. What addresses the likely driver?", "Bicarbonate alone|Restrict carbohydrate|Prompt glucose, thiamine and electrolyte management|Insulin alone despite hypoglycaemia", 2, "Carbohydrate depletion promotes ketogenesis. Treat hypoglycaemia promptly. Check for diabetic ketoacidosis, toxic alcohols and other causes.", "Miller 1978 · Starvation case series 2020", "Can carbohydrate replacement reverse ketogenesis?", "Dextrose accelerated improvement in alcoholic ketoacidosis. Starvation cases also improved with carbohydrate replacement.", "No routine bicarbonate", "Small studies and case reports. Monitor phosphate, magnesium and potassium during refeeding. Severe persistent acidemia needs reassessment.", "Alcoholic ketosis=619832|Starvation cases=PMC7354049"], ["Advanced kidney failure", "An adult with advanced kidney failure has persistent severe acidemia despite treatment, pulmonary oedema and rising potassium. What is the priority?", "Continue oral alkali alone|Give repeated sodium loads|Wait for spontaneous correction|Urgently assess for dialysis and manage hyperkalaemia", 3, "Impaired net acid excretion and retained sulphate, phosphate and organic anions can raise the gap. Exogenous alkali cannot remove retained toxins.", "Kidney failure · Acute versus chronic", "Can correcting the pH substitute for removing retained solutes?", "Oral bicarbonate studies concern stable chronic disease. They do not establish that bicarbonate can replace urgent dialysis for refractory acidemia or fluid overload.", "Urgent renal assessment", "Alkali may be appropriate in stable metabolic acidosis. Sodium and fluid load can aggravate pulmonary oedema. Evaluate other causes of a raised gap.", "KDIGO 2024=https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf|Acute guidance=PMC6695455"], ["Methanol", "Blurred vision and pH 7.08 follow ingestion of illicit alcohol. What should happen immediately?", "Wait for the methanol level|Start antidotal therapy, correct acidemia and arrange urgent dialysis evaluation|Give only bicarbonate|Observe until vision worsens", 1, "Formate impairs mitochondrial respiration. Raising pH reduces the fraction of undissociated formic acid while definitive therapy proceeds.", "Bennett 1953 · Clinical toxicology guidance 2002", "Why correct acidemia while blocking further toxic metabolite production?", "Historical outbreak observations and toxicology guidance support prompt correction of marked acidemia alongside an antidote and dialysis when indicated.", "Bicarbonate as an adjunct", "No isolated randomised mortality effect. Bicarbonate cannot remove the total formate burden. Involve toxicology immediately.", "1953 outbreak=13110604|Practice guideline=12216995"], ["Ethylene glycol", "After antifreeze ingestion, a patient develops severe acidemia and acute kidney injury. What is the role of bicarbonate?", "Correct significant acidemia alongside antidote and urgent dialysis evaluation|Dissolve calcium oxalate deposits|Replace fomepizole|Eliminate glycolate by itself", 0, "Glycolate contributes to acidemia. Oxalate can injure kidneys and bind calcium. Antidotal therapy limits further metabolite production.", "EXTRIP · 2023", "When is toxin removal needed despite supportive care?", "EXTRIP supports extracorporeal treatment in severe poisoning, including substantial kidney injury. This review assessed dialysis, not bicarbonate efficacy.", "Adjunct for acidemia", "Monitor ionised calcium and ventilation. Bicarbonate must not delay antidotal therapy or dialysis. Seek immediate toxicology input.", "EXTRIP review=PMC9921105|Clinical guidance=PMC6695455"], ["Salicylate poisoning", "After aspirin overdose a patient has tinnitus, rapid breathing, pH 7.48 and acidic urine. Why consider bicarbonate?", "To acidify urine|To reduce ventilation|To alkalinise urine and increase salicylate elimination|To bind aspirin in the gut", 2, "Respiratory alkalosis and high-gap acidosis can coexist. Alkaline urine keeps salicylate ionised and reduces tubular reabsorption.", "Gutman 1955 · Prescott 1982 · Isoardi 2022", "Does raising urine pH accelerate elimination?", "In the 2022 retrospective series, apparent salicylate half-life was 9.3 hours with bicarbonate versus 13.4 without it.", "Use for indicated alkalinisation", "Clearance data do not prove survival benefit. Monitor potassium, blood pH and urine pH. Severe poisoning may need urgent dialysis.", "1955 clearance=https://doi.org/10.1172/JCI103124|1982 study=6291695|2022 series=34845647"], ["D-lactate & pyroglutamate", "A patient with short bowel becomes confused and ataxic after carbohydrate-rich meals. The anion gap is high but routine lactate is normal. Which test is most informative?", "Repeat standard L-lactate alone|Serum sodium alone|Urine glucose alone|Specific D-lactate assay", 3, "Standard assays usually measure L-lactate. Bacterial carbohydrate fermentation in short bowel can generate D-lactate.", "Two less common causes · Reviews", "What other organic acids can routine tests miss?", "D-lactate calls for treatment of the intestinal source. In malnourished patients taking regular paracetamol, consider pyroglutamate and stop the suspected drug under clinical supervision.", "Cause-specific care", "Bicarbonate can be considered for severe acidemia during treatment. Evidence comes mainly from cases. Neither disorder has a proven bicarbonate survival benefit.", "D-lactate review=PMC4421027|Pyroglutamate review=38431210"]]
+const root=document.querySelector('#gap'),tree=document.querySelector('#gapTree'),sheet=document.querySelector('#gapPaper'),advance=document.querySelector('#gapNext')
+window.gapState=open=>{
+root.classList.toggle('mapped',open)
+tree.hidden=!open;sheet.inert=open
+advance.textContent=open?'Continue to the five historical chambers →':'Next　 ·　 Explore the branches →'
+document.querySelector('#gapTitle').textContent=open?'Metabolic acidosis · Choose a case':'Why did bicarbonate fall?'
+}
+document.querySelector('#gapZoom').onclick=()=>window.gapState(false)
+advance.onclick=()=>root.classList.contains('mapped')?window.historyGallery():window.gapState(true)
+gapData.forEach(([label,stem,opts,key,why,name,reason,result,verdict,limits,refs],n)=>{
+const i=n%8,left=n<8,id='map'+n
+bank[id]=[label,stem,opts,key,why,name,reason,result]
+const b=document.createElement('button')
+b.id='node'+id;b.className='twig '+(left?'blue':'red')
+b.style.top=(19+i*8.1)+'%';b.style.setProperty('--delay',(1.05+i*.055)+'s')
+b.innerHTML='<span>0'+(i+1)+'</span>'+label
+b.onclick=()=>window.vote(id)
+tree.appendChild(b)
+const path=document.createElementNS('http://www.w3.org/2000/svg','path'),y=(22.575+i*8.1)*5.625
+path.setAttribute('d','M500 281 C '+(left?375:625)+' 281 '+(left?435:565)+' '+y+' '+(left?343:657)+' '+y)
+path.setAttribute('pathLength','1');path.setAttribute('stroke',left?'#63dafa':'#ff9a84');path.setAttribute('stroke-width','1.55');path.setAttribute('fill','none');path.style.setProperty('--delay',(.59+i*.055)+'s')
+tree.querySelector('svg').append(path)
+})
+
 window.vote=id=>{
 const code=id.replace('-detail',''),item=bank[code]
 if(!item)return
@@ -1324,6 +1403,7 @@ const opts=[...d.querySelectorAll('.opt')],go=d.querySelector('#revealVote'),out
 opts.forEach((b,n)=>b.onclick=()=>{chosen=n;go.disabled=false;opts.forEach((x,k)=>{x.classList.toggle('picked',k===n);x.setAttribute('aria-pressed',k===n)})})
 function leave(){
  d.close()
+ if(code.startsWith('map'))return
  const v=document.querySelector('#voy')
  if(v.open)v.close()
  if(entries.includes(code))window.gallery()
@@ -1350,7 +1430,16 @@ go.onclick=()=>{
  d.scrollTop=0
  }else if(phase===3){
  out.innerHTML='<strong>Results</strong><br>'+result
- go.textContent='Study details →'
+ if(code.startsWith('map')){
+ const row=gapData[Number(code.slice(3))]
+ document.getElementById('node'+code).classList.add('done')
+ out.innerHTML+='<div class="gaprefs"><p><strong>'+row[8]+'</strong><br>'+row[9]+'</p>'+row[10].split('|').map(pair=>{
+ let [label,url]=pair.split('=')
+ if(!url.startsWith('https'))url=(url.startsWith('PMC')?'https://pmc.ncbi.nlm.nih.gov/articles/':'https://pubmed.ncbi.nlm.nih.gov/')+url+'/'
+ return '<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>'
+ }).join('')+'</div>'
+ go.textContent='Return to branches →'
+ }else go.textContent='Study details →'
  go.scrollIntoView({block:'nearest'})
  const card=document.getElementById('open-'+code)
  if(card&&entries.includes(code)){card.classList.add('known');card.setAttribute('aria-label',name)}
